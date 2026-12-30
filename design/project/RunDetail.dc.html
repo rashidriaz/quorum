@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — Run Detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <dc-import name="Sidebar" active="orchestration" hint-size="220px,900px"></dc-import>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:18px">
+
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <a href="Orchestration.dc.html" style="color:#787774;font-size:12px;text-decoration:none">← Orchestration</a>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:4px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:12px;color:#787774">run-4471</span>
+          <h1 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-0.01em">Worktree spawner for per-task forks</h1>
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#5FB88A;background:rgba(95,184,138,0.14);border-radius:999px;padding:3px 8px">done</span>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:11.5px;font-weight:500;padding:6px 12px;cursor:pointer" onClick="{{toggleHitlDemo}}">{{hitlDemoLabel}}</button>
+          <a href="PRDetail.dc.html" style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:6px 14px;text-decoration:none">View PR #142</a>
+        </div>
+      </div>
+      <div style="color:#787774;font-size:12px;margin-top:2px;display:flex;align-items:center;gap:6px">
+        <a href="DocGraph.dc.html" style="font-size:12px">CNV-104</a> ·
+        <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11.5px;color:#54534E">task/cnv-104-spawner</span> ·
+        finished just now · console-key-1 (primary)
+      </div>
+    </div>
+
+    <sc-if value="{{hitlOffBannerVisible}}" hint-placeholder-val="{{true}}">
+    <div style="background:rgba(229,72,77,0.08);border:1px solid rgba(229,72,77,0.3);border-radius:8px;padding:10px 14px;display:flex;gap:10px;align-items:center">
+      <span style="color:#E5484D;font-weight:700;flex:0 0 auto">!</span>
+      <div style="font-size:12px;line-height:1.5;color:#D4D3CF">This run went without discretionary human-in-the-loop — it didn't pause to ask you anything except at any mandatory gate (a playbook step marked as requiring approval, or the cross-agent review council). It picked the best available option on its own everywhere else. Check the <strong>Decisions</strong> tab for what it decided and why.</div>
+    </div>
+    </sc-if>
+
+    <div style="display:flex;align-items:center;gap:4px;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3">
+        <button aria-pressed="{{tab.selected}}" style="background:transparent;border:none;cursor:pointer;color:{{tab.color}};font-size:13px;font-weight:{{tab.weight}};padding:10px 14px;border-bottom:2px solid {{tab.border}};margin-bottom:-1px" onClick="{{tab.select}}">{{tab.label}}</button>
+      </sc-for>
+    </div>
+
+    <!-- OVERVIEW -->
+    <sc-if value="{{showOverview}}" hint-placeholder-val="{{true}}">
+    <div style="display:flex;flex-direction:column;gap:18px">
+
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+        <sc-for list="{{meta}}" as="m" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <div style="color:#787774;font-size:10.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">{{m.label}}</div>
+            <div style="font-size:12.5px;font-family:'SF Mono','JetBrains Mono',monospace">{{m.value}}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="height:1px;background:rgba(255,255,255,0.08)"></div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:13px;font-weight:600">Timeline</div>
+        <sc-for list="{{timeline}}" as="tl" hint-placeholder-count="4">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:6px;height:6px;border-radius:50%;background:{{tl.dot}};margin-top:6px;flex:0 0 6px"></div>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <div style="font-size:12.5px">{{tl.text}}</div>
+              <div style="color:#54534E;font-size:11px">{{tl.time}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- LOGS -->
+    <sc-if value="{{showLogs}}" hint-placeholder-val="{{false}}">
+    <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:16px;font-family:'SF Mono','JetBrains Mono',monospace;font-size:11.5px;line-height:1.7;max-height:500px;overflow-y:auto">
+      <sc-for list="{{logs}}" as="lg" hint-placeholder-count="8">
+        <div style="color:{{lg.color}}"><span style="color:#54534E">{{lg.time}}</span>  {{lg.text}}</div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <!-- CONTEXT -->
+    <sc-if value="{{showContext}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#A8A7A2">Passed to this run</div>
+      </div>
+      <sc-for list="{{contextItems}}" as="ci" hint-placeholder-count="4">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:4px">
+          <div style="color:#787774;font-size:10.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">{{ci.kind}}</div>
+          <div style="font-size:12.5px;line-height:1.5">{{ci.text}}</div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <!-- DECISIONS -->
+    <sc-if value="{{showDecisions}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#A8A7A2">Decision log — every choice this run made without asking</div>
+        <span style="font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:{{hitlStatusColor}};background:{{hitlStatusBg}};border-radius:999px;padding:3px 8px">{{hitlStatusLabel}}</span>
+      </div>
+      <sc-for list="{{decisions}}" as="d" hint-placeholder-count="4">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div style="font-size:12.5px;font-weight:500">{{d.title}}</div>
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:10.5px;color:#A8A7A2;flex:0 0 auto">{{d.time}}</span>
+          </div>
+          <div style="color:#D4D3CF;font-size:12px;line-height:1.5"><span style="color:#A8A7A2">Chose:</span> {{d.chose}}</div>
+          <div style="color:#A8A7A2;font-size:11.5px;line-height:1.5"><span style="color:#A8A7A2;font-weight:600">Over:</span> {{d.over}}</div>
+          <div style="color:#A8A7A2;font-size:11.5px;line-height:1.5"><span style="color:#A8A7A2;font-weight:600">Why:</span> {{d.why}}</div>
+        </div>
+      </sc-for>
+      <sc-if value="{{decisionsEmpty}}" hint-placeholder-val="{{true}}">
+        <div style="border:1px dashed rgba(255,255,255,0.12);border-radius:10px;padding:24px;text-align:center;color:#A8A7A2;font-size:12.5px">Human-in-the-loop was on for this run — it stopped for your discretionary approval before each step instead of logging unattended decisions.</div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'overview', hitlWasOn: false };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const tab = this.state.tab ?? 'overview';
+    const hitlWasOn = this.state.hitlWasOn ?? false;
+    const decisions = hitlWasOn ? [] : [
+      { title: 'Which test runner to invoke', time: '21:09:03', chose: 'go test ./application/orchestration/... (scoped to the touched package)', over: 'running the full repo test suite', why: "ticket CNV-104's own gate only requires the touched package to pass before PR open; a full-repo run would have cost ~6x the time for no gate this run needs." },
+      { title: 'Worktree fork point', time: '21:08:19', chose: 'forked from the ticket branch cnv-104, not develop', over: 'forking from develop directly', why: 'ADR-07 requires every task worktree to fork from its ticket branch so sibling task branches merge serially into one place.' },
+      { title: 'Log-before-wiring ordering', time: '21:08:20', chose: 'logged the completed worktree path immediately, before wiring the context payload into it', over: 'wiring context first and logging the path only once that finished too', why: 'a crash during context wiring with no logged path would leave an orphaned worktree nothing could find on restart.' }
+    ];
+    const tabDefs = [
+      { key: 'overview', label: 'Overview' },
+      { key: 'logs', label: 'Logs' },
+      { key: 'context', label: 'Context' },
+      { key: 'decisions', label: 'Decisions' }
+    ];
+    const tabs = tabDefs.map((d) => {
+      const isActive = d.key === tab;
+      return {
+        label: d.label,
+        selected: isActive ? 'true' : 'false',
+        color: isActive ? '#F5F4F0' : '#787774',
+        weight: isActive ? '600' : '500',
+        border: isActive ? accent : 'transparent',
+        select: () => this.setState({ tab: d.key })
+      };
+    });
+    const meta = [
+      { label: 'Agent', value: 'Claude Code' },
+      { label: 'Account', value: 'console-key-1 (primary)' },
+      { label: 'Worktree', value: 'cnv-104-spawner' },
+      { label: 'Branch', value: 'task/cnv-104-spawner' },
+      { label: 'Started', value: '21:04:19 UTC' },
+      { label: 'Finished', value: '21:09:10 UTC' },
+      { label: 'Trigger', value: 'spawned from Document Graph' }
+    ];
+    const timeline = [
+      { text: 'Status → done · PR #142 opened against cnv-104', time: 'just now', dot: '#5FB88A' },
+      { text: 'Worktree forked at cnv-104-spawner', time: '50s ago', dot: '#5FB88A' },
+      { text: 'Status → running', time: '1m ago', dot: accent },
+      { text: 'Status → queued', time: '5m ago', dot: '#787774' },
+      { text: 'Spawned from Document Graph · sub-task "Worktree spawner for per-task forks"', time: '5m ago', dot: '#787774' }
+    ];
+    const logs = [
+      { time: '21:08:17', text: 'reading ticket CNV-104 requirements and ADR-07/ADR-12...', color: '#A8A7A2' },
+      { time: '21:08:19', text: 'forking worktree at cnv-104-spawner from branch cnv-104', color: '#A8A7A2' },
+      { time: '21:08:20', text: 'worktree fork complete, logging path before context wiring', color: '#5FB88A' },
+      { time: '21:08:24', text: 'writing worktree_spawner.go — fork + log-before-fork ordering', color: '#A8A7A2' },
+      { time: '21:08:51', text: 'writing worktree_spawner_test.go', color: '#A8A7A2' },
+      { time: '21:09:03', text: 'running go test ./application/orchestration/...', color: '#A8A7A2' },
+      { time: '21:09:07', text: 'PASS: 4 tests, 0 failures', color: '#5FB88A' },
+      { time: '21:09:08', text: 'opening PR #142 — task/cnv-104-spawner into cnv-104', color: '#A8A7A2' }
+    ];
+    const contextItems = [
+      { kind: 'Requirement', text: 'FR9 — spawn must fork a worktree per task from the ticket branch' },
+      { kind: 'Decision', text: 'ADR-07 — worktrees are forked, never shared, across tasks' },
+      { kind: 'Sub-task', text: 'Worktree spawner for per-task forks (from Document Graph, CNV-104)' },
+      { kind: 'RAG retrieval', text: '3 similar past spawners retrieved from pgvector for pattern reference' }
+    ];
+    return {
+      accent, tabs,
+      showOverview: tab === 'overview',
+      showLogs: tab === 'logs',
+      showContext: tab === 'context',
+      showDecisions: tab === 'decisions',
+      meta, timeline, logs, contextItems,
+      decisions, decisionsEmpty: decisions.length === 0,
+      hitlOffBannerVisible: !hitlWasOn,
+      hitlStatusLabel: hitlWasOn ? 'human-in-the-loop' : 'ran autonomously',
+      hitlStatusColor: hitlWasOn ? '#5FB88A' : '#D9A33E',
+      hitlStatusBg: hitlWasOn ? 'rgba(95,184,138,0.14)' : 'rgba(217,163,62,0.14)',
+      hitlDemoLabel: hitlWasOn ? 'Demo: show as autonomous run' : 'Demo: show as human-in-the-loop run',
+      toggleHitlDemo: () => this.setState({ hitlWasOn: !hitlWasOn })
+    };
+  }
+}
+</script>
+</body>
+</html>

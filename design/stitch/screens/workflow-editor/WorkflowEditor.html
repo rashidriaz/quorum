@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow &amp; Orchestration Editor — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .canvas-dots {
+      background-image: radial-gradient(rgba(192, 199, 215, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    html:not(.dark) .canvas-dots {
+      background-image: radial-gradient(rgba(36, 43, 55, 0.10) 1px, transparent 1px);
+    }
+    .stage-node.is-selected {
+      box-shadow: 0 0 0 2px rgba(128, 213, 203, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex">
+    <!-- Persistent 220px Frosty Sidebar -->
+    <aside class="w-[220px] shrink-0 min-h-screen border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/85 dark:bg-dark-surface-container-low/85 frost-panel flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-6 h-6 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-sm font-semibold">C</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+          <a href="../project-setup/ProjectSetup.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Tickets</span>
+          </a>
+          <a href="../create-ticket/CreateTicket.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+            <span data-design-text-token="label-lg">New Ticket</span>
+          </a>
+          <a href="../ticket-graph/TicketGraph.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span class="truncate" data-design-text-token="label-lg">Ticket Graph</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="mono-sm">CON-142</span>
+          </a>
+          <a href="WorkflowEditor.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schema</span>
+            <span data-design-text-token="label-lg">Workflows</span>
+          </a>
+          <a href="../playbook/Playbook.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Playbook</span>
+          </a>
+          <a href="../orchestration/Orchestration.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Orchestration</span>
+          </a>
+          <a href="../pr-reviews/PRReviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-lg">PR Reviews</span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../roles/Roles.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Roles</span>
+          </a>
+          <a href="../secrets/Secrets.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Secrets</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="../style-guide/StyleGuide.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg">Style Guide</span>
+          </a>
+          <a href="../component-catalog/ComponentCatalog.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+            <span data-design-text-token="label-lg">Components</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded bg-light-surface-container/80 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Playbook v2.4</span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" title="Synced"></span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">12 skills · 4 gates</span>
+        </div>
+        <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-label text-label-sm">AK</span>
+          <div class="min-w-0">
+            <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Alex Kim</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">quorum-core</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar: Orchestration Selector, Editable Name, + New Orchestration, + Add Stage -->
+      <header class="px-gutter-xl py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/80 frost-panel flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Orchestration Editor</h1>
+          <span class="text-light-outline dark:text-dark-outline">/</span>
+          <input id="wf-name" type="text" value="Standard 7-Stage Factory" aria-label="Orchestration name" class="px-gutter-sm py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface w-56" />
+          <button id="new-wf-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">note_add</span>
+            <span data-design-text-token="label-sm">New Orchestration</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative">
+            <button id="add-stage-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Stage</span>
+            </button>
+            <div id="add-stage-menu" hidden class="absolute right-0 mt-gutter-xs w-60 p-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant frost-panel z-30 flex flex-col gap-gutter-xs">
+              <button type="button" data-add-kind="agent" class="add-kind-opt text-left px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm">Agent Execution Stage</button>
+              <button type="button" data-add-kind="review" class="add-kind-opt text-left px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm">Parallel Skill Review Gate</button>
+              <button type="button" data-add-kind="gate" class="add-kind-opt text-left px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm">Human / Hard-Lock Gate</button>
+            </div>
+          </div>
+
+          <button id="save-wf" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg">Save Orchestration</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Editor Canvas + Stage Config Drawer -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+        <!-- Left 8 Cols: Connected Pipeline DAG -->
+        <section id="dag-container" class="lg:col-span-8 relative canvas-dots p-gutter-xl border-r border-light-outline-variant dark:border-dark-outline-variant overflow-y-auto">
+          <svg id="dag-edges" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></svg>
+
+          <div id="dag-list" class="relative z-10 flex flex-col gap-gutter-lg">
+            <!-- Row 1: Stage 1 -> Stage 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <button type="button" data-stage="s1" data-mode="Serial" data-model="Claude Sonnet 5" data-playbook="srs-generator.md" class="stage-node text-left p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="stage-meta font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Stage 1 · Serial</span>
+                  <span class="stage-model font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Claude Sonnet 5</span>
+                </div>
+                <div class="stage-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Requirement Engineering (SRS)</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Generates detailed SRS.md per ticket from Jira or local prompt.</div>
+              </button>
+
+              <button type="button" data-stage="s2" data-mode="Serial" data-model="Claude Sonnet 5" data-playbook="fr-nfr-test-matrix.md" class="stage-node text-left p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="stage-meta font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Stage 2 · Serial</span>
+                  <span class="stage-model font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Claude Sonnet 5</span>
+                </div>
+                <div class="stage-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">FR &amp; NFR Test Case Spec</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Derives deterministic test cases per individual FR and NFR.</div>
+              </button>
+            </div>
+
+            <!-- Row 2: Stage 3 (Hard Lock) -> Stage 4 (Plan & Split) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <button type="button" data-stage="s3" data-mode="Serial" data-model="Astra 6.2" data-playbook="test-first-lock.sh" class="stage-node text-left p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border-2 border-light-accent dark:border-dark-accent flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="stage-meta font-mono text-mono-sm text-light-accent dark:text-dark-accent" data-design-text-token="mono-sm">Stage 3 · Hard Lock Gate 🔒</span>
+                  <span class="stage-model font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Astra 6.2</span>
+                </div>
+                <div class="stage-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Write E2E &amp; Unit Tests + Commit</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">First sub-ticket commits tests. No test file may be touched after this gate.</div>
+              </button>
+
+              <button type="button" data-stage="s4" data-mode="Serial" data-model="Claude Sonnet 5" data-playbook="dag-planner.md" class="stage-node text-left p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="stage-meta font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Stage 4 · Planner</span>
+                  <span class="stage-model font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Claude Sonnet 5</span>
+                </div>
+                <div class="stage-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Execution Plan &amp; Sub-task Split</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Creates linked sub-tasks and marks Parallel vs. Serial branches.</div>
+              </button>
+            </div>
+
+            <!-- Row 3: Stage 5 (Parallel Sub-agents) -> Stage 6 (Multi-Skill Review) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <button type="button" data-stage="s5" data-mode="Parallel" data-model="Astra 6.2" data-playbook="ts-auth-hardening.md" class="stage-node text-left p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border border-light-secondary dark:border-dark-secondary flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="stage-meta font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">Stage 5 · Parallel Sub-agents</span>
+                  <span class="stage-model font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Astra 6.2</span>
+                </div>
+                <div class="stage-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Playbook Script &amp; Skill Execution</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Sub-agents pull scripts &amp; skills from Playbook per sub-task.</div>
+              </button>
+
+              <button type="button" data-stage="s6" data-mode="Parallel" data-model="Opposite-provider auto (Claude Sonnet 5 / Astra 6.2)" data-playbook="multi-skill-review.md" class="stage-node is-selected text-left p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border-2 border-light-primary dark:border-dark-primary flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="stage-meta font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Stage 6 · Parallel Reviewers</span>
+                  <span class="stage-model font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">3 skills active</span>
+                </div>
+                <div class="stage-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Multi-Skill Specialist Review</div>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs font-mono text-mono-sm">
+                  <span class="px-gutter-xs py-0.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Database</span>
+                  <span class="px-gutter-xs py-0.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Security</span>
+                  <span class="px-gutter-xs py-0.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Clean Code</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Row 4: Stage 7 Full-Width Gate -->
+            <button type="button" data-stage="s7" data-mode="Serial" data-model="Claude Sonnet 5" data-playbook="pre-pr-validate.sh" class="stage-node text-left p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between gap-gutter-md">
+              <div>
+                <span class="stage-meta font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Stage 7 · Final Validation &amp; Human Gate</span>
+                <div class="stage-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Run Tests + Agent Manual Check &rarr; Commit &amp; Notify User Before PR</div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Manual Review Gate</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right 4 Cols: Stage & Reviewer Skill Configurator -->
+        <aside class="lg:col-span-4 p-gutter-xl bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/75 frost-panel flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">Stage Configuration</span>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cfg-title-input" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Stage Name</label>
+              <input id="cfg-title-input" type="text" value="Multi-Skill Specialist Review" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface" />
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Execution Topology</span>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <button type="button" data-mode-btn="Serial" class="mode-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Serial</button>
+                <button type="button" data-mode-btn="Parallel" class="mode-btn px-gutter-md py-gutter-xs rounded border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container">Parallel</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cfg-model" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Assigned Model / Agent</label>
+              <select id="cfg-model" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface">
+                <option>Opposite-provider auto (Claude Sonnet 5 / Astra 6.2)</option>
+                <option>Claude Sonnet 5</option>
+                <option>Astra 6.2</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cfg-playbook" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Playbook Script / Skill</label>
+              <select id="cfg-playbook" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                <option>multi-skill-review.md</option>
+                <option>srs-generator.md</option>
+                <option>fr-nfr-test-matrix.md</option>
+                <option>test-first-lock.sh</option>
+                <option>dag-planner.md</option>
+                <option>ts-auth-hardening.md</option>
+                <option>pre-pr-validate.sh</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Configurable Reviewer Skills</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Database Inspector</span>
+                  <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-0" />
+                </label>
+                <label class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Security Reviewer</span>
+                  <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-0" />
+                </label>
+                <label class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Clean Code Inspector</span>
+                  <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-0" />
+                </label>
+                <label class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Performance &amp; Bundle Profiler</span>
+                  <input type="checkbox" class="w-4 h-4 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-0" />
+                </label>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between p-gutter-sm rounded bg-light-accent-container/40 dark:bg-dark-accent-container/40 border border-light-accent dark:border-dark-accent cursor-pointer">
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Enforce Test-File Immutability</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Fail stage if any test file changed after Stage 3.</div>
+              </div>
+              <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline dark:border-dark-outline text-light-accent dark:text-dark-accent focus:ring-0" />
+            </label>
+          </div>
+
+          <div id="save-status" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">Ready · 7 stages · 3 review skills</div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        root.classList.toggle('dark', isDark);
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('quorum-theme', mode); } catch (e) {}
+      }
+      let saved = 'dark';
+      try { saved = localStorage.getItem('quorum-theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener('click', () => applyTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+
+      const dagContainer = document.getElementById('dag-container');
+      const dagSvg = document.getElementById('dag-edges');
+      const dagList = document.getElementById('dag-list');
+      const titleInput = document.getElementById('cfg-title-input');
+      const modelSelect = document.getElementById('cfg-model');
+      const playbookSelect = document.getElementById('cfg-playbook');
+      const saveStatus = document.getElementById('save-status');
+      let selectedNode = document.querySelector('.stage-node.is-selected');
+      let stageCounter = 7;
+
+      function drawDagEdges() {
+        if (!dagContainer || !dagSvg) return;
+        const cRect = dagContainer.getBoundingClientRect();
+        const nodes = Array.from(dagList.querySelectorAll('.stage-node'));
+        dagSvg.setAttribute('viewBox', `0 0 ${Math.max(1, cRect.width)} ${Math.max(1, dagContainer.scrollHeight)}`);
+        dagSvg.innerHTML = '';
+
+        for (let i = 0; i < nodes.length - 1; i++) {
+          const a = nodes[i].getBoundingClientRect();
+          const b = nodes[i + 1].getBoundingClientRect();
+          const x1 = a.left - cRect.left + a.width / 2;
+          const y1 = a.top - cRect.top + a.height / 2 + dagContainer.scrollTop;
+          const x2 = b.left - cRect.left + b.width / 2;
+          const y2 = b.top - cRect.top + b.height / 2 + dagContainer.scrollTop;
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', x1.toFixed(1));
+          line.setAttribute('y1', y1.toFixed(1));
+          line.setAttribute('x2', x2.toFixed(1));
+          line.setAttribute('y2', y2.toFixed(1));
+          line.setAttribute('class', 'stroke-light-outline dark:stroke-dark-outline');
+          line.setAttribute('stroke-width', '1.5');
+          line.setAttribute('stroke-dasharray', '4 3');
+          dagSvg.appendChild(line);
+        }
+      }
+
+      function setModeButtons(mode) {
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          const active = b.dataset.modeBtn === mode;
+          b.className = active
+            ? 'mode-btn px-gutter-md py-gutter-xs rounded border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container'
+            : 'mode-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        });
+      }
+
+      function bindStageNode(node) {
+        node.addEventListener('click', () => {
+          document.querySelectorAll('.stage-node').forEach(n => n.classList.remove('is-selected'));
+          node.classList.add('is-selected');
+          selectedNode = node;
+          titleInput.value = node.querySelector('.stage-title')?.textContent || '';
+          modelSelect.value = node.dataset.model || 'Claude Sonnet 5';
+          playbookSelect.value = node.dataset.playbook || 'srs-generator.md';
+          setModeButtons(node.dataset.mode || 'Serial');
+        });
+      }
+
+      document.querySelectorAll('.stage-node').forEach(bindStageNode);
+
+      titleInput.addEventListener('input', () => {
+        if (!selectedNode) return;
+        const el = selectedNode.querySelector('.stage-title');
+        if (el) el.textContent = titleInput.value;
+      });
+
+      modelSelect.addEventListener('change', () => {
+        if (!selectedNode) return;
+        selectedNode.dataset.model = modelSelect.value;
+        const el = selectedNode.querySelector('.stage-model');
+        if (el) el.textContent = modelSelect.value;
+      });
+
+      playbookSelect.addEventListener('change', () => {
+        if (!selectedNode) return;
+        selectedNode.dataset.playbook = playbookSelect.value;
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          if (!selectedNode) return;
+          const mode = b.dataset.modeBtn;
+          selectedNode.dataset.mode = mode;
+          setModeButtons(mode);
+          const meta = selectedNode.querySelector('.stage-meta');
+          if (meta) {
+            const prefix = meta.textContent.split('·')[0].trim();
+            meta.textContent = `${prefix} · ${mode}`;
+          }
+        });
+      });
+
+      const addBtn = document.getElementById('add-stage-btn');
+      const addMenu = document.getElementById('add-stage-menu');
+      addBtn.addEventListener('click', () => {
+        addMenu.hidden = !addMenu.hidden;
+      });
+
+      document.querySelectorAll('.add-kind-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          addMenu.hidden = true;
+          stageCounter += 1;
+          const kind = opt.dataset.addKind;
+          const label = kind === 'review' ? 'Custom Skill Review Gate' : kind === 'gate' ? 'Custom Human Gate' : 'Custom Agent Execution';
+          const mode = kind === 'review' ? 'Parallel' : 'Serial';
+          const btnEl = document.createElement('button');
+          btnEl.type = 'button';
+          btnEl.dataset.stage = `s${stageCounter}`;
+          btnEl.dataset.mode = mode;
+          btnEl.dataset.model = 'Astra 6.2';
+          btnEl.dataset.playbook = 'ts-auth-hardening.md';
+          btnEl.className = 'stage-node text-left p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border border-light-secondary dark:border-dark-secondary flex items-center justify-between gap-gutter-md';
+          btnEl.innerHTML = `
+            <div>
+              <span class="stage-meta font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">Stage ${stageCounter} · ${mode}</span>
+              <div class="stage-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${label}</div>
+            </div>
+            <span class="stage-model font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Astra 6.2</span>
+          `;
+          dagList.appendChild(btnEl);
+          bindStageNode(btnEl);
+          btnEl.click();
+          drawDagEdges();
+          saveStatus.textContent = `Added Stage ${stageCounter} · ${stageCounter} stages total`;
+        });
+      });
+
+      document.getElementById('new-wf-btn').addEventListener('click', () => {
+        document.getElementById('wf-name').value = 'Custom Feature Pipeline';
+        saveStatus.textContent = 'New orchestration draft initialized';
+      });
+
+      document.getElementById('save-wf').addEventListener('click', () => {
+        const wfName = document.getElementById('wf-name').value.trim() || 'workflow';
+        saveStatus.textContent = `Saved "${wfName}" to .quorum/workflows/ ✓`;
+      });
+
+      window.addEventListener('resize', drawDagEdges);
+      requestAnimationFrame(drawDagEdges);
+    })();
+  </script>
+</body>
+</html>

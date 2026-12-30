@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quorum — End-to-End Architecture Plan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{ --ink:#1c1917; --sub:#57534e; --line:#d6d3d1; --accent:#b45309; --accent2:#0f766e; --bg:#fafaf9; --card:#ffffff; }
+  body{ background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:0.75rem; }
+  svg text{ font-family: ui-sans-serif, system-ui, sans-serif; }
+  .arrow{ fill:none; stroke:currentColor; stroke-width:1.6; }
+  .box{ fill:var(--card); stroke:currentColor; stroke-width:1.3; }
+  .boxalt{ fill:#fef3c7; stroke:#b45309; stroke-width:1.3; }
+  .boxalt2{ fill:#ccfbf1; stroke:#0f766e; stroke-width:1.3; }
+  nav a{ display:block; padding:0.25rem 0; color:var(--sub); font-size:0.85rem; }
+  nav a:hover{ color:var(--accent); }
+  section{ scroll-margin-top: 1rem; }
+  table{ width:100%; border-collapse:collapse; font-size:0.9rem; }
+  th,td{ border:1px solid var(--line); padding:0.5rem 0.65rem; text-align:left; vertical-align:top; }
+  th{ background:#f5f5f4; font-weight:600; }
+  .tag{ display:inline-block; font-size:0.7rem; font-weight:600; padding:0.1rem 0.5rem; border-radius:999px; }
+  .tag-fr{ background:#fef3c7; color:#92400e; }
+  .tag-nfr{ background:#ccfbf1; color:#115e59; }
+  .pill{ display:inline-block; font-size:0.72rem; padding:0.1rem 0.5rem; border-radius:0.35rem; background:#e7e5e4; color:#44403c; margin:0.1rem; }
+</style>
+</head>
+<body class="leading-relaxed">
+
+<div class="max-w-[1500px] mx-auto flex gap-8 px-6 py-8">
+
+  <!-- SIDEBAR -->
+  <nav class="hidden lg:block w-56 shrink-0 sticky top-6 self-start">
+    <div class="text-xs font-bold uppercase tracking-wide text-stone-400 mb-2">Quorum Plan</div>
+    <a href="#summary">1. Summary & Goals</a>
+    <a href="#problem">2. Problem Recap</a>
+    <a href="#requirements">3. FRs / NFRs</a>
+    <a href="#architecture">4. Architecture</a>
+    <a href="#ticket-flow">5. Ticket Lifecycle Flow</a>
+    <a href="#pr-review-flow">6. PR Review Loop</a>
+    <a href="#rag-scope" class="pl-3">&mdash; RAG scope &amp; borrowed design</a>
+    <a href="#token-strategy">7. Token-Reduction Strategy</a>
+    <a href="#skills">8. Skill/Workflow Mapping</a>
+    <a href="#data-model">9. Data Model</a>
+    <a href="#code-structure">10. Code Structure</a>
+    <a href="#frontend-standards" class="pl-3">&mdash; Frontend standards</a>
+    <a href="#stack">11. Tech Stack</a>
+    <a href="#rollout">12. Rollout Phases</a>
+    <a href="#open">13. Open Decisions</a>
+  </nav>
+
+  <main class="flex-1 min-w-0 space-y-16">
+
+    <header class="pb-6 border-b border-stone-300">
+      <div class="text-sm font-semibold text-amber-700 tracking-wide uppercase">End-to-end architecture plan</div>
+      <h1 class="text-4xl font-bold mt-1">Quorum</h1>
+      <p class="text-stone-600 mt-2 max-w-3xl">A local, single-user control plane that centralizes every ticket's requirements, decisions, tests, tasks and agent runs in one database — so Claude Code and Codex CLI agents work from shared, structured context instead of re-derived prose, repetitive mechanical work runs as deterministic scripts instead of model calls, and a cross-agent review council gates every merge.</p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <span class="pill">Local-first</span><span class="pill">No auth</span><span class="pill">Postgres + pgvector</span>
+        <span class="pill">MCP context server</span><span class="pill">billion-context proxy</span><span class="pill">Git worktrees</span>
+      </div>
+    </header>
+
+    <!-- 1. SUMMARY -->
+    <section id="summary">
+      <h2 class="text-2xl font-bold mb-3">1. Summary &amp; Goals</h2>
+      <div class="card p-5">
+        <p class="font-semibold mb-2">Primary target: reduce token consumption.</p>
+        <p class="text-stone-700">Every other feature serves that one goal. Three independent mechanisms attack it together:</p>
+        <ol class="list-decimal ml-5 mt-2 space-y-1 text-stone-700">
+          <li><b>Centralized context</b> — one Postgres DB + MCP server is the single source of truth. Agents call small, targeted tools (<span class="mono text-sm">get_ticket_context</span>, <span class="mono text-sm">log_decision</span>) instead of being handed the whole ticket history every time, and switching between Claude accounts never means re-explaining anything.</li>
+          <li><b>Scripts instead of model calls</b> — any mechanical, rule-based step runs as a deterministic Node script instead of burning agent tokens on it: document conversion (markdown→HTML, markdown/HTML→PDF/DOCX), but just as much the orchestration mechanics themselves — opening the PR, polling an existing review thread for a new reply, switching a task's Claude/Codex account mid-run while handing the exact same chat session and context to the new account, watching each account's 5-hour usage window, and pausing/resuming a task cleanly.</li>
+          <li><b>billion-context as the proxy layer</b> — every CLI agent process runs through the <span class="mono text-sm">bili</span> proxy (<a class="underline" href="https://github.com/ranxianglei/billion-context" target="_blank" rel="noopener">ranxianglei/billion-context</a>), which compresses conversation history server-side, model-driven, with prefix-cache intact — so a month-long ticket never needs auto-compaction and never silently loses earlier decisions.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM -->
+    <section id="problem">
+      <h2 class="text-2xl font-bold mb-3">2. Problem Recap</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card p-4"><b>Today</b>
+          <ul class="list-disc ml-5 mt-1 text-stone-700 text-sm space-y-1">
+            <li>Multiple Claude/Codex accounts switched by hand on rate-limit; context lost each switch.</li>
+            <li>Specs, decisions, and tests scattered across chat transcripts and local files with no fixed place.</li>
+            <li>No single view of what every agent is doing, for which ticket, right now.</li>
+            <li>PR reviews (yours as author, and yours as a required reviewer elsewhere) are manual, ad hoc, and re-derive context from scratch each cycle.</li>
+          </ul>
+        </div>
+        <div class="card p-4"><b>After Quorum</b>
+          <ul class="list-disc ml-5 mt-1 text-stone-700 text-sm space-y-1">
+            <li>One dashboard: ticket → requirements → decisions → tests → tasks → agent runs, all linked.</li>
+            <li>Account rotation is automatic and context-preserving (shared DB, not per-session memory).</li>
+            <li>An orchestration screen shows every live <span class="mono">AgentRun</span>, its worktree, and its token/compression stats.</li>
+            <li>A standing council auto-reviews PRs you're a required reviewer on, with full cycle history kept.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REQUIREMENTS -->
+    <section id="requirements">
+      <h2 class="text-2xl font-bold mb-3">3. Functional &amp; Non-Functional Requirements</h2>
+
+      <h3 class="font-semibold text-lg mb-2 mt-4">Functional Requirements</h3>
+      <table class="text-sm">
+        <tr><th class="w-16">ID</th><th>Requirement</th></tr>
+        <tr><td><span class="tag tag-fr">FR1</span></td><td>Fetch a ticket (title/description) from Jira read-only via the existing Atlassian MCP connector; store it locally keyed by ticket ID. No sync job — fetch on demand.</td></tr>
+        <tr><td><span class="tag tag-fr">FR2</span></td><td>Plan-mode workspace per ticket: capture the problem statement, FR/NFR list, and success criteria as structured <span class="mono">Requirement</span> rows, not a loose doc.</td></tr>
+        <tr><td><span class="tag tag-fr">FR3</span></td><td>On ticket start, create a dedicated ticket branch + git worktree (<span class="mono">feat/&lt;KEY&gt;-&lt;slug&gt;</span>), forked from <span class="mono">develop</span>.</td></tr>
+        <tr><td><span class="tag tag-fr">FR4</span></td><td>Break a ticket into <span class="mono">Task</span> rows; each task gets its own branch + worktree forked from the <i>ticket</i> branch, never from <span class="mono">develop</span> directly.</td></tr>
+        <tr><td><span class="tag tag-fr">FR5</span></td><td>CLI spawner (<span class="mono">quorum run --task &lt;id&gt; --agent claude|codex</span>) launches the CLI agent routed through the billion-context proxy, with an MCP config pointing at Quorum's context server and the matching <span class="mono">RoleDef</span> markdown injected as system context.</td></tr>
+        <tr><td><span class="tag tag-fr">FR6</span></td><td>MCP context server exposes read/write tools over the shared schema: <span class="mono">get_ticket_context</span>, <span class="mono">log_decision</span>, <span class="mono">update_requirement_status</span>, <span class="mono">log_test_result</span>, <span class="mono">get_role_definition</span>.</td></tr>
+        <tr><td><span class="tag tag-fr">FR7</span></td><td>Cross-review gate: a task authored by Claude is reviewed by Codex and vice versa. A task cannot merge without a <span class="mono">ReviewRecord.verdict = approved</span>.</td></tr>
+        <tr><td><span class="tag tag-fr">FR8</span></td><td>Local merge mechanism (<span class="mono">quorum merge-task --task &lt;id&gt;</span>): merges the approved task branch into the ticket worktree, then deletes the task branch + worktree.</td></tr>
+        <tr><td><span class="tag tag-fr">FR9</span></td><td>Once every task for a ticket is merged and the ticket's own e2e tests pass, <span class="mono">quorum open-pr --ticket &lt;id&gt;</span> pushes the ticket branch and opens the real Azure DevOps PR.</td></tr>
+        <tr><td><span class="tag tag-fr">FR10</span></td><td>Reuse the existing <span class="mono">ccd_pr</span> / steward watch loop on that PR until merged or closed; never auto-merge. That reused tooling is also the outgoing PR's durable identity and review-cycle history — Quorum doesn't duplicate what it already does.</td></tr>
+        <tr><td><span class="tag tag-fr">FR11</span></td><td>Incoming PR Review orchestration: poll Azure DevOps for PRs where you're a required reviewer. Each <span class="mono">ReviewCycle</span> is keyed uniquely by (PR, source revision) and claimed — inserted as <span class="mono">running</span> — before the review agent spawns, so a retry, an overlapping poll, or a revision seen before can never open a second cycle for it; on a genuinely new or changed revision, run a review agent and post inline findings, resuming from whatever that cycle already posted rather than duplicating threads.</td></tr>
+        <tr><td><span class="tag tag-fr">FR12</span></td><td>Local RAG (pgvector) over the target repo's code and over past <span class="mono">Finding</span> rows, so a review agent retrieves only the relevant slice of codebase + review history instead of the whole diff and whole repo.</td></tr>
+        <tr><td><span class="tag tag-fr">FR13</span></td><td>Deterministic script runner for every rule-based step, not only document conversion (markdown→HTML, markdown/HTML→PDF/DOCX): opening a PR, polling an existing review thread for a new reply, running account-switch handoff, watching the 5-hour usage window, and pause/resume — all plain scripts, never an LLM prompt.</td></tr>
+        <tr><td><span class="tag tag-fr">FR14</span></td><td>Multi-account rotation, run as a script, not an agent decision: watch each account's rolling 5-hour usage window, and on exhaustion stop the running process, swap the credential, and resume via that CLI's own session-continuation mechanism (Claude Code's <span class="mono">--resume</span>/<span class="mono">--continue</span>, Codex's <span class="mono">resume</span>) pointed at the same worktree — Quorum doesn't invent session continuity, it drives each CLI's own. Structured progress (what's decided, what's left) survives the switch via the DB/MCP server regardless; pause/resume works the same way — the script actually stops and restarts the process, not just flips <span class="mono">Task.status</span>.</td></tr>
+        <tr><td><span class="tag tag-fr">FR15</span></td><td>Role-definition screen: one markdown file per agent role (planner, coder, reviewer, tester); every spawn of that role injects the current markdown automatically.</td></tr>
+        <tr><td><span class="tag tag-fr">FR16</span></td><td>Orchestration screen: live table of every <span class="mono">AgentRun</span> — status, account, task, worktree path, and token/compression stats pulled from billion-context's own <span class="mono">/__bili/stats</span>.</td></tr>
+        <tr><td><span class="tag tag-fr">FR17</span></td><td>Configuration screen: edit the phase→skill mapping, poll intervals, account pool, and worktree root — no redeploy needed.</td></tr>
+        <tr><td><span class="tag tag-fr">FR18</span></td><td>Gated Jira write-back: add a comment, or set the description if empty, only on your explicit trigger — whether you fire it at the end of plan mode or later (e.g. once the ticket merges). One gate, one mechanism (<span class="mono">quorum push-to-jira</span>), usable at either point; never automatic, never any other field.</td></tr>
+        <tr><td><span class="tag tag-fr">FR19</span></td><td>Per-ticket document graph screen: every <span class="mono">Requirement</span>, <span class="mono">Decision</span>, <span class="mono">TestCase</span>, <span class="mono">Task</span> and <span class="mono">Document</span> for a ticket, cross-linked and browsable from one page.</td></tr>
+        <tr><td><span class="tag tag-fr">FR20</span></td><td>Phase-aware skill injection: the orchestration layer prepends the right skill invocation for the current phase (e.g. plan → <span class="mono">brainstorming</span> + <span class="mono">grilling</span>; coding/decisions → <span class="mono">ponytail</span>) so the right discipline applies without typing it each time.</td></tr>
+        <tr><td><span class="tag tag-fr">FR21</span></td><td>RAG-backed decision memory, scoped to the whole lifecycle, not only incoming PR review: every back-and-forth round between you, Claude and Codex — ticket clarification, a design call during planning, a cross-review finding, a test-failure triage — retrieves prior <span class="mono">Decision</span>/<span class="mono">Finding</span> rows and related code before an agent re-derives or re-asks something already settled.</td></tr>
+        <tr><td><span class="tag tag-fr">FR22</span></td><td>Secrets screen: paste any credential <i>Quorum itself</i> needs directly (Jira API token, Azure DevOps PAT, an embedding-API key if one is ever used) into one page; it is written straight into the OS's own credential store, keyed by name — never into a file or into Postgres. Every script or service that needs it fetches it by that key at the moment it's needed. Claude Code's and Codex's own sign-in stays exactly as it is today (<span class="mono">claude login</span> / <span class="mono">codex login</span>, each CLI's own credential storage) — Quorum never intercepts or re-stores those.</td></tr>
+      </table>
+
+      <h3 class="font-semibold text-lg mb-2 mt-6">Non-Functional Requirements</h3>
+      <table class="text-sm">
+        <tr><th class="w-16">ID</th><th>Requirement</th></tr>
+        <tr><td><span class="tag tag-nfr">NFR1</span></td><td><b>Token efficiency</b> — track tokens/run and billion-context prefix-cache hit rate (target ≥90%); any purely mechanical task must consume zero model tokens.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR2</span></td><td><b>Local-first</b> — single user, no authentication layer, Postgres reachable only on localhost, nothing deployed to a shared host.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR3</span></td><td><b>Crash-safety</b> — the CLI spawner checks each running <span class="mono">AgentRun</span>'s process liveness; a dead process with no terminal status gets marked <span class="mono">orphaned</span>. A killed merge never leaves a half-merged worktree: <span class="mono">merge-task</span> aborts cleanly on conflict (<span class="mono">git merge --abort</span>) and the task branch/worktree survives untouched for a retry.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR4</span></td><td><b>Auditability</b> — every decision, review cycle and merge is an appended, permanent DB row; documents are versioned, never overwritten in place.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR5</span></td><td><b>Extensibility</b> — <span class="mono">Account.provider</span> and <span class="mono">AgentRun.agent</span> are a validated string against a small <span class="mono">Provider</span> lookup table, not a hardcoded SQL enum, so a new agent CLI beyond Claude/Codex needs only a new lookup row and a spawn adapter, no migration.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR6</span></td><td><b>Observability</b> — per-run token usage, compression ratio and rough cost are visible on the orchestration screen, sourced from billion-context's stats endpoint.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR7</span></td><td><b>Durability</b> — nightly local <span class="mono">pg_dump</span>; no cloud dependency for backup.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR8</span></td><td><b>Secrets</b> — credentials Quorum itself holds (Jira, Azure DevOps, any directly-used API key) are never stored in a file or in Postgres; they live only in the OS's own credential store (e.g. Windows Credential Manager, whose per-entry size limit comfortably fits a token or PAT), written through the Secrets screen (FR22) and read back by key name at the moment a script needs them. Never logged in plaintext, never sent anywhere but their own APIs. Every local service and Postgres itself bind to loopback only (NFR2) — nothing on the machine's network interface.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR9</span></td><td><b>Poller discipline</b> — back off on API errors; never open a second review cycle for a PR revision already reviewed.</td></tr>
+        <tr><td><span class="tag tag-nfr">NFR10</span></td><td><b>Performance</b> — list views paginate; <span class="mono">ticket_id</span>/<span class="mono">status</span> are indexed so queries stay fast at thousands of <span class="mono">AgentRun</span> rows.</td></tr>
+      </table>
+    </section>
+
+    <!-- 4. ARCHITECTURE -->
+    <section id="architecture">
+      <h2 class="text-2xl font-bold mb-3">4. System Architecture</h2>
+      <figure class="card p-4">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1176 669" role="img" aria-label="Quorum system architecture across client, core services, data, agent execution and external integrations: the API coordinates client requests and agent runs, while the scheduler sends Azure DevOps reviews through the same CLI spawner." font-family="system-ui, sans-serif" font-size="12" fill="currentColor">
+  <defs>
+    <marker id="architecture-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="16" y="74" font-weight="700">Client</text>
+  <text x="16" y="216" font-weight="700">Core services</text>
+  <text x="16" y="336" font-weight="700">Data</text>
+  <text x="16" y="456" font-weight="700">Agent execution</text>
+  <text x="16" y="610" font-weight="700">External integrations</text>
+
+  <rect x="152" y="48" width="160" height="60" rx="6" fill="none" stroke="currentColor"/>
+  <text x="232" y="74" text-anchor="middle" font-weight="600">Dashboard</text>
+  <text x="232" y="92" text-anchor="middle">React</text>
+  <rect x="356" y="48" width="180" height="60" rx="6" fill="none" stroke="currentColor"/>
+  <text x="446" y="74" text-anchor="middle" font-weight="600">quorum CLI</text>
+
+  <rect x="152" y="186" width="160" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="232" y="216" text-anchor="middle" font-weight="600">API Server</text>
+  <text x="232" y="234" text-anchor="middle">Fastify · REST</text>
+  <rect x="356" y="186" width="180" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="446" y="216" text-anchor="middle" font-weight="600">MCP Context Server</text>
+  <text x="446" y="234" text-anchor="middle">get / log / update</text>
+  <rect x="580" y="186" width="190" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="675" y="216" text-anchor="middle" font-weight="600">Scheduler / Poller</text>
+  <text x="675" y="234" text-anchor="middle">Required-reviewer PRs</text>
+  <rect x="810" y="186" width="350" height="80" rx="6" fill="none" stroke="currentColor"/>
+  <text x="985" y="216" text-anchor="middle" font-weight="600">Script Runner</text>
+  <text x="985" y="234" text-anchor="middle">md → html · md/html → pdf/docx</text>
+  <text x="985" y="252" text-anchor="middle">open-pr · account-switch · rate-limit-watch</text>
+
+  <rect x="152" y="308" width="160" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="232" y="336" text-anchor="middle" font-weight="600">Postgres</text>
+  <text x="232" y="354" text-anchor="middle">Tickets · tasks · runs</text>
+  <rect x="356" y="308" width="180" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="446" y="336" text-anchor="middle" font-weight="600">pgvector / Local RAG</text>
+  <text x="446" y="354" text-anchor="middle">Code · decisions · findings</text>
+  <text x="546" y="354">embeddings</text>
+
+  <rect x="152" y="428" width="160" height="78" rx="6" fill="none" stroke="currentColor"/>
+  <text x="232" y="456" text-anchor="middle" font-weight="600">CLI Spawner</text>
+  <text x="232" y="474" text-anchor="middle">Account rotation</text>
+  <rect x="356" y="428" width="180" height="78" rx="6" fill="none" stroke="currentColor"/>
+  <text x="446" y="456" text-anchor="middle" font-weight="600">Git Worktree Manager</text>
+  <text x="446" y="474" text-anchor="middle">Ticket + task worktrees</text>
+  <rect x="580" y="428" width="190" height="78" rx="6" color="#D97757" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="675" y="456" text-anchor="middle" font-weight="600">bili</text>
+  <text x="675" y="474" text-anchor="middle">Billion-context proxy</text>
+  <text x="675" y="492" text-anchor="middle">Model-driven compression</text>
+  <rect x="810" y="428" width="155" height="78" rx="6" fill="none" stroke="currentColor"/>
+  <text x="887.5" y="456" text-anchor="middle" font-weight="600">Claude Code CLI</text>
+  <rect x="1005" y="428" width="155" height="78" rx="6" fill="none" stroke="currentColor"/>
+  <text x="1082.5" y="456" text-anchor="middle" font-weight="600">Codex CLI</text>
+
+  <rect x="152" y="582" width="160" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="232" y="610" text-anchor="middle" font-weight="600">Jira</text>
+  <text x="232" y="628" text-anchor="middle">Read + gated write</text>
+  <rect x="580" y="582" width="190" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="675" y="610" text-anchor="middle" font-weight="600">Azure DevOps</text>
+  <text x="675" y="628" text-anchor="middle">Repos / PRs</text>
+  <rect x="810" y="582" width="155" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="887.5" y="610" text-anchor="middle" font-weight="600">Anthropic API</text>
+  <rect x="1005" y="582" width="155" height="64" rx="6" fill="none" stroke="currentColor"/>
+  <text x="1082.5" y="610" text-anchor="middle" font-weight="600">OpenAI API</text>
+
+  <path d="M200 108 V186" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="208" y="150">calls</text>
+  <path d="M446 108 V134 H248 V186" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="347" y="126" text-anchor="middle">calls</text>
+  <path d="M288 186 V158 H985 V186" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="637" y="150" text-anchor="middle">runs scripts</text>
+  <path d="M232 250 V308" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="224" y="282" text-anchor="end">reads / writes</text>
+  <path d="M288 250 V286 H446 V250" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="367" y="278" text-anchor="middle">reads / writes</text>
+  <path d="M152 234 H132 V410 H192 V428" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="124" y="282" text-anchor="end">starts runs</text>
+  <path d="M628 250 V386 H264 V428" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="446" y="378" text-anchor="middle">triggers reviews</text>
+  <path d="M312 466 H356" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="334" y="458" text-anchor="middle">uses</text>
+  <path d="M302 428 V410 H644 V428" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="473" y="402" text-anchor="middle">then launches</text>
+  <path d="M744 428 V410 H1082.5 V428" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="913" y="402" text-anchor="middle">launches</text>
+  <path d="M770 478 H810" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="790" y="470" text-anchor="middle">starts</text>
+  <path d="M722 250 V286 H790 V402 M790 418 V454" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+  <path d="M790 486 V552 H675 V582" fill="none" stroke="currentColor" stroke-dasharray="5 4" marker-end="url(#architecture-arrow)"/>
+  <text x="732.5" y="544" text-anchor="middle">polls PRs</text>
+  <path d="M887.5 506 V582" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="895.5" y="548">calls</text>
+  <path d="M1082.5 506 V582" fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)"/>
+  <text x="1090.5" y="548">calls</text>
+</svg>
+        <figcaption class="text-xs text-stone-500 mt-2">Four layers: client UIs, core services (API + MCP + poller + script runner), data (Postgres + pgvector), and agent execution — every CLI agent is launched inside a git worktree and routed through the billion-context proxy before it ever reaches a model API. Dashed arrows are polling / on-demand paths; solid are request paths.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 5. TICKET FLOW -->
+    <section id="ticket-flow">
+      <h2 class="text-2xl font-bold mb-3">5. Ticket Lifecycle Flow</h2>
+      <figure class="card p-4 overflow-x-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1656 296" role="img" aria-label="Ticket lifecycle: tasks run in parallel and receive opposite-provider reviews before merging one at a time and passing end-to-end tests on the exact commit." font-family="system-ui, sans-serif" font-size="12" fill="currentColor">
+  <defs>
+    <marker id="ticket-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <rect x="16" y="102" width="104" height="92" rx="6" fill="none" stroke="currentColor"/>
+  <text x="68" y="144" text-anchor="middle" font-weight="600">Jira fetch</text>
+  <text x="68" y="162" text-anchor="middle">Read-only</text>
+  <rect x="164" y="102" width="128" height="92" rx="6" fill="none" stroke="currentColor"/>
+  <text x="228" y="126" text-anchor="middle" font-weight="600">Plan mode</text>
+  <text x="228" y="144" text-anchor="middle">Brainstorming</text>
+  <text x="228" y="162" text-anchor="middle">+ grilling</text>
+  <rect x="338" y="102" width="136" height="92" rx="6" fill="none" stroke="currentColor"/>
+  <text x="406" y="126" text-anchor="middle" font-weight="600">FR/NFR + tests</text>
+  <text x="406" y="144" text-anchor="middle">Requirement rows</text>
+  <text x="406" y="162" text-anchor="middle">TestCase rows</text>
+
+  <rect x="550" y="26" width="140" height="82" rx="6" fill="none" stroke="currentColor"/>
+  <text x="620" y="50" text-anchor="middle" font-weight="600">Task worktree</text>
+  <text x="620" y="68" text-anchor="middle">Claude authors</text>
+  <text x="620" y="86" text-anchor="middle">ponytail + coding</text>
+  <rect x="550" y="188" width="140" height="82" rx="6" fill="none" stroke="currentColor"/>
+  <text x="620" y="212" text-anchor="middle" font-weight="600">Task worktree</text>
+  <text x="620" y="230" text-anchor="middle">Codex authors</text>
+  <text x="620" y="248" text-anchor="middle">ponytail + coding</text>
+  <rect x="798" y="26" width="112" height="82" rx="6" fill="none" stroke="currentColor"/>
+  <text x="854" y="68" text-anchor="middle" font-weight="600">Cross-review</text>
+  <rect x="798" y="188" width="112" height="82" rx="6" fill="none" stroke="currentColor"/>
+  <text x="854" y="230" text-anchor="middle" font-weight="600">Cross-review</text>
+
+  <rect x="996" y="102" width="136" height="92" rx="6" fill="none" stroke="currentColor"/>
+  <text x="1064" y="126" text-anchor="middle" font-weight="600">Merge into</text>
+  <text x="1064" y="144" text-anchor="middle" font-weight="600">ticket worktree</text>
+  <text x="1064" y="162" text-anchor="middle">One at a time</text>
+  <rect x="1184" y="102" width="124" height="92" rx="6" fill="none" stroke="currentColor"/>
+  <text x="1246" y="126" text-anchor="middle" font-weight="600">Ticket e2e</text>
+  <text x="1246" y="144" text-anchor="middle">Pre-written tests</text>
+  <text x="1246" y="162" text-anchor="middle">Exact commit</text>
+  <rect x="1356" y="102" width="102" height="92" rx="6" fill="none" stroke="currentColor"/>
+  <text x="1407" y="144" text-anchor="middle" font-weight="600">Open PR</text>
+  <text x="1407" y="162" text-anchor="middle">Azure DevOps</text>
+  <rect x="1506" y="102" width="134" height="92" rx="6" color="#D97757" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="1573" y="126" text-anchor="middle" font-weight="600">Merge / gated</text>
+  <text x="1573" y="144" text-anchor="middle" font-weight="600">Jira write-back</text>
+  <text x="1573" y="162" text-anchor="middle">Explicit trigger</text>
+  <text x="1573" y="180" text-anchor="middle">Here or earlier</text>
+
+  <path d="M120 148 H164" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="142" y="140" text-anchor="middle">plans</text>
+  <path d="M292 148 H338" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="315" y="140" text-anchor="middle">writes</text>
+  <path d="M474 148 H498 M498 67 V229" fill="none" stroke="currentColor"/>
+  <path d="M498 67 H550" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="524" y="59" text-anchor="middle">assigns</text>
+  <path d="M498 229 H550" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="524" y="221" text-anchor="middle">assigns</text>
+  <path d="M690 67 H798" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="744" y="59" text-anchor="middle">Codex reviews</text>
+  <path d="M690 229 H798" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="744" y="221" text-anchor="middle">Claude reviews</text>
+  <path d="M910 67 H953 V134 H996" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="953" y="59" text-anchor="middle">queues merge</text>
+  <path d="M910 229 H953 V162 H996" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="953" y="221" text-anchor="middle">queues merge</text>
+  <path d="M1132 148 H1184" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="1158" y="140" text-anchor="middle">tests</text>
+  <path d="M1308 148 H1356" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="1332" y="140" text-anchor="middle">passes</text>
+  <path d="M1458 148 H1506" fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)"/>
+  <text x="1482" y="140" text-anchor="middle">merges</text>
+</svg>
+        <figcaption class="text-xs text-stone-500 mt-2">A ticket spawns N task worktrees off its own branch, each forked from the <i>ticket</i> branch (itself forked from <span class="mono">develop</span>) — never from <span class="mono">develop</span> directly. Each task is cross-reviewed by the <i>opposite</i> provider from the one that authored it (a Claude-authored task is reviewed by Codex and vice versa, bound to the exact commit being merged) before a local merge; merges into the ticket worktree are serialized one at a time, and each completed merge is recorded as an append-only row before the task branch/worktree is torn down. Only after every task is merged and the ticket's own e2e suite passes, on the commit actually being pushed, does a real PR get opened. *The Jira write-back is the same gated trigger (FR18) usable at either point — end of plan mode or after merge — never automatic either way.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 6. PR REVIEW LOOP -->
+    <section id="pr-review-flow">
+      <h2 class="text-2xl font-bold mb-3">6. Incoming PR Review Orchestration</h2>
+      <figure class="card p-4">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1384 224" role="img" aria-label="Incoming Azure DevOps PR review loop: a unique claim per PR and revision prevents duplicate reviews, and unchanged revisions return directly to polling." font-family="system-ui, sans-serif" font-size="12" fill="currentColor">
+  <defs>
+    <marker id="pr-review-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <rect x="16" y="72" width="128" height="88" rx="6" fill="none" stroke="currentColor"/>
+  <text x="80" y="112" text-anchor="middle" font-weight="600">Poll Azure DevOps</text>
+  <text x="80" y="130" text-anchor="middle">Every N min</text>
+  <path d="M198 116 L296 62 L394 116 L296 170 Z" fill="none" stroke="currentColor"/>
+  <text x="296" y="112" text-anchor="middle" font-weight="600">Revision changed</text>
+  <text x="296" y="130" text-anchor="middle">vs last reviewed?</text>
+  <rect x="444" y="72" width="152" height="88" rx="6" color="#D97757" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="520" y="94" text-anchor="middle" font-weight="600">Claim ReviewCycle</text>
+  <text x="520" y="112" text-anchor="middle">Unique per PR + revision</text>
+  <text x="520" y="130" text-anchor="middle">Prevents duplicate</text>
+  <text x="520" y="148" text-anchor="middle">reviews</text>
+  <rect x="656" y="72" width="152" height="88" rx="6" fill="none" stroke="currentColor"/>
+  <text x="732" y="94" text-anchor="middle" font-weight="600">Local RAG retrieval</text>
+  <text x="732" y="112" text-anchor="middle">Changed files</text>
+  <text x="732" y="130" text-anchor="middle">This PR’s prior findings</text>
+  <rect x="868" y="72" width="124" height="88" rx="6" fill="none" stroke="currentColor"/>
+  <text x="930" y="112" text-anchor="middle" font-weight="600">Review agent</text>
+  <text x="930" y="130" text-anchor="middle">Claude or Codex</text>
+  <rect x="1052" y="72" width="122" height="88" rx="6" fill="none" stroke="currentColor"/>
+  <text x="1113" y="94" text-anchor="middle" font-weight="600">Post findings</text>
+  <text x="1113" y="112" text-anchor="middle">Inline threads</text>
+  <text x="1113" y="130" text-anchor="middle">Idempotent</text>
+  <rect x="1234" y="72" width="134" height="88" rx="6" fill="none" stroke="currentColor"/>
+  <text x="1301" y="112" text-anchor="middle" font-weight="600">Record ReviewCycle</text>
+
+  <path d="M144 116 H198" fill="none" stroke="currentColor" marker-end="url(#pr-review-arrow)"/>
+  <text x="171" y="108" text-anchor="middle">checks</text>
+  <path d="M394 116 H444" fill="none" stroke="currentColor" marker-end="url(#pr-review-arrow)"/>
+  <text x="419" y="108" text-anchor="middle">yes</text>
+  <path d="M596 116 H656" fill="none" stroke="currentColor" marker-end="url(#pr-review-arrow)"/>
+  <text x="626" y="108" text-anchor="middle">retrieves</text>
+  <path d="M808 116 H868" fill="none" stroke="currentColor" marker-end="url(#pr-review-arrow)"/>
+  <text x="838" y="90" text-anchor="middle">supplies</text>
+  <text x="838" y="106" text-anchor="middle">context</text>
+  <path d="M992 116 H1052" fill="none" stroke="currentColor" marker-end="url(#pr-review-arrow)"/>
+  <text x="1022" y="108" text-anchor="middle">submits</text>
+  <path d="M1174 116 H1234" fill="none" stroke="currentColor" marker-end="url(#pr-review-arrow)"/>
+  <text x="1204" y="108" text-anchor="middle">records</text>
+  <path d="M296 62 V42 Q296 30 284 30 H92 Q80 30 80 42 V72" fill="none" stroke="currentColor" stroke-dasharray="5 4" marker-end="url(#pr-review-arrow)"/>
+  <text x="188" y="22" text-anchor="middle">no change</text>
+  <path d="M1301 160 V188 Q1301 200 1289 200 H92 Q80 200 80 188 V160" fill="none" stroke="currentColor" marker-end="url(#pr-review-arrow)"/>
+  <text x="690.5" y="192" text-anchor="middle">wait for next revision</text>
+</svg>
+        <figcaption class="text-xs text-stone-500 mt-2">A cycle is claimed (inserted as <span class="mono">running</span>, unique on PR+revision) before the agent spawns, so a retry or an overlapping poll can never open a second one for the same revision; an author reply with no new revision is activity on the <i>existing</i> cycle, not a new one. The RAG step is what keeps each cycle cheap: only the changed files' relevant chunks and prior findings on that PR are retrieved, not the whole repo and not the whole prior review history.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 6b. RAG SCOPE -->
+    <section id="rag-scope">
+      <h2 class="text-2xl font-bold mb-3">RAG Scope &amp; Design Borrowed From the CI Reviewbot</h2>
+      <div class="card p-4 mb-4">
+        <p class="text-sm text-stone-700"><b>Scope correction from Section 6:</b> the local RAG is not a PR-review-only feature. It is the one shared context index every phase of the ticket lifecycle queries, any time the loop goes back and forth between you, Claude and Codex — plan-mode clarification, a design decision mid-coding, the cross-review gate before a task merges (FR7), incoming PR review (FR11), or triaging a failing test. One index, embedded once, queried everywhere — not a separate store per phase.</p>
+      </div>
+      <table class="text-sm mb-4">
+        <tr><th>Phase</th><th>What it retrieves from RAG</th></tr>
+        <tr><td>Plan mode (ticket intake)</td><td>Past <span class="mono">Decision</span> rows on similar requirements elsewhere in the codebase, so <span class="mono">grilling</span>/<span class="mono">brainstorming</span> don't re-ask a question already settled on an earlier ticket.</td></tr>
+        <tr><td>Task cross-review gate (FR7)</td><td>Similar code + prior <span class="mono">Finding</span> rows for the pattern being reviewed, before Codex/Claude starts Grep-ing the repo cold.</td></tr>
+        <tr><td>Incoming PR review (FR11)</td><td>Changed-file-relevant code chunks + this PR's own prior cycles' findings (Section 6).</td></tr>
+        <tr><td>Test-failure triage</td><td>Prior fixes for a similar failure signature, so a recurring flake/bug class is recognized instead of re-diagnosed from zero.</td></tr>
+      </table>
+      <p class="text-sm text-stone-700 mb-2"><b>What Quorum borrows from <span class="mono">ci/jenkins/claude-review.Jenkinsfile</span></b> (test-ops's own CI reviewer) — the design, not its specific rules/schema. Quorum's agents run <i>your</i> skills (ponytail, grilling, code-review, pr-review-personal — Section 8), not a bespoke findings schema; what's reused is the engineering around them:</p>
+      <ul class="list-disc ml-5 text-sm text-stone-700 space-y-1">
+        <li><b>Cheap-searcher / expensive-judge split</b> — a cheaper-model subagent does the wide Grep/RAG-assisted search; the primary agent (running your skill) only judges, same division the Jenkinsfile's <span class="mono">agents.json</span> code-reader helper already does.</li>
+        <li><b>Identical system prompt → prompt-cache reuse</b> — a <span class="mono">RoleDef</span>'s markdown is sent as the system prompt, byte-identical across every run of that role, exactly like the Jenkinsfile sending <span class="mono">rules.md</span> as a cached system prompt instead of inlining it per run. Free token savings, no billion-context or RAG involved.</li>
+        <li><b>Idempotent writes</b> — <span class="mono">log_decision</span>/<span class="mono">log_finding</span> dedupe before inserting, mirroring <span class="mono">post-findings.ps1</span> never re-posting a finding already on the thread.</li>
+        <li><b>Tooling-integrity check before any side effect</b> — before <span class="mono">merge-task</span>, <span class="mono">open-pr</span>, or a Jira write-back, Quorum hashes the <span class="mono">RoleDef</span>/skill files that governed the run, the same defence the Jenkinsfile applies to its own review scripts before posting with a write-capable credential.</li>
+        <li><b>Turn/diff-sized budget</b> — the CLI spawner sizes a run's max-turns from the task's diff/requirement size, same as <span class="mono">prepare-context.ps1</span> does today.</li>
+      </ul>
+    </section>
+
+    <!-- 7. TOKEN STRATEGY -->
+    <section id="token-strategy">
+      <h2 class="text-2xl font-bold mb-3">7. Token-Reduction Strategy</h2>
+      <table class="text-sm">
+        <tr><th>Mechanism</th><th>What it replaces</th><th>How</th></tr>
+        <tr><td><b>MCP context server</b></td><td>Pasting/re-explaining ticket history into every new agent prompt</td><td>Agents call narrow tools (<span class="mono">get_ticket_context</span>) that return only the current ticket's live requirements/decisions/open tasks — not a full transcript.</td></tr>
+        <tr><td><b>billion-context proxy</b></td><td>Manual/automatic context compaction losing earlier decisions</td><td>Every CLI agent process is launched through <span class="mono">bili</span>; the model itself decides what to fold into a summary and what to keep live, with prefix-cache preserved so cost stays low across a month-long ticket.</td></tr>
+        <tr><td><b>Script runner — document conversion</b></td><td>Asking an LLM to "convert this doc to PDF/DOCX/HTML"</td><td>Plain deterministic Node scripts (pandoc-backed or library-backed) triggered by the dashboard/CLI — zero model tokens for mechanical transforms.</td></tr>
+        <tr><td><b>Script runner — orchestration mechanics</b></td><td>An agent spending tokens to open a PR, check an existing thread for a new reply, decide when to switch accounts, or track its own rate limit</td><td>Plain scripts drive all of it: <span class="mono">quorum open-pr</span> (only once every task is merged and e2e passes on the exact commit being pushed), a thread-poll script that diffs reply counts against the DB, an account-switch script that stops the process and relaunches the CLI's own session-resume against the next account on the <i>same</i> worktree, a 5-hour usage-window watcher per <span class="mono">Account</span>, and pause/resume that actually stops/restarts the process (not just a status flip).</td></tr>
+        <tr><td><b>Local RAG (pgvector)</b></td><td>Feeding an agent the entire diff/repo/history for context, at <i>any</i> point two or three of (you, Claude, Codex) go back and forth — not only incoming PR review</td><td>Embeddings over the target repo's code plus every <span class="mono">Decision</span> and <span class="mono">Finding</span> row ever logged; retrieval returns only the top-k relevant chunks — the same index backs plan-mode Q&amp;A, the task cross-review gate (FR7), incoming PR review (FR11), and test-failure triage alike.</td></tr>
+        <tr><td><b>graphify</b> (already a global rule)</td><td>Grepping/reading a whole codebase to answer "where is X"</td><td>Reused as-is — any agent spawned by Quorum inherits your existing global CLAUDE.md rule to query the knowledge graph before raw Glob/Grep/Read.</td></tr>
+        <tr><td><b>Account rotation via shared DB</b></td><td>Context loss when switching Claude/Codex accounts mid-ticket</td><td>Context lives in Postgres/MCP, not in any one CLI session — a new account's agent re-attaches to the same <span class="mono">Task</span> and continues from the DB state.</td></tr>
+      </table>
+    </section>
+
+    <!-- 8. SKILLS -->
+    <section id="skills">
+      <h2 class="text-2xl font-bold mb-3">8. Skill / Workflow Mapping</h2>
+      <p class="text-stone-600 text-sm mb-3">The orchestration layer injects the right skill invocation per phase automatically (FR20), so the discipline applies without you typing it on every spawn.</p>
+      <table class="text-sm">
+        <tr><th>Phase</th><th>Skill(s) invoked</th><th>Why here</th></tr>
+        <tr><td>Ticket intake / plan mode</td><td class="mono text-xs">brainstorming, grilling, domain-modeling, write-prd</td><td>Interrogate the vague ticket before anything is built; produce the FR/NFR list plan mode needs.</td></tr>
+        <tr><td>Requirement review</td><td class="mono text-xs">review-prd</td><td>Sanity-check the spec before tasks are cut from it.</td></tr>
+        <tr><td>Test design</td><td class="mono text-xs">tdd, gsd-add-tests</td><td>Tests are written against success criteria before implementation starts.</td></tr>
+        <tr><td>Decisions &amp; coding (every task)</td><td class="mono text-xs">ponytail (full)</td><td>Shortest working diff, no speculative abstraction — your default coding discipline.</td></tr>
+        <tr><td>Cross-review (task gate)</td><td class="mono text-xs">code-review, ponytail-review, security-review</td><td>The opposite agent's review pass before a task can merge into the ticket worktree.</td></tr>
+        <tr><td>Codebase lookup (any agent, any phase)</td><td class="mono text-xs">graphify</td><td>Already a standing global rule — reused unchanged inside every spawned agent.</td></tr>
+        <tr><td>Verification before marking a task done</td><td class="mono text-xs">verification-before-completion</td><td>No task is "done" on an agent's say-so alone.</td></tr>
+        <tr><td>Incoming PR review orchestration</td><td class="mono text-xs">pr-review-personal, pr-review-comments</td><td>Your existing, already-tuned review checklist and posting mechanics, now run on a schedule instead of by hand.</td></tr>
+        <tr><td>Ticket PR lifecycle watch</td><td class="mono text-xs">steward (ccd_pr tools)</td><td>CI/conflict/review-comment handling on the ticket's own outgoing PR.</td></tr>
+        <tr><td>Docs, PR descriptions, dashboard copy</td><td class="mono text-xs">humanizer</td><td>Any user-facing prose an agent writes gets de-AI-ified before it's shown or posted.</td></tr>
+      </table>
+    </section>
+
+    <!-- 9. DATA MODEL -->
+    <section id="data-model">
+      <h2 class="text-2xl font-bold mb-3">9. Data Model</h2>
+      <div class="grid md:grid-cols-2 gap-4 text-xs">
+        <pre class="card p-4 mono overflow-x-auto">Ticket        id, jira_key, title, description, status,
+              branch_name, worktree_path, created_at
+Requirement   id, ticket_id, type(FR|NFR), text,
+              success_criteria, status
+Decision      id, ticket_id, requirement_id?, text,
+              made_at, made_by(agent|user)
+TestCase      id, ticket_id, requirement_id, description,
+              kind(e2e|manual), status
+Task          id, ticket_id, title, assignee_role,
+              branch_name, worktree_path, status, merged_at
+AgentRun      id, task_id?, incoming_review_id?, agent, account_id,
+              cli_session_id, status, tokens_used,
+              compression_ratio, started_at, ended_at
+              # exactly one of task_id / incoming_review_id is set — an
+              # incoming PR review owns a run with no ticket task</pre>
+        <pre class="card p-4 mono overflow-x-auto">ReviewRecord     id, task_id, reviewer_agent, verdict,
+                 comment, finding_id?, created_at
+                 # finding_id links a cross-review finding into the same
+                 # Finding table PR review uses — one RAG index either way
+Document         id, ticket_id, task_id?, kind(spec|test-plan|design),
+                 content_md, version  # new version = new row, prior ones stay browsable
+RoleDef          id, name, markdown_body
+Account          id, provider, label,
+                 credential_ref, rate_limit_state  # provider: string, FK to a small Provider lookup table
+Secret           key, kind(jira|azdo|embedding-api),
+                 updated_at  # OS keyring only — no value column, ever
+Provider         name(claude|codex|...), spawn_adapter  # lookup row, not an enum — extend without a migration
+IncomingReview   id, org, project, repo, pr_id, title, author,
+                 status, last_source_version, last_checked_at
+ReviewCycle      id, incoming_review_id, source_revision,
+                 cycle_number, agent, status(claimed|running|done),
+                 started_at, ended_at, verdict
+                 # unique on (incoming_review_id, source_revision)
+Finding          id, review_cycle_id, file, line, severity,
+                 summary, posted, azdo_thread_id</pre>
+      </div>
+      <p class="text-xs text-stone-500 mt-2">Comments-per-ticket need no separate entity — they're <span class="mono">Decision</span>/<span class="mono">Document</span> rows with a thread shape (YAGNI on a dedicated Comment table for v1).</p>
+    </section>
+
+    <!-- 10. CODE STRUCTURE -->
+    <section id="code-structure">
+      <h2 class="text-2xl font-bold mb-3">10. Code Structure</h2>
+      <pre class="card p-4 mono text-xs overflow-x-auto">quorum/
+├─ apps/
+│  ├─ web/                     # React dashboard (ticket board, doc graph, orchestration, PR reviews, config, roles)
+│  └─ server/                  # Fastify REST API + MCP context server (two transports, one process)
+├─ packages/
+│  ├─ db/                      # Postgres schema + migrations (Kysely/Drizzle), seed data
+│  ├─ cli/                     # `quorum` CLI: run, merge-task, open-pr, poll-reviews, push-to-jira
+│  ├─ worktree/                 # git worktree create / merge / teardown helpers
+│  ├─ context-mcp/              # MCP tool implementations backed by packages/db
+│  ├─ rag/                      # pgvector embedding + retrieval for PR-review context
+│  ├─ secrets/                  # OS credential-store wrapper (paste-once, fetch-by-key); Postgres holds only the key name
+│  ├─ scripts/                  # deterministic, zero-token automation: md→html, md/html→pdf/docx, diagram render,
+│  │                             #   open-pr, poll-review-thread, account-switch (same session+context), rate-limit-watch, pause/resume
+│  └─ integrations/
+│     ├─ jira/                  # read via Atlassian MCP; gated comment/description write
+│     └─ azure-devops/           # PR list, thread write, required-reviewer polling
+├─ config/
+│  ├─ roles/                    # planner.md, coder.md, reviewer.md, tester.md
+│  └─ orchestration.json        # phase → skill mapping, poll intervals, account pool, worktree root
+└─ docker-compose.yml           # local Postgres with the pgvector extension</pre>
+
+      <h3 id="frontend-standards" class="font-semibold text-lg mb-2 mt-6">Frontend Engineering Standards (binding)</h3>
+      <div class="card p-4 text-sm text-stone-700 space-y-2">
+        <p>The dashboard follows the same engineering rulebook as every other project of yours (<span class="mono text-xs">CLAUDE.local.md</span>, already portable across projects) — not a relaxed version because it's an internal tool.</p>
+        <ul class="list-disc ml-5 space-y-1">
+          <li><b>Clean Code / Clean Architecture (Uncle Bob)</b> — the dependency rule holds inside <span class="mono">apps/web</span> too: view components depend inward on hooks/services, never the reverse; no god component/hook spanning more than one concern (data sync, derived state, local UI state, navigation).</li>
+          <li><b>Feature-driven (FDD) structure</b> — one folder per dashboard feature (ticket-board, doc-graph, orchestration, pr-reviews, config, roles), each owning its own <span class="mono">api/</span>, <span class="mono">store/</span>, <span class="mono">hooks/</span>, <span class="mono">ui/</span>; a feature is reached only through its own <span class="mono">index.ts</span> barrel, never by importing another feature's internals.</li>
+          <li><b>No view ↔ business coupling</b> — a component renders; it never decides readiness, computes a derived value, or validates a selection inline. That logic lives in a hook or service function the component calls.</li>
+          <li><b>App is store-agnostic</b> — the app depends on a store <i>contract</i> (a hook interface), never on a concrete provider. The provider (Zustand/Redux/Jotai/whatever) sits behind that contract as a swappable implementation, isolated at one boundary — not reached into directly from feature code.</li>
+          <li><b>Centralized theme</b> — one design-tokens source (color, spacing, type scale) every component consumes; no component defines its own ad hoc styling constants.</li>
+          <li><b>Component-first workflow</b> — every component is designed and engineered on its own, with a Storybook story covering every state it can be in (loading, empty, error, populated, disabled, etc.), before it is stitched into a page. A page is assembly of already-reviewed components, never where a component is first built.</li>
+          <li><b>Memoization only where it earns its keep</b> — reach for <span class="mono">useMemo</span>/<span class="mono">useCallback</span> when a memoized child, a large-list callback, or a referential-identity dependency actually needs it, not by reflex on every prop.</li>
+          <li><b>State lives at the layer that owns it</b> — local UI state stays in the component; derived/business state lives in a hook or service; cross-feature state lives in a shared context at the layer that actually needs it — never drilled past one level.</li>
+        </ul>
+        <p class="text-xs text-stone-500">Applies to every screen in Phase 5 of the rollout: each gets its component inventory and full Storybook pass before page wiring, not after.</p>
+      </div>
+    </section>
+
+    <!-- 11. STACK -->
+    <section id="stack">
+      <h2 class="text-2xl font-bold mb-3">11. Tech Stack</h2>
+      <table class="text-sm">
+        <tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+        <tr><td>Dashboard</td><td>React + Vite + Tailwind</td><td><b>React</b> because it's your existing stack, and the engineering rules this plan just bound itself to (FDD folders, hooks-over-inline-logic, Storybook-per-component) are React-specific — switching framework would mean rewriting the rulebook too. <b>Vite, not Next.js,</b> because this is a local-only, single-user SPA: no public routes, no SEO, no server-rendering need, nothing to deploy at the edge. Next.js's routing/SSR/build machinery is exactly the kind of framework weight your own rules (Part B §7) say to audit before adding — a plain React Router SPA on Vite's dev server does everything this dashboard needs, with a lighter build and faster local iteration.</td></tr>
+        <tr><td>API / MCP server</td><td>Node.js + TypeScript, Fastify</td><td>One language across CLI, server and scripts; Fastify is thin enough not to need the "framework-weight audit" your own review rules call for.</td></tr>
+        <tr><td>Database</td><td>PostgreSQL + pgvector extension</td><td>Relational core (tickets/tasks/runs) plus vector search in one engine — no second NoSQL/vector store to run.</td></tr>
+        <tr><td>Context compression</td><td>billion-context (<span class="mono">bili</span> proxy)</td><td>Purpose-built for exactly this: model-driven compression with prefix-cache intact, works with Claude Code and Codex CLI via its native plugins.</td></tr>
+        <tr><td>Git isolation</td><td>Native git worktrees</td><td>No extra tooling; matches how your session tooling already isolates concurrent work.</td></tr>
+        <tr><td>Scripts</td><td>Node + pandoc (shelled out) for PDF/DOCX; a markdown library for HTML</td><td>Deterministic, zero-token, reuses the most boring/maintained converters available.</td></tr>
+        <tr><td>Secrets</td><td>OS credential store (Windows Credential Manager via a native keyring binding)</td><td>A native platform feature already does encryption-at-rest and access control for free — no custom crypto, no key-management code of our own to get wrong.</td></tr>
+      </table>
+    </section>
+
+    <!-- 12. ROLLOUT -->
+    <section id="rollout">
+      <h2 class="text-2xl font-bold mb-3">12. Rollout Phases</h2>
+      <table class="text-sm">
+        <tr><th class="w-20">Phase</th><th>Deliverable</th><th>Exit criteria</th></tr>
+        <tr><td>0</td><td>Repo scaffold (monorepo layout, docker-compose Postgres+pgvector, nightly <span class="mono">pg_dump</span> cron)</td><td><span class="mono">docker compose up</span> gives a running Postgres with the schema applied; a scheduled dump lands on disk.</td></tr>
+        <tr><td>1</td><td>Schema + REST CRUD for Ticket/Requirement/Decision/Task, paginated list endpoints, indexes on <span class="mono">ticket_id</span>/<span class="mono">status</span></td><td>Can create a ticket, add requirements/decisions via API, see them persist; a list endpoint stays fast and paginated as rows grow.</td></tr>
+        <tr><td>2</td><td>MCP context server over the same schema</td><td>A Claude Code session with the MCP config pointed here can call <span class="mono">get_ticket_context</span> and get real data back.</td></tr>
+        <tr><td>3</td><td>CLI spawner with worktree create/merge + billion-context wiring</td><td><span class="mono">quorum run</span> launches an agent in an isolated worktree, routed through <span class="mono">bili</span>, and <span class="mono">quorum merge-task</span> merges an approved task into the ticket branch.</td></tr>
+        <tr><td>4</td><td>Script runner (md→html, md/html→pdf/docx)</td><td>A spec document round-trips to PDF and DOCX with zero model calls.</td></tr>
+        <tr><td>5</td><td>Dashboard: ticket board, per-ticket doc graph, orchestration screen</td><td>You can see every live <span class="mono">AgentRun</span> and a ticket's full requirement→decision→test→task graph in the browser.</td></tr>
+        <tr><td>6</td><td>Local RAG + incoming PR review orchestration</td><td>A PR where you're a required reviewer gets auto-reviewed, findings posted, cycle visible on the dashboard.</td></tr>
+        <tr><td>7</td><td>Account rotation, role-definition screen, config screen, gated Jira write-back, Secrets screen</td><td>Rate-limit on one account auto-switches without losing task context; roles/orchestration edited without redeploy; a credential pasted into the Secrets screen is immediately usable and never touches disk outside the OS keyring.</td></tr>
+      </table>
+    </section>
+
+    <!-- 13. OPEN -->
+    <section id="open">
+      <h2 class="text-2xl font-bold mb-3">13. Open Decisions</h2>
+      <ul class="list-disc ml-5 text-sm text-stone-700 space-y-1">
+        <li><b>Project name</b> — using <b>Quorum</b> throughout this plan (fits the cross-agent review council); <b>Anvil</b>, <b>Forge</b> and <b>Loomwork</b> were the alternatives discussed. Confirm or pick another before scaffolding.</li>
+        <li><b>billion-context status</b> — its own README marks it "Early"; real-model integration (beyond mock-tested protocol handling) is still its own next milestone. Treat Phase 3's <span class="mono">bili</span> wiring as the one component to smoke-test hardest before relying on it for a real ticket.</li>
+        <li><b>PDF/DOCX conversion library</b> — pandoc (shelled out) vs. a pure-Node library (e.g. docx + puppeteer for PDF). Pandoc is the single boring dependency that does both; default to it unless it's unavailable on your machine. Pandoc alone doesn't produce PDF — it needs a PDF engine installed alongside it (e.g. a lightweight one like <span class="mono">wkhtmltopdf</span>, or a LaTeX distribution for higher-fidelity output); note that as a Phase 4 prerequisite, not an afterthought.</li>
+        <li><b>Embedding model for local RAG</b> — the RAG step (Section 6) needs to turn code chunks and past <span class="mono">Finding</span> text into vectors pgvector can similarity-search; that conversion is what an "embedding model" does, and it's a real choice with a real tradeoff:
+          <ul class="list-disc ml-5 mt-1">
+            <li><b>Local</b> (e.g. a small open model like <span class="mono">bge-small</span> or <span class="mono">nomic-embed-text</span>, run via Ollama) — zero cost per embed, nothing ever leaves your machine, but somewhat lower retrieval quality than the best hosted models.</li>
+            <li><b>API-based</b> (e.g. OpenAI's or Voyage's embedding endpoints) — better retrieval quality, but every code chunk and finding gets sent to a third party to be embedded, and it costs per call.</li>
+          </ul>
+          Given this is local-first (NFR2) and your own code never leaves your machine otherwise, default to a <b>local</b> embedding model unless retrieval quality turns out too weak in practice. Swapping the embedding model later is cheap in principle, but not entirely free: pgvector's column has a fixed dimension, so a model with a different output size needs the column (and the index) rebuilt, not just a re-embed — still no schema redesign, just a migration to run once. Deferred for now since it doesn't block Phases 0–5.</li>
+      </ul>
+    </section>
+
+    <footer class="pt-8 border-t border-stone-300 text-xs text-stone-500">
+      Quorum — end-to-end architecture plan. Generated as a planning artifact; nothing in this document has been scaffolded on disk yet.
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>

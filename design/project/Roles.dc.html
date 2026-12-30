@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — Roles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+  textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <dc-import name="Sidebar" active="roles" hint-size="220px,900px"></dc-import>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:22px">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.01em">Roles</h1>
+        <div style="color:#787774;font-size:12.5px;margin-top:2px">Provider-agnostic permission sets — enforced by the orchestrator, not just convention. Either Claude Code or Codex CLI can be assigned to a role.</div>
+      </div>
+      <button style="background:{{accent}};color:#0B0B0A;border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer" onClick="{{openCreate}}">+ New role</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{roles}}" as="role" hint-placeholder-count="2">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div style="font-size:14px;font-weight:600">{{role.name}}</div>
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">{{role.scope}}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+            <sc-for list="{{role.permissions}}" as="p" hint-placeholder-count="8">
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+                <span style="color:{{p.color}};flex:0 0 14px;text-align:center">{{p.mark}}</span>
+                {{p.label}}
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="color:#54534E;font-size:11px">A role's instructions apply regardless of which CLI runs it — defining it once here means Claude Code and Codex CLI both get identical permissions, with no per-provider duplication.</div>
+
+    <sc-if value="{{createOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:10">
+      <div style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:24px;width:460px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:15px;font-weight:600">New role</div>
+          <button aria-label="Close new role dialog" style="background:transparent;border:none;color:#787774;cursor:pointer;font-size:16px;line-height:1;padding:0" onClick="{{closeCreate}}">×</button>
+        </div>
+
+        <div style="display:flex;background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:7px;padding:2px">
+          <button aria-pressed="{{isPastePressed}}" style="flex:1;background:{{pasteTabBg}};color:{{pasteTabColor}};border:none;border-radius:5px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer" onClick="{{pickPaste}}">Paste instructions</button>
+          <button aria-pressed="{{isImportPressed}}" style="flex:1;background:{{importTabBg}};color:{{importTabColor}};border:none;border-radius:5px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer" onClick="{{pickImport}}">Import a file</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="r-name" style="font-size:11.5px;color:#A8A7A2;font-weight:500">Role name</label>
+          <input id="r-name" value="{{draftName}}" onInput="{{setDraftName}}" placeholder="e.g. Release Manager" style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 10px">
+        </div>
+
+        <sc-if value="{{showPaste}}" hint-placeholder-val="{{true}}">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label for="r-paste" style="font-size:11.5px;color:#A8A7A2;font-weight:500">Instructions</label>
+            <textarea id="r-paste" value="{{draftBody}}" onInput="{{setDraftBody}}" rows="5" placeholder="Paste the role's permission set / instructions here…" style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12px;line-height:1.5;padding:8px 10px;resize:vertical">{{draftBody}}</textarea>
+          </div>
+        </sc-if>
+        <sc-if value="{{showImport}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label style="font-size:11.5px;color:#A8A7A2;font-weight:500">File</label>
+            <div style="border:1px dashed rgba(255,255,255,0.18);border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px">
+              <sc-if value="{{hasFile}}" hint-placeholder-val="{{false}}">
+                <div style="font-size:12px;color:#D4D3CF;font-family:'SF Mono','JetBrains Mono',monospace">{{draftFileName}}</div>
+              </sc-if>
+              <sc-if value="{{noFile}}" hint-placeholder-val="{{true}}">
+                <div style="color:#787774;font-size:11.5px">.md / .txt role definition</div>
+              </sc-if>
+              <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:11.5px;font-weight:500;padding:7px 14px;cursor:pointer" onClick="{{chooseFile}}">{{chooseFileLabel}}</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px">
+          <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:8px 16px;cursor:pointer" onClick="{{closeCreate}}">Cancel</button>
+          <button aria-disabled="{{createDisabled}}" style="background:{{createBtnBg}};color:{{createBtnColor}};border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:{{createBtnCursor}}" onClick="{{confirmCreate}}">Create role</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { createOpen: false, method: 'paste', draftName: '', draftBody: '', draftFileName: '', createdRoles: [] };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const method = this.state.method ?? 'paste';
+    const isPaste = method === 'paste';
+
+    const baseRole = {
+      name: 'Implementer + Reviewer', scope: 'primary ticket work',
+      permissions: [
+        { label: 'Spawn an AgentRun', mark: '✓', color: '#5FB88A' },
+        { label: 'Open task worktrees', mark: '✓', color: '#5FB88A' },
+        { label: 'Write to task branch', mark: '✓', color: '#5FB88A' },
+        { label: 'Claim a ReviewCycle', mark: '✓', color: '#5FB88A' },
+        { label: "Review the other provider's PRs", mark: '✓', color: '#5FB88A' },
+        { label: 'Review own PRs', mark: '✕', color: '#E5484D' },
+        { label: 'Merge to ticket branch', mark: '✓', color: '#5FB88A' },
+        { label: 'Write-back to Jira', mark: '✓ gated', color: '#D9A33E' },
+        { label: 'Read/write secrets', mark: '✕', color: '#E5484D' },
+        { label: 'Edit roles or settings', mark: '✕', color: '#E5484D' }
+      ]
+    };
+    const roles = [baseRole, ...(this.state.createdRoles ?? [])];
+
+    const draftName = (this.state.draftName ?? '').trim();
+    const draftBody = this.state.draftBody ?? '';
+    const draftFileName = this.state.draftFileName ?? '';
+    const hasFile = draftFileName !== '';
+    const createDisabled = draftName === '' || (isPaste ? draftBody.trim() === '' : !hasFile);
+
+    return {
+      accent, roles,
+      createOpen: this.state.createOpen ?? false,
+      openCreate: () => this.setState({ createOpen: true, method: 'paste', draftName: '', draftBody: '', draftFileName: '' }),
+      closeCreate: () => this.setState({ createOpen: false }),
+      showPaste: isPaste, showImport: !isPaste,
+      isPastePressed: isPaste ? 'true' : 'false',
+      isImportPressed: isPaste ? 'false' : 'true',
+      pasteTabBg: isPaste ? accent : 'transparent', pasteTabColor: isPaste ? '#0B0B0A' : '#A8A7A2',
+      importTabBg: !isPaste ? accent : 'transparent', importTabColor: !isPaste ? '#0B0B0A' : '#A8A7A2',
+      pickPaste: () => this.setState({ method: 'paste' }),
+      pickImport: () => this.setState({ method: 'import' }),
+      draftName: this.state.draftName ?? '',
+      setDraftName: (e) => this.setState({ draftName: e.target.value }),
+      draftBody,
+      setDraftBody: (e) => this.setState({ draftBody: e.target.value }),
+      draftFileName, hasFile, noFile: !hasFile,
+      chooseFileLabel: hasFile ? 'Choose a different file' : 'Choose file…',
+      chooseFile: () => this.setState({ draftFileName: 'release-manager-role.md' }),
+      createDisabled: createDisabled ? 'true' : 'false',
+      createBtnBg: createDisabled ? 'rgba(255,255,255,0.08)' : accent,
+      createBtnColor: createDisabled ? '#54534E' : '#0B0B0A',
+      createBtnCursor: createDisabled ? 'not-allowed' : 'pointer',
+      confirmCreate: () => {
+        if (createDisabled) return;
+        const newRole = {
+          name: draftName, scope: 'custom',
+          permissions: [{ label: isPaste ? 'Pasted instructions' : `Imported from ${draftFileName}`, mark: '✓', color: '#5FB88A' }]
+        };
+        this.setState({ createdRoles: [...(this.state.createdRoles ?? []), newRole], createOpen: false });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

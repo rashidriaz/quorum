@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Obsidian Graph (CON-142) — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .obsidian-grid {
+      background-image: radial-gradient(rgba(192, 199, 215, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    html:not(.dark) .obsidian-grid {
+      background-image: radial-gradient(rgba(36, 43, 55, 0.12) 1px, transparent 1px);
+    }
+    @keyframes edge-flow {
+      to { stroke-dashoffset: -24; }
+    }
+    .edge-active {
+      stroke-dasharray: 5 4;
+      animation: edge-flow 1.4s linear infinite;
+    }
+    .graph-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      user-select: none;
+      transition: opacity 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .graph-node:active {
+      cursor: grabbing;
+    }
+    .graph-node.is-dimmed {
+      opacity: 0.24;
+    }
+    .graph-node.is-selected {
+      box-shadow: 0 0 0 2px rgba(128, 213, 203, 0.45);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .edge-active { animation: none; }
+      .graph-node { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex">
+    <!-- Persistent 220px Frosty Sidebar -->
+    <aside class="w-[220px] shrink-0 min-h-screen border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/85 dark:bg-dark-surface-container-low/85 frost-panel flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-6 h-6 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-sm font-semibold">C</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+          <a href="../project-setup/ProjectSetup.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Tickets</span>
+          </a>
+          <a href="../create-ticket/CreateTicket.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+            <span data-design-text-token="label-lg">New Ticket</span>
+          </a>
+          <a href="TicketGraph.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span class="truncate" data-design-text-token="label-lg">Ticket Graph</span>
+            </span>
+            <span class="font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">CON-142</span>
+          </a>
+          <a href="../workflow-editor/WorkflowEditor.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schema</span>
+            <span data-design-text-token="label-lg">Workflows</span>
+          </a>
+          <a href="../playbook/Playbook.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Playbook</span>
+          </a>
+          <a href="../orchestration/Orchestration.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Orchestration</span>
+          </a>
+          <a href="../pr-reviews/PRReviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-lg">PR Reviews</span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../roles/Roles.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Roles</span>
+          </a>
+          <a href="../secrets/Secrets.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Secrets</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="../style-guide/StyleGuide.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg">Style Guide</span>
+          </a>
+          <a href="../component-catalog/ComponentCatalog.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+            <span data-design-text-token="label-lg">Components</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded bg-light-surface-container/80 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">quorum-core</span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" title="Connected"></span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">wt/con-142 · Astra 6.2</span>
+        </div>
+        <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-label text-label-sm">AK</span>
+          <div class="min-w-0">
+            <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Alex Kim</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">develop</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar + 7-Stage Pipeline -->
+      <header class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/80 frost-panel flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="px-gutter-sm py-0.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">CON-142 · Jira Root</span>
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Harden JWT session rotation &amp; token revocation</h1>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-sm">Tests locked after commit</span>
+            </span>
+            <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+              <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 7-Stage Pipeline Strip -->
+        <div class="grid grid-cols-7 gap-gutter-xs text-center" aria-label="Ticket workflow stages">
+          <div class="px-gutter-xs py-gutter-xs rounded bg-light-secondary-container/70 dark:bg-dark-secondary-container/70 text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">1. Req SRS ✓</div>
+          <div class="px-gutter-xs py-gutter-xs rounded bg-light-secondary-container/70 dark:bg-dark-secondary-container/70 text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">2. FR/NFR ✓</div>
+          <div class="px-gutter-xs py-gutter-xs rounded bg-light-secondary-container/70 dark:bg-dark-secondary-container/70 text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">3. Tests 🔒</div>
+          <div class="px-gutter-xs py-gutter-xs rounded bg-light-secondary-container/70 dark:bg-dark-secondary-container/70 text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">4. Plan ✓</div>
+          <div class="px-gutter-xs py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm">5. Exec ●</div>
+          <div class="px-gutter-xs py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm">6. Reviews</div>
+          <div class="px-gutter-xs py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm">7. Validate</div>
+        </div>
+      </header>
+
+      <!-- Obsidian Graph Canvas + Inspector -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+        <!-- Left 8 Cols: True Obsidian Constellation Graph -->
+        <section class="lg:col-span-8 flex flex-col border-r border-light-outline-variant dark:border-dark-outline-variant obsidian-grid">
+          <!-- Floating Graph Filter & Controls Bar -->
+          <div class="px-gutter-lg py-gutter-sm border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container/70 dark:bg-dark-surface-container/70 frost-panel flex flex-wrap items-center justify-between gap-gutter-sm z-20">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter graph nodes">
+              <button type="button" data-filter="all" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm">All (12)</button>
+              <button type="button" data-filter="docs" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm">Docs</button>
+              <button type="button" data-filter="tests" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm">Tests 🔒</button>
+              <button type="button" data-filter="subtasks" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm">Sub-tasks</button>
+              <button type="button" data-filter="reviews" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm">Reviews</button>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Drag nodes · Hover to trace</span>
+              <button id="reset-graph" type="button" class="px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary">Reset</button>
+            </div>
+          </div>
+
+          <!-- Constellation Stage -->
+          <div id="graph-stage" class="relative flex-1 min-h-[640px] overflow-hidden">
+            <!-- Dynamic Center-to-Center SVG Edges -->
+            <svg id="graph-edges" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></svg>
+
+            <!-- Constellation Nodes -->
+            <button type="button" data-node="con-142" data-cat="docs" style="left: 14%; top: 18%;" class="graph-node is-selected w-40 text-left p-gutter-sm rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border-2 border-light-primary dark:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-142 · Root</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Jira Work Item</span>
+            </button>
+
+            <button type="button" data-node="srs" data-cat="docs" style="left: 38%; top: 13%;" class="graph-node w-40 text-left p-gutter-sm rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">Stage 1 · SRS.md</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Requirements Spec</span>
+            </button>
+
+            <button type="button" data-node="fr-nfr" data-cat="tests" style="left: 62%; top: 13%;" class="graph-node w-40 text-left p-gutter-sm rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">Stage 2 · Cases</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">FR &amp; NFR Matrix</span>
+            </button>
+
+            <button type="button" data-node="locked-tests" data-cat="tests" style="left: 85%; top: 20%;" class="graph-node w-44 text-left p-gutter-sm rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border-2 border-light-accent dark:border-dark-accent flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-accent dark:text-dark-accent" data-design-text-token="mono-sm">Stage 3 · Locked 🔒</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">E2E + Unit Commit</span>
+            </button>
+
+            <button type="button" data-node="plan" data-cat="docs" style="left: 22%; top: 47%;" class="graph-node w-40 text-left p-gutter-sm rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">Stage 4 · Plan.md</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Execution DAG</span>
+            </button>
+
+            <button type="button" data-node="sub-1" data-cat="subtasks" style="left: 48%; top: 36%;" class="graph-node w-44 text-left p-gutter-sm rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border border-light-secondary dark:border-dark-secondary flex items-center justify-between gap-gutter-xs">
+              <div class="min-w-0">
+                <div class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">SUB-142-1 · Parallel</div>
+                <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-sm">src/auth/token.ts</div>
+              </div>
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary animate-spin shrink-0" aria-hidden="true">progress_activity</span>
+            </button>
+
+            <button type="button" data-node="sub-2" data-cat="subtasks" style="left: 48%; top: 58%;" class="graph-node w-44 text-left p-gutter-sm rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/90 frost-panel border border-light-secondary dark:border-dark-secondary flex items-center justify-between gap-gutter-xs">
+              <div class="min-w-0">
+                <div class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">SUB-142-2 · Parallel</div>
+                <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-sm">src/db/session.sql</div>
+              </div>
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary animate-spin shrink-0" aria-hidden="true">progress_activity</span>
+            </button>
+
+            <button type="button" data-node="sub-3" data-cat="subtasks" style="left: 76%; top: 47%;" class="graph-node w-44 text-left p-gutter-sm rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">SUB-142-3 · Serial</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-sm">src/api/middleware.ts</span>
+            </button>
+
+            <button type="button" data-node="rev-db" data-cat="reviews" style="left: 24%; top: 77%;" class="graph-node w-40 text-left p-gutter-sm rounded-md bg-light-surface-container-low/85 dark:bg-dark-surface-container-low/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Stage 6 · Skill</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Database Reviewer</span>
+            </button>
+
+            <button type="button" data-node="rev-sec" data-cat="reviews" style="left: 50%; top: 77%;" class="graph-node w-40 text-left p-gutter-sm rounded-md bg-light-surface-container-low/85 dark:bg-dark-surface-container-low/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Stage 6 · Skill</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Security Reviewer</span>
+            </button>
+
+            <button type="button" data-node="rev-clean" data-cat="reviews" style="left: 76%; top: 77%;" class="graph-node w-40 text-left p-gutter-sm rounded-md bg-light-surface-container-low/85 dark:bg-dark-surface-container-low/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Stage 6 · Skill</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Clean Code Inspector</span>
+            </button>
+
+            <button type="button" data-node="manual-val" data-cat="reviews" style="left: 50%; top: 92%;" class="graph-node w-64 text-left p-gutter-sm rounded-md bg-light-surface-container-low/90 dark:bg-dark-surface-container-low/90 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between gap-gutter-sm">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Stage 7 · Pre-PR Gate</span>
+                <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Manual Agent Test &rarr; Notify</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-accent dark:text-dark-accent" aria-hidden="true">notifications_active</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right 4 Cols: Frosty Node Inspector -->
+        <aside class="lg:col-span-4 p-gutter-xl bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/75 frost-panel flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span id="insp-badge" class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">CON-142</span>
+              <span id="insp-type" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Original Work Item</span>
+            </div>
+
+            <h2 id="insp-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Jira Work Item: CON-142</h2>
+            <p id="insp-desc" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Root ticket treated as an isolated sub-project. Links all generated SRS, FR/NFR test specs, locked test commits, and parallel/serial sub-tasks.
+            </p>
+
+            <div class="p-gutter-md rounded bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Artifact / Playbook Binding</span>
+              <code id="insp-path" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">.quorum/tickets/CON-142/</code>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Connected Graph Edges</span>
+              <div id="insp-links" class="flex flex-wrap gap-gutter-xs font-mono text-mono-sm">
+                <span class="px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">SRS.md</span>
+                <span class="px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">Plan.md</span>
+                <span class="px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">SUB-142-1</span>
+                <span class="px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">SUB-142-2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../document-graph/DocumentGraph.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Open Ticket Docs &amp; Chat</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        root.classList.toggle('dark', isDark);
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('quorum-theme', mode); } catch (e) {}
+      }
+      let saved = 'dark';
+      try { saved = localStorage.getItem('quorum-theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener('click', () => applyTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+
+      const nodeData = {
+        'con-142': { badge: 'CON-142', type: 'Original Work Item', title: 'Jira Work Item: CON-142', desc: 'Root ticket treated as an isolated sub-project. Links all generated SRS, FR/NFR test specs, locked test commits, and parallel/serial sub-tasks.', path: '.quorum/tickets/CON-142/', links: ['SRS.md', 'Plan.md', 'SUB-142-1', 'SUB-142-2'] },
+        'srs': { badge: 'Stage 1', type: 'Requirement Engineering', title: 'Detailed SRS & FR/NFR Matrix', desc: 'Generated by Claude Sonnet 5 from Jira context. Defines 6 functional requirements and 3 non-functional latency/security bounds.', path: '.quorum/tickets/CON-142/SRS.md', links: ['CON-142', 'FR_NFR_Tests.md'] },
+        'fr-nfr': { badge: 'Stage 2', type: 'Test Case Spec', title: 'FR & NFR Deterministic Cases', desc: 'Maps each functional and non-functional requirement to concrete E2E and unit test assertions.', path: '.quorum/tickets/CON-142/FR_NFR_Tests.md', links: ['SRS.md', 'E2E + Unit Commit'] },
+        'locked-tests': { badge: 'Stage 3 🔒', type: 'Immutable Test Commit', title: 'E2E + Unit Tests (Locked)', desc: 'First sub-ticket committed all E2E and unit tests before implementation. Test files are strictly read-only for all downstream agents.', path: 'tests/e2e/auth.spec.ts (sha 8f12c0a)', links: ['FR_NFR_Tests.md', 'SUB-142-1', 'SUB-142-2'] },
+        'plan': { badge: 'Stage 4', type: 'Execution Plan', title: 'Parallel & Serial Sub-task DAG', desc: 'Splits implementation into 2 parallel sub-tasks (token & SQL) followed by 1 serialized middleware integration task.', path: '.quorum/tickets/CON-142/Plan.md', links: ['SUB-142-1', 'SUB-142-2', 'SUB-142-3'] },
+        'sub-1': { badge: 'SUB-142-1', type: 'Parallel Sub-agent · Running', title: 'Implement JWT rotation store', desc: 'Running on Astra 6.2 using playbook `ts-auth-hardening`. Isolated worktree wt/sub-142-1.', path: 'src/auth/token.ts', links: ['Plan.md', 'SUB-142-3', 'tests/e2e/auth.spec.ts'] },
+        'sub-2': { badge: 'SUB-142-2', type: 'Parallel Sub-agent · Running', title: 'Add revocation index migration', desc: 'Running on Astra 6.2 using playbook `pg-zero-downtime-migration`.', path: 'src/db/session.sql', links: ['Plan.md', 'SUB-142-3', 'Database Reviewer'] },
+        'sub-3': { badge: 'SUB-142-3', type: 'Serialized Sub-task · Queued', title: 'Wire middleware & error codes', desc: 'Waits for SUB-142-1 and SUB-142-2 to finish before running.', path: 'src/api/middleware.ts', links: ['SUB-142-1', 'SUB-142-2', 'Stage 6 Reviews'] },
+        'rev-db': { badge: 'Skill Review', type: 'Database Inspector', title: 'Database Skill Reviewer', desc: 'Checks index cardinality, lock-timeout safety, and rollback SQL.', path: 'playbook/skills/db-inspector.md', links: ['SUB-142-2', 'Manual Agent Test'] },
+        'rev-sec': { badge: 'Skill Review', type: 'Security Inspector', title: 'Security Skill Reviewer', desc: 'Audits token entropy, timing-safe comparison, and session fixation.', path: 'playbook/skills/security-audit.md', links: ['SUB-142-1', 'Manual Agent Test'] },
+        'rev-clean': { badge: 'Skill Review', type: 'Clean Code Inspector', title: 'Clean Code Inspector', desc: 'Verifies function purity, complexity bounds, and zero touched test files.', path: 'playbook/skills/clean-code.md', links: ['SUB-142-3', 'Manual Agent Test'] },
+        'manual-val': { badge: 'Stage 7', type: 'Pre-PR Gate', title: 'Manual Agent Validation & Notify', desc: 'Runs full test suite + agent manual verification, commits, and notifies user to review before creating PR.', path: 'pre-pr/CON-142-validation.json', links: ['All Reviews', 'PR Detail'] }
+      };
+
+      const edges = [
+        { from: 'con-142', to: 'srs', kind: 'solid' },
+        { from: 'srs', to: 'fr-nfr', kind: 'solid' },
+        { from: 'fr-nfr', to: 'locked-tests', kind: 'lock' },
+        { from: 'con-142', to: 'plan', kind: 'solid' },
+        { from: 'locked-tests', to: 'plan', kind: 'lock' },
+        { from: 'plan', to: 'sub-1', kind: 'active' },
+        { from: 'plan', to: 'sub-2', kind: 'active' },
+        { from: 'sub-1', to: 'sub-3', kind: 'solid' },
+        { from: 'sub-2', to: 'sub-3', kind: 'solid' },
+        { from: 'sub-3', to: 'rev-db', kind: 'dashed' },
+        { from: 'sub-3', to: 'rev-sec', kind: 'dashed' },
+        { from: 'sub-3', to: 'rev-clean', kind: 'dashed' },
+        { from: 'rev-db', to: 'manual-val', kind: 'dashed' },
+        { from: 'rev-sec', to: 'manual-val', kind: 'dashed' },
+        { from: 'rev-clean', to: 'manual-val', kind: 'dashed' }
+      ];
+
+      const defaultPositions = {};
+      document.querySelectorAll('.graph-node').forEach(n => {
+        defaultPositions[n.dataset.node] = { left: n.style.left, top: n.style.top };
+      });
+
+      const stage = document.getElementById('graph-stage');
+      const svg = document.getElementById('graph-edges');
+      let hoveredNode = null;
+
+      function getCenter(el) {
+        const sRect = stage.getBoundingClientRect();
+        const nRect = el.getBoundingClientRect();
+        return {
+          x: nRect.left - sRect.left + nRect.width / 2,
+          y: nRect.top - sRect.top + nRect.height / 2
+        };
+      }
+
+      function drawEdges() {
+        if (!stage || !svg) return;
+        const sRect = stage.getBoundingClientRect();
+        svg.setAttribute('viewBox', `0 0 ${Math.max(1, sRect.width)} ${Math.max(1, sRect.height)}`);
+        svg.innerHTML = '';
+
+        edges.forEach(edge => {
+          const fromEl = stage.querySelector(`[data-node="${edge.from}"]`);
+          const toEl = stage.querySelector(`[data-node="${edge.to}"]`);
+          if (!fromEl || !toEl) return;
+          const p1 = getCenter(fromEl);
+          const p2 = getCenter(toEl);
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', p1.x.toFixed(1));
+          line.setAttribute('y1', p1.y.toFixed(1));
+          line.setAttribute('x2', p2.x.toFixed(1));
+          line.setAttribute('y2', p2.y.toFixed(1));
+
+          let cls = 'stroke-light-outline dark:stroke-dark-outline';
+          let width = '1.5';
+          if (edge.kind === 'active') {
+            cls = 'stroke-light-secondary dark:stroke-dark-secondary edge-active';
+            width = '2';
+          } else if (edge.kind === 'lock') {
+            cls = 'stroke-light-accent dark:stroke-dark-accent';
+            width = '1.75';
+          } else if (edge.kind === 'dashed') {
+            line.setAttribute('stroke-dasharray', '4 4');
+          }
+          if (hoveredNode && edge.from !== hoveredNode && edge.to !== hoveredNode) {
+            line.setAttribute('opacity', '0.14');
+          } else {
+            line.setAttribute('opacity', '0.9');
+          }
+          line.setAttribute('class', cls);
+          line.setAttribute('stroke-width', width);
+          svg.appendChild(line);
+        });
+      }
+
+      function applyHoverHighlight(nodeId) {
+        hoveredNode = nodeId;
+        const nodes = document.querySelectorAll('.graph-node');
+        if (!nodeId) {
+          nodes.forEach(n => n.classList.remove('is-dimmed'));
+          drawEdges();
+          return;
+        }
+        const connected = new Set([nodeId]);
+        edges.forEach(e => {
+          if (e.from === nodeId) connected.add(e.to);
+          if (e.to === nodeId) connected.add(e.from);
+        });
+        nodes.forEach(n => {
+          n.classList.toggle('is-dimmed', !connected.has(n.dataset.node));
+        });
+        drawEdges();
+      }
+
+      function selectNode(nodeEl) {
+        const d = nodeData[nodeEl.dataset.node];
+        if (!d) return;
+        document.querySelectorAll('.graph-node').forEach(n => n.classList.remove('is-selected'));
+        nodeEl.classList.add('is-selected');
+        document.getElementById('insp-badge').textContent = d.badge;
+        document.getElementById('insp-type').textContent = d.type;
+        document.getElementById('insp-title').textContent = d.title;
+        document.getElementById('insp-desc').textContent = d.desc;
+        document.getElementById('insp-path').textContent = d.path;
+        document.getElementById('insp-links').innerHTML = d.links
+          .map(l => `<span class="px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">${l}</span>`)
+          .join('');
+      }
+
+      // Drag + Click + Hover
+      document.querySelectorAll('.graph-node').forEach(node => {
+        let dragging = false;
+        let moved = false;
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        node.addEventListener('pointerenter', () => applyHoverHighlight(node.dataset.node));
+        node.addEventListener('pointerleave', () => applyHoverHighlight(null));
+
+        node.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          moved = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          const sRect = stage.getBoundingClientRect();
+          const nRect = node.getBoundingClientRect();
+          origLeft = ((nRect.left - sRect.left + nRect.width / 2) / sRect.width) * 100;
+          origTop = ((nRect.top - sRect.top + nRect.height / 2) / sRect.height) * 100;
+          node.setPointerCapture(e.pointerId);
+        });
+
+        node.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+          if (!moved) return;
+          const sRect = stage.getBoundingClientRect();
+          const nextLeft = Math.min(92, Math.max(8, origLeft + (dx / sRect.width) * 100));
+          const nextTop = Math.min(94, Math.max(8, origTop + (dy / sRect.height) * 100));
+          node.style.left = `${nextLeft.toFixed(1)}%`;
+          node.style.top = `${nextTop.toFixed(1)}%`;
+          drawEdges();
+        });
+
+        node.addEventListener('pointerup', (e) => {
+          if (!dragging) return;
+          dragging = false;
+          if (!moved) selectNode(node);
+          try { node.releasePointerCapture(e.pointerId); } catch (_) {}
+        });
+      });
+
+      // Category Filter Chips
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const filter = chip.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(c => {
+            const active = c === chip;
+            c.className = active
+              ? 'filter-chip px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm'
+              : 'filter-chip px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm';
+          });
+          document.querySelectorAll('.graph-node').forEach(n => {
+            n.classList.toggle('is-dimmed', filter !== 'all' && n.dataset.cat !== filter);
+          });
+        });
+      });
+
+      const resetBtn = document.getElementById('reset-graph');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          document.querySelectorAll('.graph-node').forEach(n => {
+            const pos = defaultPositions[n.dataset.node];
+            if (pos) {
+              n.style.left = pos.left;
+              n.style.top = pos.top;
+            }
+            n.classList.remove('is-dimmed');
+          });
+          drawEdges();
+        });
+      }
+
+      window.addEventListener('resize', drawEdges);
+      requestAnimationFrame(drawEdges);
+    })();
+  </script>
+</body>
+</html>

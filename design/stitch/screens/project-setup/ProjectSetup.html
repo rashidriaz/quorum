@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Setup — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes panel-rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-in { animation: panel-rise 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .stagger-1 { animation-delay: 30ms; }
+    .stagger-2 { animation-delay: 60ms; }
+    .stagger-3 { animation-delay: 90ms; }
+    .stagger-4 { animation-delay: 120ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .stagger-in { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex">
+    <!-- Persistent 220px Frosty Sidebar -->
+    <aside class="w-[220px] shrink-0 min-h-screen border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/85 dark:bg-dark-surface-container-low/85 frost-panel flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-6 h-6 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-sm font-semibold">C</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+          <a href="ProjectSetup.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Tickets</span>
+          </a>
+          <a href="../ticket-graph/TicketGraph.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span class="truncate" data-design-text-token="label-lg">Ticket Graph</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-142</span>
+          </a>
+          <a href="../workflow-editor/WorkflowEditor.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schema</span>
+            <span data-design-text-token="label-lg">Workflows</span>
+          </a>
+          <a href="../orchestration/Orchestration.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Orchestration</span>
+          </a>
+          <a href="../pr-reviews/PRReviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-lg">PR Reviews</span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../roles/Roles.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Roles</span>
+          </a>
+          <a href="../secrets/Secrets.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Secrets</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="../style-guide/StyleGuide.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg">Style Guide</span>
+          </a>
+          <a href="../component-catalog/ComponentCatalog.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+            <span data-design-text-token="label-lg">Components</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded bg-light-surface-container/80 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">localhost:4173</span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" title="Connected"></span>
+          </div>
+          <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">
+            <span>C: ok</span>
+            <span>·</span>
+            <span>X: ok</span>
+          </div>
+        </div>
+        <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-label text-label-sm">AK</span>
+          <div class="min-w-0">
+            <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Alex Kim</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">local workspace</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Full-Page Project Setup Form -->
+    <main class="flex-1 min-w-0 px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl max-w-[1120px] mx-auto w-full">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">Step 0 · Project Registration</span>
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-0.5" data-design-text-token="headline-lg">Register Existing or Create Project</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex p-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant" role="tablist" aria-label="Project source mode">
+            <button type="button" data-mode="existing" class="mode-tab px-gutter-md py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">Open Existing on Machine</button>
+            <button type="button" data-mode="scratch" class="mode-tab px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">Create from Scratch</button>
+          </div>
+          <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <form id="project-form" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+        <!-- Left 2 Columns: Full Project Configuration Form -->
+        <div class="lg:col-span-2 flex flex-col gap-gutter-lg">
+          <!-- Section 1: Path & Optional Name -->
+          <section class="stagger-in stagger-1 p-gutter-xl rounded-md bg-light-surface-container/80 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">1 · Local Folder &amp; Registration</h2>
+              <span id="git-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm" data-design-text-token="mono-sm">git detected · not yet in Quorum</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="project-path" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Machine directory path</label>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="relative flex-1">
+                  <span class="material-symbols-outlined text-[16px] absolute left-gutter-md top-1/2 -translate-y-1/2 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">folder</span>
+                  <input id="project-path" type="text" value="~/src/payments-gateway" class="w-full pl-9 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary" />
+                </div>
+                <button id="browse-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">drive_folder_upload</span>
+                  <span data-design-text-token="label-lg">Choose folder</span>
+                </button>
+              </div>
+              <p id="mode-hint" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Select an existing repo or folder on your machine to register it into Quorum.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="project-name" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Display name in Quorum <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-normal">(optional)</span></label>
+                <input id="project-name" type="text" placeholder="Auto-derived: payments-gateway" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary" />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="workflow-select" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Default orchestration workflow</label>
+                <select id="workflow-select" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary">
+                  <option>Standard 7-Stage Factory (SRS → Locked Tests → Parallel)</option>
+                  <option>Fast Hotfix (Skip SRS → Locked Test → Review)</option>
+                  <option>Strict Security Audit (DB + Sec + Clean Code)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Cascading Default Agent Dropdowns -->
+          <section class="stagger-in stagger-2 p-gutter-xl rounded-md bg-light-surface-container/80 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">2 · Default Agent &amp; Model Selection</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Cascading CLI &rarr; Agent</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="provider-select" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">1. Agent Provider</label>
+                <select id="provider-select" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary">
+                  <option value="claude">Claude (Claude Code CLI)</option>
+                  <option value="codex">Codex (Codex CLI)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="agent-select" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">2. Available Agent / Model</label>
+                <select id="agent-select" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary">
+                  <option value="Claude Sonnet 5">Claude Sonnet 5 (Default)</option>
+                  <option value="Claude Opus 4.6">Claude Opus 4.6</option>
+                  <option value="Claude Haiku 4.5">Claude Haiku 4.5</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+              <div>
+                <div class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Resume with last agent used in this project</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Every new chat starts with the project default above or the last agent used here.</div>
+              </div>
+              <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-0" />
+            </label>
+          </section>
+
+          <!-- Section 3: Project-Level Agent Instructions -->
+          <section class="stagger-in stagger-3 p-gutter-xl rounded-md bg-light-surface-container/80 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">3 · Project-Level Agent Instructions</h2>
+                <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Always injected into the system context of every new session for this project.</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Auto-injected</span>
+            </div>
+
+            <textarea rows="5" class="w-full p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary">- Treat every ticket as an isolated sub-project with its own git worktree.
+- Never modify committed test files after Stage 3 (Test-First Lock).
+- Run `pnpm test:e2e` and `cargo test` before requesting manual review.
+- Prefer pure functions and explicit error types; no silent catches.</textarea>
+          </section>
+        </div>
+
+        <!-- Right Column: Registered Projects & Action Summary -->
+        <aside class="stagger-in stagger-4 flex flex-col gap-gutter-lg">
+          <div class="p-gutter-lg rounded-md bg-light-surface-container/80 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Already Registered in Quorum</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="../tickets-board/TicketsBoard.html" class="block p-gutter-md rounded bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-lowest/80 border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">quorum-core</span>
+                  <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">5 tickets</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">~/src/quorum-core · Claude Sonnet 5</span>
+              </a>
+
+              <a href="../tickets-board/TicketsBoard.html" class="block p-gutter-md rounded bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-lowest/80 border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">billing-worker</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">2 tickets</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">~/src/billing-worker · Astra 6.2</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/80 frost-panel border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="mono-sm">Registration Summary</span>
+              <div class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">Provider: <span id="summary-provider" class="text-light-primary dark:text-dark-primary">Claude</span></div>
+              <div class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">Agent: <span id="summary-model" class="text-light-secondary dark:text-dark-secondary">Claude Sonnet 5</span></div>
+              <div class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">Context: <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">4 project rules injected</span></div>
+            </div>
+            <a href="../tickets-board/TicketsBoard.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+              <span data-design-text-token="label-lg">Register &amp; Open Project</span>
+            </a>
+          </div>
+        </aside>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        root.classList.toggle('dark', isDark);
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('quorum-theme', mode); } catch (e) {}
+      }
+      let saved = 'dark';
+      try { saved = localStorage.getItem('quorum-theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+      if (btn) btn.addEventListener('click', () => applyTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.mode-tab').forEach(t => {
+            t.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+            t.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          tab.classList.add('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+          tab.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          const gitBadge = document.getElementById('git-badge');
+          const modeHint = document.getElementById('mode-hint');
+          if (tab.dataset.mode === 'scratch') {
+            if (gitBadge) gitBadge.textContent = 'new folder · git init';
+            if (modeHint) modeHint.textContent = 'Creates a new directory on your machine, runs git init, and registers it in Quorum.';
+          } else {
+            if (gitBadge) gitBadge.textContent = 'git detected · not yet in Quorum';
+            if (modeHint) modeHint.textContent = 'Select an existing repo or folder on your machine to register it into Quorum.';
+          }
+        });
+      });
+
+      const agentsByProvider = {
+        claude: ['Claude Sonnet 5', 'Claude Opus 4.6', 'Claude Haiku 4.5'],
+        codex: ['Astra 6.2', 'Codex Mini', 'o4-pro']
+      };
+      const providerSelect = document.getElementById('provider-select');
+      const agentSelect = document.getElementById('agent-select');
+      const summaryProvider = document.getElementById('summary-provider');
+      const summaryModel = document.getElementById('summary-model');
+
+      function syncAgents() {
+        const provider = providerSelect.value;
+        const list = agentsByProvider[provider] || [];
+        agentSelect.innerHTML = list.map((m, idx) => `<option value="${m}">${m}${idx === 0 ? ' (Default)' : ''}</option>`).join('');
+        if (summaryProvider) summaryProvider.textContent = provider === 'codex' ? 'Codex' : 'Claude';
+        if (summaryModel) summaryModel.textContent = agentSelect.value;
+      }
+      if (providerSelect && agentSelect) {
+        providerSelect.addEventListener('change', syncAgents);
+        agentSelect.addEventListener('change', () => {
+          if (summaryModel) summaryModel.textContent = agentSelect.value;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — Document Graph</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+  tbody tr:hover{background:rgba(255,255,255,0.03)}
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <dc-import name="Sidebar" active="docgraph" hint-size="220px,900px"></dc-import>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:22px">
+
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <a href="Main.dc.html" style="color:#787774;font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px">← All tickets</a>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:4px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:12px;color:#787774">CNV-104 · Jira ticket</span>
+          <h1 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-0.01em">CLI spawner: worktree create + billion-context wiring</h1>
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">in progress</span>
+          <div style="display:flex;align-items:center;gap:6px;padding:3px 8px;background:rgba(255,255,255,0.06);border-radius:999px">
+            <span style="width:15px;height:15px;border-radius:4px;background:rgba(217,119,87,0.16);color:{{accent}};font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center">C</span>
+            <span style="font-size:10.5px;color:#A8A7A2">main agent — Claude Code</span>
+          </div>
+        </div>
+        <a href="https://jira.example.com/CNV-104" style="font-size:12px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:6px 12px;text-decoration:none;color:#A8A7A2">Open in Jira ↗</a>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:4px;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
+        <button style="background:transparent;border:none;cursor:pointer;color:{{tab.color}};font-size:13px;font-weight:{{tab.weight}};padding:10px 14px;border-bottom:2px solid {{tab.border}};margin-bottom:-1px" onClick="{{tab.select}}">{{tab.label}}</button>
+      </sc-for>
+    </div>
+
+    <!-- PLAN (sub-tasks + ticket-level tests) -->
+    <sc-if value="{{showTasks}}" hint-placeholder-val="{{true}}">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:13px;font-weight:600">Sub-tasks — created locally against this Jira ticket, forked into per-task worktrees. Not written back to Jira.</div>
+          <div style="color:#54534E;font-size:11.5px">{{doneCount}} of {{taskCount}} done</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+            <thead>
+              <tr style="background:#141413;border-bottom:1px solid rgba(255,255,255,0.08)">
+                <th style="text-align:left;padding:9px 14px;color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;width:40px">Done</th>
+                <th style="text-align:left;padding:9px 14px;color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Sub-task</th>
+                <th style="text-align:left;padding:9px 14px;color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Worktree</th>
+                <th style="text-align:left;padding:9px 14px;color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;width:70px">Agent</th>
+                <th style="text-align:left;padding:9px 14px;color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Branch</th>
+                <th style="text-align:left;padding:9px 14px;color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;width:150px">Cross-review</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{tasks}}" as="t" hint-placeholder-count="4">
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.06);opacity:{{t.rowOpacity}}">
+                  <td style="padding:11px 14px">
+                    <button aria-label="{{t.checkLabel}}" aria-checked="{{t.isDone}}" role="checkbox" style="width:16px;height:16px;border-radius:4px;border:{{t.checkBorder}};background:{{t.checkBg}};color:#0B0B0A;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0" onClick="{{t.toggleDone}}">{{t.checkMark}}</button>
+                  </td>
+                  <td style="padding:11px 14px;font-weight:500;text-decoration:{{t.strike}}">
+                    <a href="SubTaskDetail.dc.html" style="color:#F5F4F0;text-decoration:none" onMouseOver="event.currentTarget.style.color='{{accent}}'" onMouseOut="event.currentTarget.style.color='#F5F4F0'">{{t.name}}</a>
+                    <sc-if value="{{t.canSpawn}}" hint-placeholder-val="{{false}}">
+                      <a href="Orchestration.dc.html" style="margin-left:8px;font-size:10.5px;font-weight:600;color:{{accent}};text-decoration:none">Spawn run →</a>
+                    </sc-if>
+                  </td>
+                  <td style="padding:11px 14px;font-family:'SF Mono','JetBrains Mono',monospace;color:#787774;font-size:11.5px">{{t.worktree}}</td>
+                  <td style="padding:11px 14px">
+                    <span style="width:19px;height:19px;border-radius:5px;background:{{t.agentBg}};color:{{t.agentColor}};font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">{{t.agentLetter}}</span>
+                  </td>
+                  <td style="padding:11px 14px;font-family:'SF Mono','JetBrains Mono',monospace;color:#787774;font-size:11.5px">{{t.branch}}</td>
+                  <td style="padding:11px 14px">
+                    <span style="font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:{{t.reviewColor}};background:{{t.reviewBg}};border-radius:999px;padding:3px 8px">{{t.reviewStatus}}</span>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(255,255,255,0.08)"></div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div style="font-size:13px;font-weight:600">Ticket-level tests</div>
+          <div style="color:#787774;font-size:11.5px;margin-top:2px">Run against the ticket branch as a whole, after every sub-task merges in</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ticketTests}}" as="tt" hint-placeholder-count="2">
+            <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:10px">
+              <span style="color:{{tt.color}};font-weight:700">{{tt.mark}}</span>{{tt.text}}
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-for list="{{tasksWithTests}}" as="tw" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:12.5px;font-weight:600">{{tw.name}}</div>
+            <sc-for list="{{tw.tests}}" as="tt" hint-placeholder-count="2">
+              <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:10px">
+                <span style="color:{{tt.color}};font-weight:700">{{tt.mark}}</span>{{tt.text}}
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- AGENTS -->
+    <sc-if value="{{showAgents}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="font-size:13px;font-weight:600">Agents currently working this ticket — click a node to see its logs</div>
+      <div style="display:flex;align-items:center;flex-wrap:wrap">
+        <sc-for list="{{agentNodes}}" as="an" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center">
+            <button onClick="{{an.toggle}}" aria-expanded="{{an.isActive}}" aria-label="{{an.name}} — show logs" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:#141413;border:1.5px solid {{an.borderColor}};border-radius:10px;padding:12px 16px;cursor:pointer;min-width:160px">
+              <span style="width:22px;height:22px;border-radius:6px;background:{{an.agentBg}};color:{{an.agentColor}};font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{an.agentLetter}}</span>
+              <span style="font-size:11.5px;font-weight:500;text-align:center;line-height:1.3">{{an.name}}</span>
+              <span style="font-size:10px;color:#A8A7A2;text-transform:uppercase;letter-spacing:0.04em">{{an.statusLabel}}</span>
+            </button>
+            <sc-if value="{{an.showArrow}}" hint-placeholder-val="{{true}}">
+              <span style="color:#54534E;font-size:14px;padding:0 10px">→</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{agentNodesEmpty}}" hint-placeholder-val="{{false}}">
+        <div style="border:1px dashed rgba(255,255,255,0.12);border-radius:10px;padding:24px;text-align:center;color:#A8A7A2;font-size:12.5px">No agents running right now — every sub-task is done or not yet started.</div>
+      </sc-if>
+      <sc-if value="{{activeAgentLogsVisible}}" hint-placeholder-val="{{false}}">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:16px;font-family:'SF Mono','JetBrains Mono',monospace;font-size:11.5px;line-height:1.7">
+          <div style="color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">{{activeAgentName}} — live logs</div>
+          <sc-for list="{{activeAgentLogs}}" as="lg" hint-placeholder-count="3">
+            <div style="color:{{lg.color}}"><span style="color:#54534E">{{lg.time}}</span>  {{lg.text}}</div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- CHAT -->
+    <sc-if value="{{showChat}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="color:#A8A7A2;font-size:11.5px;display:flex;align-items:center;gap:6px">
+        <span>You talk to the main agent only.</span>
+        <span style="color:#A8A7A2">When it needs Codex's input it consults it directly — shown below as a scoped call, not a chat message.</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{chatFilters}}" as="cf" hint-placeholder-count="5">
+          <button style="background:{{cf.bg}};color:{{cf.color}};border:none;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer" onClick="{{cf.select}}">{{cf.label}}</button>
+        </sc-for>
+      </div>
+      <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;display:flex;flex-direction:column;overflow:hidden">
+        <div style="flex:1;padding:16px;display:flex;flex-direction:column-reverse;gap:14px;max-height:460px;overflow-y:auto">
+          <sc-for list="{{chatMessagesReversed}}" as="m" hint-placeholder-count="6">
+
+            <sc-if value="{{m.isConsult}}" hint-placeholder-val="{{false}}">
+              <div style="align-self:center;width:92%;border:1px dashed rgba(217,119,87,0.35);background:rgba(217,119,87,0.06);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:{{accent}};font-weight:600">
+                  <span>⇄</span> Claude consulted Codex · {{m.subtask}}
+                </div>
+                <div style="font-size:12px;color:#D4D3CF"><span style="color:#A8A7A2">Asked:</span> {{m.question}}</div>
+                <div style="font-size:12px;color:#D4D3CF"><span style="color:#A8A7A2">Codex's decision:</span> {{m.decision}}</div>
+                <div style="color:#A8A7A2;font-size:10.5px">scoped call · not a running session</div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{m.isMessage}}" hint-placeholder-val="{{true}}">
+              <div style="display:flex;flex-direction:column;gap:3px;align-items:{{m.itemsAlign}}">
+                <div style="color:#A8A7A2;font-size:10.5px">{{m.who}} · {{m.subtask}}</div>
+                <div style="max-width:460px;background:{{m.bg}};color:{{m.color}};border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.5">{{m.text}}</div>
+              </div>
+            </sc-if>
+
+          </sc-for>
+          <sc-if value="{{chatEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="color:#A8A7A2;font-size:12px;text-align:center;padding:24px 0">No messages for this sub-task filter yet.</div>
+          </sc-if>
+        </div>
+        <div style="padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:6px">
+          <div style="color:#A8A7A2;font-size:10.5px">{{composerCaption}}</div>
+          <div style="display:flex;gap:10px">
+            <input placeholder="{{composerPlaceholder}}" disabled="{{sendDisabled}}" style="flex:1;background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:9px 12px;opacity:{{composerOpacity}}">
+            <button style="background:{{sendBg}};color:{{sendColor}};border:none;border-radius:6px;padding:9px 16px;font-size:12.5px;font-weight:600;cursor:{{sendCursor}}" onClick="{{sendMessage}}" disabled="{{sendDisabled}}">{{sendLabel}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- LINKED DOCUMENTS -->
+    <sc-if value="{{showGraph}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:13px;font-weight:600">Linked documents — requirements → decisions → tests → sub-tasks</div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Requirements</div>
+          <sc-for list="{{requirements}}" as="r" hint-placeholder-count="3">
+            <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.4">{{r.text}}</div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Decisions</div>
+          <sc-for list="{{decisions}}" as="d" hint-placeholder-count="2">
+            <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.4">{{d.text}}</div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Tests</div>
+          <sc-for list="{{tests}}" as="ts" hint-placeholder-count="3">
+            <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.4;display:flex;align-items:center;gap:8px">
+              <span style="color:{{ts.color}}">{{ts.mark}}</span>{{ts.text}}
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="color:#A8A7A2;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Sub-tasks</div>
+          <sc-for list="{{taskLinks}}" as="tl" hint-placeholder-count="4">
+            <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.4">{{tl.text}}</div>
+          </sc-for>
+        </div>
+
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ACTIVITY -->
+    <sc-if value="{{showActivity}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{activity}}" as="ev" hint-placeholder-count="4">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:6px;height:6px;border-radius:50%;background:{{ev.dot}};margin-top:6px;flex:0 0 6px"></div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="font-size:12.5px">{{ev.text}}</div>
+            <div style="color:#54534E;font-size:11px">{{ev.time}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'tasks', done: {}, chatFilter: 'all', extraSent: false, activeAgentNode: null };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const tab = this.state.tab ?? 'tasks';
+    const done = this.state.done ?? {};
+    const tabDefs = [
+      { key: 'tasks', label: 'Plan' },
+      { key: 'agents', label: 'Agents' },
+      { key: 'chat', label: 'Chat' },
+      { key: 'graph', label: 'Documents' },
+      { key: 'activity', label: 'Activity' }
+    ];
+    const tabs = tabDefs.map((d) => {
+      const isActive = d.key === tab;
+      return {
+        label: d.label,
+        color: isActive ? '#F5F4F0' : '#787774',
+        weight: isActive ? '600' : '500',
+        border: isActive ? accent : 'transparent',
+        select: () => this.setState({ tab: d.key })
+      };
+    });
+
+    const taskDefs = [
+      { name: 'Worktree spawner for per-task forks', worktree: 'cnv-104-spawner', agentLetter: 'C', agentBg: 'rgba(217,119,87,0.16)', agentColor: accent, branch: 'task/cnv-104-spawner', reviewStatus: 'in review', reviewColor: accent, reviewBg: 'rgba(217,119,87,0.14)' },
+      { name: 'Billion-context wiring into spawn payload', worktree: 'cnv-104-context', agentLetter: 'X', agentBg: 'rgba(255,255,255,0.08)', agentColor: '#A8A7A2', branch: 'task/cnv-104-context', reviewStatus: 'needs review', reviewColor: '#A8A7A2', reviewBg: 'rgba(255,255,255,0.06)' },
+      { name: 'Serialized merge back to ticket branch', worktree: 'cnv-104-merge', agentLetter: 'C', agentBg: 'rgba(217,119,87,0.16)', agentColor: accent, branch: 'task/cnv-104-merge', reviewStatus: 'in review', reviewColor: accent, reviewBg: 'rgba(217,119,87,0.14)' },
+      { name: 'Ticket e2e smoke run', worktree: 'cnv-104-e2e', agentLetter: 'X', agentBg: 'rgba(255,255,255,0.08)', agentColor: '#A8A7A2', branch: 'task/cnv-104-e2e', reviewStatus: 'queued', reviewColor: '#A8A7A2', reviewBg: 'rgba(255,255,255,0.06)' }
+    ];
+    const tasks = taskDefs.map((d) => {
+      const isDone = !!done[d.name];
+      const canSpawn = !isDone && (d.reviewStatus === 'queued' || d.reviewStatus === 'needs review');
+      return {
+        ...d, isDone,
+        rowOpacity: isDone ? '0.65' : '1',
+        strike: isDone ? 'line-through' : 'none',
+        checkBg: isDone ? accent : 'transparent',
+        checkBorder: isDone ? 'none' : '1.5px solid #787774',
+        checkMark: isDone ? '✓' : '',
+        checkLabel: `Mark "${d.name}" as ${isDone ? 'not done' : 'done'}`,
+        toggleDone: () => this.setState({ done: { ...this.state.done, [d.name]: !isDone } }),
+        canSpawn,
+        cannotSpawn: !canSpawn
+      };
+    });
+    const doneCount = tasks.filter((t) => t.isDone).length;
+
+    const requirements = [
+      { text: 'FR9 — spawn must fork a worktree per task from the ticket branch' },
+      { text: 'FR11 — agent runs carry full billion-context window' },
+      { text: 'NFR3 — spawn latency under 2s on local hardware' }
+    ];
+    const decisions = [
+      { text: 'ADR-07 — worktrees are forked, never shared, across tasks' },
+      { text: 'ADR-12 — context window is passed by reference, not copied' }
+    ];
+    const tests = [
+      { text: 'worktree_spawner_test.go — fork creates isolated worktree', mark: '✓', color: '#5FB88A' },
+      { text: 'context_wire_test.go — reference passed, no copy', mark: '✓', color: '#5FB88A' },
+      { text: 'merge_serial_test.go — second concurrent merge is rejected', mark: '○', color: '#787774' },
+      { text: 'e2e/spawn_smoke.spec — full round trip', mark: '○', color: '#787774' }
+    ];
+    const taskLinks = [
+      { text: 'Worktree spawner for per-task forks → satisfies FR9' },
+      { text: 'Billion-context wiring → satisfies FR11, ADR-12' },
+      { text: 'Serialized merge → checked by merge_serial_test.go (pending)' },
+      { text: 'Ticket e2e smoke run → verifies NFR3' }
+    ];
+    const activity = [
+      { text: 'Codex opened cross-review on task/cnv-104-merge', time: '12m ago', dot: accent },
+      { text: 'Codex pushed task/cnv-104-context for review — Claude assigned as cross-reviewer', time: '38m ago', dot: '#5FB88A' },
+      { text: 'Claude opened PR #142 for task/cnv-104-spawner, Codex reviewing', time: '1h ago', dot: accent },
+      { text: 'Ticket branch cnv-104 created from develop', time: '3h ago', dot: '#787774' }
+    ];
+
+    const ticketTests = [
+      { text: 'e2e/spawn_smoke.spec — full round trip against the ticket branch', mark: '○', color: '#787774' },
+      { text: 'ticket_gate_test.go — ticket e2e gate before PR open', mark: '○', color: '#787774' }
+    ];
+    const tasksWithTests = [
+      { name: 'Worktree spawner for per-task forks', tests: [{ text: 'worktree_spawner_test.go — fork creates isolated worktree', mark: '✓', color: '#5FB88A' }] },
+      { name: 'Billion-context wiring into spawn payload', tests: [{ text: 'context_wire_test.go — reference passed, no copy', mark: '✓', color: '#5FB88A' }] },
+      { name: 'Serialized merge back to ticket branch', tests: [{ text: 'merge_serial_test.go — second concurrent merge is rejected', mark: '○', color: '#787774' }] },
+      { name: 'Ticket e2e smoke run', tests: [{ text: 'no unit tests — this sub-task IS the e2e run', mark: '—', color: '#54534E' }] }
+    ];
+
+    const chatFilterDefs = [{ key: 'all', label: 'All' }, ...taskDefs.map((d) => ({ key: d.name, label: d.name.split(' ').slice(0, 3).join(' ') + '…' }))];
+    const chatFilter = this.state.chatFilter ?? 'all';
+    const chatFilters = chatFilterDefs.map((d) => ({
+      label: d.label,
+      bg: d.key === chatFilter ? 'rgba(217,119,87,0.14)' : 'rgba(255,255,255,0.06)',
+      color: d.key === chatFilter ? accent : '#A8A7A2',
+      select: () => this.setState({ chatFilter: d.key })
+    }));
+    const agentMsg = (subtask, text) => ({ isMessage: true, who: 'Claude', subtask, text, itemsAlign: 'flex-start', bg: 'rgba(255,255,255,0.06)', color: '#F5F4F0' });
+    const userMsg = (subtask, text) => ({ isMessage: true, who: 'you', subtask, text, itemsAlign: 'flex-end', bg: 'rgba(217,119,87,0.14)', color: '#F5F4F0' });
+    const consult = (subtask, question, decision) => ({ isConsult: true, subtask, question, decision });
+    const allMessages = [
+      agentMsg('Worktree spawner for per-task forks', 'Forking the worktree before the context payload is wired — otherwise a partial fork could leave a half-initialized worktree if the process dies mid-way.'),
+      userMsg('Worktree spawner for per-task forks', 'Makes sense. Log the fork path so the sweeper can find orphaned worktrees too.'),
+      consult('Billion-context wiring into spawn payload', 'Does passing context by reference still hold per ADR-12 once it crosses the worktree boundary?', 'Same filesystem in our setup — a path reference is sufficient, no copy needed.'),
+      agentMsg('Billion-context wiring into spawn payload', 'Confirmed with Codex — reference-passing holds across the worktree boundary. Moving ahead with the merge task next.'),
+      consult('Serialized merge back to ticket branch', "Opening cross-review on task/cnv-104-merge — can you prioritize the lock-acquisition check? It's what enforces the serialized-merge rule.", 'Will do — flagging anything off in the fencing-token logic first.'),
+      agentMsg('Serialized merge back to ticket branch', 'Codex will prioritize the lock-acquisition review. Ticket e2e stays queued until the other three sub-tasks land.')
+    ];
+    const extraExchange = [
+      userMsg('Serialized merge back to ticket branch', 'What happens if the fencing token check itself fails mid-merge?'),
+      agentMsg('Serialized merge back to ticket branch', "The merge aborts and the ticket branch stays untouched — I'll have Codex confirm that's covered in its review.")
+    ];
+    const withExtra = (this.state.extraSent ?? false) ? [...allMessages, ...extraExchange] : allMessages;
+    const chatMessages = chatFilter === 'all' ? withExtra : withExtra.filter((m) => m.subtask === chatFilter);
+    const chatMessagesReversed = [...chatMessages].reverse();
+
+    const runningTasks = tasks.filter((t) => !t.isDone && t.reviewStatus !== 'queued');
+    const agentLogs = {
+      'Worktree spawner for per-task forks': [
+        { time: '21:08:17', text: 'reading ticket CNV-104 requirements and ADR-07/ADR-12...', color: '#A8A7A2' },
+        { time: '21:08:20', text: 'worktree fork complete, logging path before context wiring', color: '#5FB88A' },
+        { time: '21:08:51', text: 'writing worktree_spawner_test.go', color: '#A8A7A2' }
+      ],
+      'Billion-context wiring into spawn payload': [
+        { time: '21:41:02', text: 'consulting Codex on reference-passing across worktree boundary', color: '#A8A7A2' },
+        { time: '21:41:19', text: 'confirmed — wiring context by path reference', color: '#5FB88A' }
+      ],
+      'Serialized merge back to ticket branch': [
+        { time: '22:02:10', text: 'opening cross-review on task/cnv-104-merge', color: '#A8A7A2' },
+        { time: '22:02:44', text: 'awaiting Codex fencing-token review', color: '#A8A7A2' }
+      ],
+      'Ticket e2e smoke run': [
+        { time: '—', text: 'queued — waiting on 3 sibling sub-tasks to merge', color: '#787774' }
+      ]
+    };
+    const agentNodes = runningTasks.map((t, idx) => {
+      const isActive = (this.state.activeAgentNode ?? null) === t.name;
+      return {
+        name: t.name,
+        agentLetter: t.agentLetter,
+        agentBg: t.agentBg,
+        agentColor: t.agentColor,
+        statusLabel: t.reviewStatus,
+        isActive,
+        showArrow: idx < runningTasks.length - 1,
+        toggle: () => this.setState({ activeAgentNode: isActive ? null : t.name }),
+        logs: agentLogs[t.name] ?? [],
+        borderColor: isActive ? accent : 'rgba(255,255,255,0.08)'
+      };
+    });
+    const activeNode = agentNodes.find((n) => n.isActive);
+
+    return {
+      sendMessage: () => this.setState({ extraSent: true, chatFilter: 'all' }),
+      sendLabel: (this.state.extraSent ?? false) ? 'Sent' : 'Send',
+      sendBg: (this.state.extraSent ?? false) ? 'rgba(255,255,255,0.08)' : accent,
+      sendColor: (this.state.extraSent ?? false) ? '#54534E' : '#0B0B0A',
+      sendCursor: (this.state.extraSent ?? false) ? 'not-allowed' : 'pointer',
+      sendDisabled: (this.state.extraSent ?? false) ? 'true' : 'false',
+      composerOpacity: (this.state.extraSent ?? false) ? '0.5' : '1',
+      composerPlaceholder: (this.state.extraSent ?? false) ? 'Scripted exchange already sent' : 'Type anything…',
+      composerCaption: (this.state.extraSent ?? false) ? 'Demo exchange sent — this composer is now inert.' : 'Demo — Send advances one scripted exchange, not a live reply to what you type',
+      accent, tabs,
+      showTasks: tab === 'tasks',
+      showAgents: tab === 'agents',
+      showChat: tab === 'chat',
+      showGraph: tab === 'graph',
+      showActivity: tab === 'activity',
+      tasks, doneCount, taskCount: tasks.length,
+      requirements, decisions, tests, taskLinks, activity,
+      ticketTests, tasksWithTests,
+      agentNodes, agentNodesEmpty: agentNodes.length === 0,
+      activeAgentLogsVisible: !!activeNode,
+      activeAgentName: activeNode ? activeNode.name : '',
+      activeAgentLogs: activeNode ? activeNode.logs : [],
+      chatFilters, chatMessages, chatMessagesReversed, chatEmpty: chatMessages.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

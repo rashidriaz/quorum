@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Name &amp; Logo System — Lathe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes jaw-tl {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-1.5px, -1.5px); }
+    }
+    @keyframes jaw-br {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(1.5px, 1.5px); }
+    }
+    @keyframes core-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.72); opacity: 0.55; }
+    }
+    .loader-running .jaw-tl { animation: jaw-tl 1.2s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .loader-running .jaw-br { animation: jaw-br 1.2s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .loader-running .core-dot { transform-origin: 16px 16px; animation: core-pulse 1.2s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .loader-running .jaw-tl,
+      .loader-running .jaw-br,
+      .loader-running .core-dot { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased p-gutter-xl transition-colors duration-state-change ease-state-change">
+  <div class="flex flex-col gap-gutter-xl">
+    <!-- Header -->
+    <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md">
+      <div>
+        <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">Brand Identity &amp; Naming</span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-0.5" data-design-text-token="headline-lg">Name Proposals &amp; Logo System</h1>
+      </div>
+      <button id="theme-toggle" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+        <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+        <span id="theme-label" data-design-text-token="label-sm">Light</span>
+      </button>
+    </div>
+
+    <!-- 1. Name Proposals -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-baseline justify-between gap-gutter-md">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">01 · App Name Candidates</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">CLI-friendly · 1 syllable · Zero hype</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+        <!-- Recommended: Lathe -->
+        <article class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Lathe</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Recommended</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+              Precision machining for code. Fits &ldquo;Surgical, Calm, Mechanical&rdquo; and Brushed Titanium.
+            </p>
+          </div>
+          <code class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">$ lathe up --repo .</code>
+        </article>
+
+        <!-- Alt 1: Kiln -->
+        <article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Kiln</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Alt</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+              Direct &ldquo;AI code factory&rdquo; metaphor: raw specs go in, hardened PRs come out.
+            </p>
+          </div>
+          <code class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">$ kiln watch</code>
+        </article>
+
+        <!-- Alt 2: Relay -->
+        <article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Relay</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Alt</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+              Highlights Claude &harr; Codex handoffs and opposite-provider review cycles.
+            </p>
+          </div>
+          <code class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">$ relay run CON-142</code>
+        </article>
+
+        <!-- Alt 3: Vise -->
+        <article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Vise</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Alt</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+              Clamps git worktrees, diffs, and HITL review gates steady under parallel load.
+            </p>
+          </div>
+          <code class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">$ vise status</code>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Three Logo Assets -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+      <!-- Asset 1: App Icon -->
+      <div class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">02 · App Icon</span>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5" data-design-text-token="title-md">Interlocking Chuck Mark</h3>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+            Two opposing machined jaws (Claude + Codex) clamping a central worktree core on a Brushed Titanium tile.
+          </p>
+        </div>
+
+        <div class="p-gutter-lg rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-around gap-gutter-md">
+          <!-- 64px App Tile -->
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <div class="w-16 h-16 rounded-lg bg-light-primary border border-dark-outline-variant flex items-center justify-center">
+              <svg width="40" height="40" viewBox="0 0 32 32" fill="none" aria-label="Lathe 64px app icon">
+                <path d="M5 5H21L17.5 10H10V22.5L5 26V5Z" fill="#DCE3F1"/>
+                <path d="M27 27H11L14.5 22H22V9.5L27 6V27Z" fill="#80D5CB"/>
+                <rect x="14" y="14" width="4" height="4" rx="0.75" fill="#FFB68E"/>
+              </svg>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">64px</span>
+          </div>
+
+          <!-- 32px Tile -->
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <div class="w-8 h-8 rounded bg-light-primary border border-dark-outline-variant flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-label="Lathe 32px app icon">
+                <path d="M5 5H21L17.5 10H10V22.5L5 26V5Z" fill="#DCE3F1"/>
+                <path d="M27 27H11L14.5 22H22V9.5L27 6V27Z" fill="#80D5CB"/>
+                <rect x="14" y="14" width="4" height="4" rx="0.75" fill="#FFB68E"/>
+              </svg>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">32px</span>
+          </div>
+
+          <!-- Standalone Mark -->
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-label="Lathe standalone mark">
+                <path d="M5 5H21L17.5 10H10V22.5L5 26V5Z" class="fill-light-primary dark:fill-dark-on-surface"/>
+                <path d="M27 27H11L14.5 22H22V9.5L27 6V27Z" class="fill-light-secondary dark:fill-dark-secondary"/>
+                <rect x="14" y="14" width="4" height="4" rx="0.75" class="fill-light-accent dark:fill-dark-accent"/>
+              </svg>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Mark</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asset 2: Text Icon (Wordmark Lockup) -->
+      <div class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">03 · Text Icon</span>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5" data-design-text-token="title-md">Wordmark Lockup</h3>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+            28px mark + tight Afacad Flux wordmark + monospace environment tag for the 220px sidebar.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Sidebar Lockup -->
+          <div class="px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-7 h-7 rounded bg-light-primary border border-dark-outline-variant flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M5 5H21L17.5 10H10V22.5L5 26V5Z" fill="#DCE3F1"/>
+                  <path d="M27 27H11L14.5 22H22V9.5L27 6V27Z" fill="#80D5CB"/>
+                  <rect x="14" y="14" width="4" height="4" rx="0.75" fill="#FFB68E"/>
+                </svg>
+              </div>
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Lathe</span>
+            </div>
+            <span class="px-gutter-xs py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">localhost</span>
+          </div>
+
+          <!-- Compact CLI / Header Lockup -->
+          <div class="px-gutter-lg py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M5 5H21L17.5 10H10V22.5L5 26V5Z" class="fill-light-primary dark:fill-dark-on-surface"/>
+              <path d="M27 27H11L14.5 22H22V9.5L27 6V27Z" class="fill-light-secondary dark:fill-dark-secondary"/>
+              <rect x="14" y="14" width="4" height="4" rx="0.75" class="fill-light-accent dark:fill-dark-accent"/>
+            </svg>
+            <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Lathe</span>
+            <span class="text-light-outline dark:text-dark-outline">/</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">quorum-core</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asset 3: Loader & Favicon -->
+      <div class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">04 · Loader &amp; Favicon</span>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5" data-design-text-token="title-md">Mechanical Pulse + 16px Tab</h3>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+            Opposing jaws breathe while agents run; simplified high-contrast silhouette stays crisp at 16&times;16.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Animated Loader Preview -->
+          <div class="px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <svg id="lathe-loader" class="loader-running" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-label="Lathe running loader">
+                <path class="jaw-tl fill-light-primary dark:fill-dark-on-surface" d="M5 5H21L17.5 10H10V22.5L5 26V5Z"/>
+                <path class="jaw-br fill-light-secondary dark:fill-dark-secondary" d="M27 27H11L14.5 22H22V9.5L27 6V27Z"/>
+                <rect class="core-dot fill-light-accent dark:fill-dark-accent" x="14" y="14" width="4" height="4" rx="0.75"/>
+              </svg>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Spawning worktree&hellip;</span>
+            </div>
+            <button id="loader-toggle" type="button" class="px-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change">Pause</button>
+          </div>
+
+          <!-- Browser Tab Favicon Preview -->
+          <div class="px-gutter-md pt-gutter-sm bg-light-surface-container-high dark:bg-dark-surface-container-high rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-end gap-gutter-sm">
+            <div class="px-gutter-md py-gutter-xs rounded-t bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-x border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-label="16px favicon">
+                <rect width="16" height="16" rx="3" fill="#242B37"/>
+                <path d="M2.5 2.5H10.5L8.75 5H5V11.25L2.5 13V2.5Z" fill="#DCE3F1"/>
+                <path d="M13.5 13.5H5.5L7.25 11H11V4.75L13.5 3V13.5Z" fill="#80D5CB"/>
+                <rect x="7" y="7" width="2" height="2" fill="#FFB68E"/>
+              </svg>
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Lathe &middot; CON-142</span>
+            </div>
+            <span class="pb-gutter-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">16&times;16 favicon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        root.classList.toggle('dark', isDark);
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (label) label.textContent = isDark ? 'Light' : 'Dark';
+        try { localStorage.setItem('quorum-theme', mode); } catch (e) {}
+      }
+
+      let saved = 'dark';
+      try { saved = localStorage.getItem('quorum-theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+      }
+
+      const loader = document.getElementById('lathe-loader');
+      const loaderBtn = document.getElementById('loader-toggle');
+      if (loader && loaderBtn) {
+        loaderBtn.addEventListener('click', () => {
+          const running = loader.classList.toggle('loader-running');
+          loaderBtn.textContent = running ? 'Pause' : 'Play';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

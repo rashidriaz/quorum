@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orchestration — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex">
+    <!-- Persistent 220px Sidebar -->
+    <aside class="w-[220px] shrink-0 min-h-screen border-r border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/75 frost-panel flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-6 h-6 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-sm font-semibold">C</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+          <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Tickets</span>
+          </a>
+          <a href="../document-graph/DocumentGraph.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg">Doc Graph</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-142</span>
+          </a>
+          <a href="Orchestration.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Orchestration</span>
+          </a>
+          <a href="../pr-reviews/PRReviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-lg">PR Reviews</span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../roles/Roles.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Roles</span>
+          </a>
+          <a href="../secrets/Secrets.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Secrets</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="../style-guide/StyleGuide.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg">Style Guide</span>
+          </a>
+          <a href="../component-catalog/ComponentCatalog.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+            <span data-design-text-token="label-lg">Components</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+        <span class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-label text-label-sm">AK</span>
+        <div class="min-w-0">
+          <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Alex Kim</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">bili :8787</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Orchestration</h1>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Live AgentRuns across all tickets · token &amp; prefix-cache stats from bili</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>
+            <span>Auto-refreshing · 4s</span>
+          </span>
+          <button id="open-spawn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 font-label text-label-lg">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Spawn run</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm tabular-nums">All · 5</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">Running · 2</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">Needs review · 1</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">Queued · 1</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">Failed · 1</button>
+        </div>
+      </div>
+
+      <!-- AgentRun Table -->
+      <div class="w-full overflow-x-auto rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <tr>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Run ID</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Ticket</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Sub-task</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Agent</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Status</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Cache / Duration</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <tr class="hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-md"><a href="../run-detail/RunDetail.html" class="text-light-primary dark:text-dark-primary hover:underline">run_9f2a4c</a></td>
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm">CON-142</td>
+              <td class="px-gutter-md py-gutter-md text-body-md">Preserve task branch on orphaned process</td>
+              <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-gutter-xs pl-1 pr-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant"><span class="w-4 h-4 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm flex items-center justify-center">X</span><span class="font-label text-label-sm">Codex</span></span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px] animate-spin">progress_activity</span>Running</span></td>
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">94.8% · 02m 14s</td>
+              <td class="px-gutter-md py-gutter-md"><button type="button" class="font-label text-label-sm text-light-error dark:text-dark-error">Cancel</button></td>
+            </tr>
+            <tr class="hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-md"><a href="../run-detail/RunDetail.html" class="text-light-primary dark:text-dark-primary hover:underline">run_8c1d0b</a></td>
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm">CON-135</td>
+              <td class="px-gutter-md py-gutter-md text-body-md">Claim ReviewCycle uniquely on PR + rev</td>
+              <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-gutter-xs pl-1 pr-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant"><span class="w-4 h-4 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm flex items-center justify-center">C</span><span class="font-label text-label-sm">Claude</span></span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">rate_review</span>Needs review</span></td>
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">91.2% · 04m 41s</td>
+              <td class="px-gutter-md py-gutter-md"><a href="../pr-detail/PRDetail.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Review &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-md"><a href="../run-detail/RunDetail.html" class="text-light-primary dark:text-dark-primary hover:underline">run_7a4e11</a></td>
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm">CON-139</td>
+              <td class="px-gutter-md py-gutter-md text-body-md">bili proxy handshake timeout test</td>
+              <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-gutter-xs pl-1 pr-gutter-sm py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant"><span class="w-4 h-4 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm flex items-center justify-center">X</span><span class="font-label text-label-sm">Codex</span></span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">error</span>Failed</span></td>
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">88.0% · 01m 09s</td>
+              <td class="px-gutter-md py-gutter-md"><button type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Retry</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Spawn Run Modal -->
+  <div id="spawn-modal" hidden class="fixed inset-0 z-50 bg-light-surface-dim/80 dark:bg-dark-surface-dim/80 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Spawn AgentRun</h2>
+        <button id="close-spawn" type="button" class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant">close</button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">Ticket</span>
+          <select class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md font-mono">
+            <option>CON-142 · Implement worktree merge-task rollback</option>
+          </select>
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">Implementer (cross-reviewer auto-assigned as opposite CLI)</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="p-gutter-sm rounded border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-lg">Claude Code (C) &rarr; X reviews</button>
+            <button type="button" class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-lg">Codex CLI (X) &rarr; C reviews</button>
+          </div>
+        </div>
+
+        <div class="p-gutter-md rounded bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container flex items-center gap-gutter-sm text-body-sm">
+          <span class="material-symbols-outlined text-[18px]">warning</span>
+          <span><strong>HITL Off:</strong> Unattended decisions will be logged, but mandatory merge gates still pause.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <button id="cancel-spawn" type="button" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Cancel</button>
+        <button id="confirm-spawn" type="button" class="px-gutter-lg py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">Spawn run</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const modal = document.getElementById('spawn-modal');
+      function syncUI() { icon.textContent = root.classList.contains('dark') ? 'light_mode' : 'dark_mode'; }
+      try {
+        const saved = localStorage.getItem('quorum-theme');
+        if (saved === 'light') root.classList.remove('dark');
+        else if (saved === 'dark') root.classList.add('dark');
+      } catch (e) {}
+      syncUI();
+      btn.addEventListener('click', () => {
+        root.classList.toggle('dark');
+        try { localStorage.setItem('quorum-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+        syncUI();
+      });
+
+      document.getElementById('open-spawn').addEventListener('click', () => { modal.hidden = false; });
+      document.getElementById('close-spawn').addEventListener('click', () => { modal.hidden = true; });
+      document.getElementById('cancel-spawn').addEventListener('click', () => { modal.hidden = true; });
+      document.getElementById('confirm-spawn').addEventListener('click', () => { modal.hidden = true; });
+    })();
+  </script>
+</body>
+</html>

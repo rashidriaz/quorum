@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run Detail — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex">
+    <aside class="w-[220px] shrink-0 min-h-screen border-r border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/75 frost-panel flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-6 h-6 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-sm font-semibold">C</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum</span>
+        </a>
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+          <a href="../tickets-board/TicketsBoard.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+              <span data-design-text-token="label-lg">Tickets</span>
+            </span>
+          </a>
+          <a href="../document-graph/DocumentGraph.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg">Doc Graph</span>
+            </span><span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-142</span>
+          </a>
+          <a href="../orchestration/Orchestration.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+              <span data-design-text-token="label-lg">Orchestration</span>
+            </span>
+          </a>
+          <a href="../pr-reviews/PRReviews.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+              <span data-design-text-token="label-lg">PR Reviews</span>
+            </span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../roles/Roles.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg">Roles</span>
+            </span>
+          </a>
+          <a href="../secrets/Secrets.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+              <span data-design-text-token="label-lg">Secrets</span>
+            </span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Settings</span>
+            </span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../style-guide/StyleGuide.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+              <span data-design-text-token="label-lg">Style Guide</span>
+            </span>
+          </a>
+          <a href="../component-catalog/ComponentCatalog.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+              <span data-design-text-token="label-lg">Components</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+      <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+        <span class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-label text-label-sm">AK</span>
+        <div class="min-w-0">
+          <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Alex Kim</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">bili :8787</div>
+        </div>
+      </div>
+    </aside>
+    <main class="flex-1 min-w-0 px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../orchestration/Orchestration.html" aria-label="Back to Orchestration" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Run · a7f0e21</h1>
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">CON-142 · Task &quot;Claim ReviewCycle uniquely&quot; · claude · worktree <span class="font-mono">/worktrees/con-142-t3</span></p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">
+          <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>
+          <span data-design-text-token="mono-sm">running · 00:14:32</span>
+        </span>
+      </header>
+
+      <div role="tablist" aria-label="Run detail sections" class="flex items-center gap-gutter-xs">
+        <button role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">Overview</button>
+        <button role="tab" id="tab-logs" aria-selected="false" aria-controls="panel-logs" tabindex="-1" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Logs</button>
+        <button role="tab" id="tab-context" aria-selected="false" aria-controls="panel-context" tabindex="-1" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Context</button>
+        <button role="tab" id="tab-decisions" aria-selected="false" aria-controls="panel-decisions" tabindex="-1" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Decisions</button>
+      </div>
+
+      <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" class="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg">
+        <div class="lg:col-span-3 p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mb-gutter-md" data-design-text-token="title-md">Timeline</h2>
+          <ol class="flex flex-col gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <li data-design-text-token="mono-sm">00:00 — spawned · role=reviewer · account=acc-2</li>
+            <li data-design-text-token="mono-sm">00:02 — retrieved 6 Finding rows via local RAG</li>
+            <li data-design-text-token="mono-sm">00:09 — posted 3 inline findings</li>
+            <li data-design-text-token="mono-sm">00:14 — awaiting reply (running)</li>
+          </ol>
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="mono-sm">Tokens</span>
+            <div class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">18,204</div>
+          </div>
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="mono-sm">bili prefix-cache hit</span>
+            <div class="font-headline text-headline-md text-light-secondary dark:text-dark-secondary" data-design-text-token="headline-md">93%</div>
+          </div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-decisions" hidden aria-labelledby="tab-decisions">
+        <ul class="flex flex-col gap-gutter-sm" aria-label="Decision log for this run">
+          
+          <li class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <div><span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Chose</span> <span class="text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Scope the fix to the shared merge-task guard.</span></div>
+            <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Over</span> <span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">a per-caller guard in each of the 3 callers.</span></div>
+            <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Why</span> <span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">one lazy fix at the shared choke point covers every caller; patching call sites individually leaves siblings unguarded.</span></div>
+          </li>
+          
+          <li class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <div><span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Chose</span> <span class="text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Re-run the stale validation inside the setState updater.</span></div>
+            <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Over</span> <span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">trusting the render-scoped snapshot.</span></div>
+            <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Why</span> <span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">a check split from its write across two statements is a TOCTOU gap under concurrent calls.</span></div>
+          </li>
+        </ul>
+      </section>
+      <section role="tabpanel" id="panel-logs" hidden aria-labelledby="tab-logs">
+        <pre class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-x-auto" data-design-text-token="mono-sm">[00:00:01] codex exec --resume con-142-t3
+[00:00:04] mcp: get_ticket_context(ticket=CON-142) -> 6 requirements, 2 decisions
+[00:02:11] rag: retrieved 6 Finding rows (threshold 0.78)</pre>
+      </section>
+      <section role="tabpanel" id="panel-context" hidden aria-labelledby="tab-context">
+        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Context passed to this run at spawn time: RoleDef (reviewer.md), 6 Requirement rows, 2 prior Decision rows, retrieved Finding rows above threshold.</p>
+      </section>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('[role="tab"]').forEach((tabEl) => {
+      tabEl.addEventListener("click", () => {
+        document.querySelectorAll('[role="tab"]').forEach((t) => {
+          t.setAttribute("aria-selected", "false");
+          t.setAttribute("tabindex", "-1");
+          t.classList.remove("bg-light-primary-container", "dark:bg-dark-primary-container", "text-light-on-primary-container", "dark:text-dark-on-primary-container");
+          t.classList.add("text-light-on-surface-variant", "dark:text-dark-on-surface-variant");
+        });
+        document.querySelectorAll('[role="tabpanel"]').forEach((p) => p.setAttribute("hidden", ""));
+        tabEl.setAttribute("aria-selected", "true");
+        tabEl.setAttribute("tabindex", "0");
+        tabEl.classList.add("bg-light-primary-container", "dark:bg-dark-primary-container", "text-light-on-primary-container", "dark:text-dark-on-primary-container");
+        document.getElementById(tabEl.getAttribute("aria-controls")).removeAttribute("hidden");
+      });
+    });
+  </script>
+  <script>
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+      });
+    }
+  </script>
+</body>
+</html>

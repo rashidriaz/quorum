@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex">
+    <aside class="w-[220px] shrink-0 min-h-screen border-r border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/75 frost-panel flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-6 h-6 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-sm font-semibold">C</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum</span>
+        </a>
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+          <a href="../tickets-board/TicketsBoard.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+              <span data-design-text-token="label-lg">Tickets</span>
+            </span>
+          </a>
+          <a href="../document-graph/DocumentGraph.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg">Doc Graph</span>
+            </span><span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-142</span>
+          </a>
+          <a href="../orchestration/Orchestration.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+              <span data-design-text-token="label-lg">Orchestration</span>
+            </span>
+          </a>
+          <a href="../pr-reviews/PRReviews.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+              <span data-design-text-token="label-lg">PR Reviews</span>
+            </span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../roles/Roles.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg">Roles</span>
+            </span>
+          </a>
+          <a href="../secrets/Secrets.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+              <span data-design-text-token="label-lg">Secrets</span>
+            </span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Settings</span>
+            </span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../style-guide/StyleGuide.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+              <span data-design-text-token="label-lg">Style Guide</span>
+            </span>
+          </a>
+          <a href="../component-catalog/ComponentCatalog.html" class="flex items-center  gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+              <span data-design-text-token="label-lg">Components</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+      <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+        <span class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-label text-label-sm">AK</span>
+        <div class="min-w-0">
+          <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Alex Kim</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">bili :8787</div>
+        </div>
+      </div>
+    </aside>
+    <main class="flex-1 min-w-0 px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg max-w-[900px]">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Settings</h1>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Phase→skill mapping, poll intervals, account pool, worktree root · edited live, no redeploy · FR17</p>
+        </div>
+      </header>
+
+      <div class="p-gutter-md rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+        <p class="text-body-sm" data-design-text-token="body-sm">Turning HITL off lets agents merge without your sign-off between review and merge. Mandatory cross-review and e2e gates still apply either way.</p>
+      </div>
+
+      
+        <section class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Autonomy</h2>
+          
+          <div class="flex items-center justify-between gap-gutter-lg py-gutter-xs">
+            <div>
+              <div class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Human-in-the-loop (default)</div>
+              <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Pause for your approval between review approval and merge.</div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-labelledby="hitl-label" id="hitl" class="shrink-0 w-11 h-6 rounded-full relative transition-colors duration-state-change ease-state-change bg-light-primary dark:bg-dark-primary">
+              <span id="hitl-label" class="sr-only">Human-in-the-loop (default)</span>
+              <span class="absolute top-0.5 left-[22px] w-5 h-5 rounded-full bg-white transition-all duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </section>
+
+      
+        <section class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Account pool</h2>
+          
+          <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-sm" data-design-text-token="body-sm">
+            OAuth accounts are solo/manual use only per each CLI's own terms — never pooled for automatic dispatch. Only Console API keys are poolable.
+          </div>
+          <div class="flex items-center justify-between gap-gutter-lg py-gutter-xs">
+            <div class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">acc-1 · Claude Console key</div>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">4h 12m / 5h window</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-lg py-gutter-xs">
+            <div class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">acc-2 · Codex Console key</div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">1h 03m / 5h window</span>
+          </div>
+        </section>
+
+      
+        <section class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Orchestration</h2>
+          
+          
+          <div class="flex items-center justify-between gap-gutter-lg py-gutter-xs">
+            <label class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Poll interval (PR reviews)</label>
+            <input type="text" value="90s" class="w-64 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-right text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none" />
+          </div>
+          
+          <div class="flex items-center justify-between gap-gutter-lg py-gutter-xs">
+            <label class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Worktree root</label>
+            <input type="text" value="/worktrees" class="w-64 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-right text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none" />
+          </div>
+          
+          <div class="flex items-center justify-between gap-gutter-lg py-gutter-xs">
+            <label class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Phase → skill: plan</label>
+            <input type="text" value="brainstorming, grilling" class="w-64 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-right text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none" />
+          </div>
+          
+          <div class="flex items-center justify-between gap-gutter-lg py-gutter-xs">
+            <label class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Phase → skill: coding</label>
+            <input type="text" value="ponytail" class="w-64 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-right text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none" />
+          </div>
+        </section>
+
+      
+        <section class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Notifications</h2>
+          
+          <div class="flex items-center justify-between gap-gutter-lg py-gutter-xs">
+            <div>
+              <div class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Notify on HITL pause</div>
+              <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Desktop notification whenever a run is waiting on your approval.</div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-labelledby="notify-hitl-label" id="notify-hitl" class="shrink-0 w-11 h-6 rounded-full relative transition-colors duration-state-change ease-state-change bg-light-primary dark:bg-dark-primary">
+              <span id="notify-hitl-label" class="sr-only">Notify on HITL pause</span>
+              <span class="absolute top-0.5 left-[22px] w-5 h-5 rounded-full bg-white transition-all duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </section>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('[role="switch"]').forEach((sw) => {
+      sw.addEventListener("click", () => {
+        const next = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", String(next));
+        sw.classList.toggle("bg-light-primary", next);
+        sw.classList.toggle("dark:bg-dark-primary", next);
+        sw.classList.toggle("bg-light-outline-variant", !next);
+        sw.classList.toggle("dark:bg-dark-outline-variant", !next);
+        const knob = sw.querySelector("span:last-child");
+        knob.classList.toggle("left-[22px]", next);
+        knob.classList.toggle("left-0.5", !next);
+      });
+    });
+  </script>
+  <script>
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tickets — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .search-expand {
+      width: 14rem;
+      transition: width 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .search-expand:focus,
+    .search-expand.is-open {
+      width: 21rem;
+    }
+    @keyframes panel-rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-in { animation: panel-rise 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .stagger-in { animation: none; }
+      .search-expand { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex">
+    <!-- Persistent 220px Frosty Sidebar -->
+    <aside class="w-[220px] shrink-0 min-h-screen border-r border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-6 h-6 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-sm font-semibold">C</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+          <a href="../project-setup/ProjectSetup.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Tickets</span>
+          </a>
+          <a href="../create-ticket/CreateTicket.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+            <span data-design-text-token="label-lg">New Ticket</span>
+          </a>
+          <a href="../ticket-graph/TicketGraph.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span class="truncate" data-design-text-token="label-lg">Ticket Graph</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="mono-sm">CON-142</span>
+          </a>
+          <a href="../agent-chat/AgentChat.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg">Agent Chat</span>
+          </a>
+          <a href="../workflow-editor/WorkflowEditor.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schema</span>
+            <span data-design-text-token="label-lg">Workflows</span>
+          </a>
+          <a href="../playbook/Playbook.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Playbook</span>
+          </a>
+          <a href="../orchestration/Orchestration.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Orchestration</span>
+          </a>
+          <a href="../pr-reviews/PRReviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-lg">PR Reviews</span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../roles/Roles.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Roles</span>
+          </a>
+          <a href="../secrets/Secrets.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Secrets</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="../style-guide/StyleGuide.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg">Style Guide</span>
+          </a>
+          <a href="../component-catalog/ComponentCatalog.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+            <span data-design-text-token="label-lg">Components</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded bg-light-surface-container/75 dark:bg-dark-surface-container/75 frost-panel border border-light-outline-variant/70 dark:border-dark-outline-variant/70 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">~/src/quorum-core</span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" title="Connected"></span>
+          </div>
+          <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">
+            <span>Sonnet 5</span>
+            <span>·</span>
+            <span>Astra 6.2</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-label text-label-sm">AK</span>
+          <div class="min-w-0">
+            <div class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Alex Kim</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">develop</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant/70 dark:border-dark-outline-variant/70">
+        <div class="flex items-baseline gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Tickets</h1>
+          <span id="ticket-counter" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">7 original · 10 linked sub-tasks</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Expandable Search with Live Filter + Dropdown -->
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[16px] absolute left-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="jira-search" type="text" placeholder="Search Jira key, title, or tag..." aria-label="Search tickets" class="search-expand pl-8 pr-14 py-gutter-xs rounded bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-lowest/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant text-body-md font-mono focus:border-light-primary dark:focus:border-dark-primary" />
+            <button id="search-clear" type="button" hidden aria-label="Clear search" class="absolute right-9 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+            <button id="cmdk-trigger" type="button" class="absolute right-gutter-xs px-gutter-xs py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">⌘K</button>
+
+            <!-- Live Search Popover -->
+            <div id="search-dropdown" hidden class="absolute left-0 top-full mt-gutter-xs w-full rounded-md bg-light-surface-container/95 dark:bg-dark-surface-container/95 frost-panel border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xs z-40 flex flex-col gap-gutter-xs">
+              <div class="px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-between">
+                <span>Quick jump &amp; live board filter</span>
+                <span id="search-match-count">7 matches</span>
+              </div>
+              <a href="../ticket-detail/TicketDetail.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-body-sm">
+                <span><span class="font-mono text-light-primary dark:text-dark-primary">CON-142</span> · Implement worktree merge-task rollback</span>
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">Stage 5</span>
+              </a>
+              <a href="../ticket-graph/TicketGraph.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-body-sm">
+                <span><span class="font-mono text-light-primary dark:text-dark-primary">CON-142</span> · Open Obsidian Constellation Graph</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Graph</span>
+              </a>
+            </div>
+          </div>
+
+          <button id="open-local-modal" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high/85 dark:bg-dark-surface-container-high/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Local ticket</span>
+          </button>
+          <button id="open-jira-modal" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Fetch Jira</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high/85 dark:bg-dark-surface-container-high/85 frost-panel border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Kanban Board: Draft -> In progress -> Review -> Merged -->
+      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-start">
+        <!-- Column 1: Draft -->
+        <div id="col-draft" class="p-gutter-md rounded-md bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/65 frost-panel border border-light-outline-variant/70 dark:border-dark-outline-variant/70 flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between px-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Draft</span>
+            <span id="count-draft" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </header>
+
+          <a href="../ticket-detail/TicketDetail.html" data-search="con-147 add pg_dump nightly retention rotation" class="ticket-card block p-gutter-md rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant/80 dark:border-dark-outline-variant/80 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-147</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-sm">Draft</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Add pg_dump nightly retention rotation</h3>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0/0 tasks</span>
+              <span class="w-5 h-5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm flex items-center justify-center">C</span>
+            </div>
+          </a>
+
+          <a href="../ticket-detail/TicketDetail.html" data-search="con-146 support ollama nomic-embed-text dimension" class="ticket-card block p-gutter-md rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant/80 dark:border-dark-outline-variant/80 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-146</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-sm">Draft</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Support Ollama nomic-embed-text dimension</h3>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0/3 tasks</span>
+              <span class="w-5 h-5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm flex items-center justify-center">C</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Column 2: In progress -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/65 frost-panel border border-light-outline-variant/70 dark:border-dark-outline-variant/70 flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between px-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">In progress</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </header>
+
+          <a href="../ticket-detail/TicketDetail.html" data-search="con-142 implement worktree merge-task rollback" class="ticket-card block p-gutter-md rounded-md bg-light-surface-container/90 dark:bg-dark-surface-container/85 frost-panel border border-light-primary dark:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-142</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px] animate-spin" aria-hidden="true">progress_activity</span>
+                <span data-design-text-token="label-sm">In progress</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Implement worktree merge-task rollback</h3>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3/5 tasks</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-5 h-5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm flex items-center justify-center">C</span>
+                <span class="w-5 h-5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm flex items-center justify-center">X</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="../ticket-detail/TicketDetail.html" data-search="con-139 route codex cli through bili proxy" class="ticket-card block p-gutter-md rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant/80 dark:border-dark-outline-variant/80 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-139</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-sm">In progress</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Route Codex CLI through bili proxy</h3>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2/4 tasks</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-5 h-5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm flex items-center justify-center">X</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Column 3: Review -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/65 frost-panel border border-light-outline-variant/70 dark:border-dark-outline-variant/70 flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between px-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Review</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </header>
+
+          <a href="../pr-detail/PRDetail.html" data-search="con-135 claim reviewcycle uniquely on pr" class="ticket-card block p-gutter-md rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant/80 dark:border-dark-outline-variant/80 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-135</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">rate_review</span>
+                <span data-design-text-token="label-sm">Needs review</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Claim ReviewCycle uniquely on PR + rev</h3>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4/4 tasks</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-5 h-5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm flex items-center justify-center">C</span>
+                <span class="w-5 h-5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm flex items-center justify-center">X</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="../pr-detail/PRDetail.html" data-search="con-134 os keyring wrapper for azdo pat" class="ticket-card block p-gutter-md rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/80 frost-panel border border-light-outline-variant/80 dark:border-dark-outline-variant/80 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CON-134</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-sm">Changes requested</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">OS keyring wrapper for AzDO PAT</h3>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3/3 tasks</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-5 h-5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm flex items-center justify-center">X</span>
+                <span class="w-5 h-5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm flex items-center justify-center">C</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Column 4: Merged -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/65 frost-panel border border-light-outline-variant/70 dark:border-dark-outline-variant/70 flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between px-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Merged</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+          </header>
+
+          <a href="../ticket-detail/TicketDetail.html" data-search="con-131 mcp context server get_ticket_context" class="ticket-card block p-gutter-md rounded-md bg-light-surface-container/75 dark:bg-dark-surface-container/70 frost-panel border border-light-outline-variant/80 dark:border-dark-outline-variant/80 opacity-80 hover:opacity-100 transition-opacity duration-state-change ease-state-change flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">CON-131</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">merge</span>
+                <span data-design-text-token="label-sm">Merged</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">MCP context server get_ticket_context</h3>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4/4 tasks</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-5 h-5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm flex items-center justify-center">C</span>
+                <span class="w-5 h-5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm flex items-center justify-center">X</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Local Ticket Modal -->
+  <div id="local-modal" hidden class="fixed inset-0 z-50 bg-light-surface-dim/75 dark:bg-dark-surface-dim/80 backdrop-blur-sm flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container/95 dark:bg-dark-surface-container/95 frost-panel border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase">Local Work Item</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Create Local Ticket</h2>
+        </div>
+        <button id="close-local-modal" type="button" class="w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="local-title" class="font-label text-label-sm">Ticket Title</label>
+        <input id="local-title" type="text" placeholder="e.g. Enforce rate-limit headers on /v1/runs" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md" />
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="local-desc" class="font-label text-label-sm">Requirement Prompt (Stage 1 SRS Input)</label>
+        <textarea id="local-desc" rows="3" placeholder="Describe functional &amp; non-functional requirements..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md"></textarea>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="local-agent" class="font-label text-label-sm">Default Agent</label>
+          <select id="local-agent" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md">
+            <option>Claude Sonnet 5</option>
+            <option>Astra 6.2</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="local-wf" class="font-label text-label-sm">Workflow</label>
+          <select id="local-wf" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-md">
+            <option>7-Stage Factory</option>
+            <option>Fast Hotfix</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-gutter-sm">
+        <a href="../create-ticket/CreateTicket.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Open full page form &rarr;</a>
+        <button id="submit-local-ticket" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">Create in Draft</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fetch Jira Modal -->
+  <div id="jira-modal" hidden class="fixed inset-0 z-50 bg-light-surface-dim/75 dark:bg-dark-surface-dim/80 backdrop-blur-sm flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container/95 dark:bg-dark-surface-container/95 frost-panel border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Jira Sync</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Fetch Jira Work Item</h2>
+        </div>
+        <button id="close-jira-modal" type="button" class="w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="jira-key-input" class="font-label text-label-sm">Jira Issue Key or URL</label>
+        <input id="jira-key-input" type="text" value="CON-148" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md" />
+      </div>
+      <div class="p-gutter-md rounded bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/80 border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between font-mono text-mono-sm">
+          <span class="text-light-primary dark:text-dark-primary">CON-148 · Ready to import</span>
+          <span class="text-light-secondary dark:text-dark-secondary">Priority: High</span>
+        </div>
+        <div class="font-title text-title-md">Add OpenTelemetry span export for AgentRun</div>
+        <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Imports summary &amp; acceptance criteria locally; sub-tasks are never pushed back to Jira.</div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button id="submit-jira-import" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">Import &amp; Start Stage 1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Cmd+K) -->
+  <div id="cmdk-modal" hidden class="fixed inset-0 z-50 bg-light-surface-dim/80 dark:bg-dark-surface-dim/80 backdrop-blur-sm flex items-start justify-center pt-24 px-gutter-lg">
+    <div class="w-full max-w-xl rounded-lg bg-light-surface-container/95 dark:bg-dark-surface-container/95 frost-panel border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">terminal</span>
+        <input type="text" placeholder="Jump to ticket, run, or action..." class="w-full bg-transparent border-none focus:ring-0 text-body-md text-light-on-surface dark:text-dark-on-surface" autofocus />
+        <button id="cmdk-close" type="button" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs py-0.5 rounded border border-light-outline-variant dark:border-dark-outline-variant">ESC</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="../ticket-detail/TicketDetail.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <span class="text-body-md">Open Ticket Details: <span class="font-mono text-light-primary dark:text-dark-primary">CON-142</span></span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">G T</span>
+        </a>
+        <a href="../agent-chat/AgentChat.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <span class="text-body-md">Open Agent Chat (Claude Sonnet 5)</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">G C</span>
+        </a>
+        <a href="../document-graph/DocumentGraph.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <span class="text-body-md">Open Document Graph: <span class="font-mono text-light-primary dark:text-dark-primary">CON-142</span></span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">G D</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const modal = document.getElementById('cmdk-modal');
+      const openBtn = document.getElementById('cmdk-trigger');
+      const closeBtn = document.getElementById('cmdk-close');
+
+      function syncUI() {
+        icon.textContent = root.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+      }
+      try {
+        const saved = localStorage.getItem('quorum-theme');
+        if (saved === 'light') root.classList.remove('dark');
+        else if (saved === 'dark') root.classList.add('dark');
+      } catch (e) {}
+      syncUI();
+      btn.addEventListener('click', () => {
+        root.classList.toggle('dark');
+        try { localStorage.setItem('quorum-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+        syncUI();
+      });
+
+      // Expandable Search + Live Kanban Filter
+      const searchInput = document.getElementById('jira-search');
+      const searchClear = document.getElementById('search-clear');
+      const searchDropdown = document.getElementById('search-dropdown');
+      const matchCount = document.getElementById('search-match-count');
+      function filterTickets() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        searchClear.hidden = q.length === 0;
+        searchInput.classList.toggle('is-open', q.length > 0);
+        let visible = 0;
+        document.querySelectorAll('.ticket-card').forEach(card => {
+          const hit = !q || (card.dataset.search || card.textContent.toLowerCase()).includes(q);
+          card.hidden = !hit;
+          if (hit) visible += 1;
+        });
+        if (matchCount) matchCount.textContent = `${visible} matches`;
+      }
+      searchInput.addEventListener('focus', () => { searchDropdown.hidden = false; });
+      searchInput.addEventListener('blur', () => { setTimeout(() => { searchDropdown.hidden = true; }, 160); });
+      searchInput.addEventListener('input', filterTickets);
+      searchClear.addEventListener('click', () => { searchInput.value = ''; filterTickets(); searchInput.focus(); });
+
+      // Local Ticket & Fetch Jira Modals
+      const localModal = document.getElementById('local-modal');
+      const jiraModal = document.getElementById('jira-modal');
+      const colDraft = document.getElementById('col-draft');
+      const countDraft = document.getElementById('count-draft');
+      let localSeq = 148;
+
+      document.getElementById('open-local-modal').addEventListener('click', () => { localModal.hidden = false; });
+      document.getElementById('close-local-modal').addEventListener('click', () => { localModal.hidden = true; });
+      document.getElementById('open-jira-modal').addEventListener('click', () => { jiraModal.hidden = false; });
+      document.getElementById('close-jira-modal').addEventListener('click', () => { jiraModal.hidden = true; });
+
+      function appendDraftCard(key, title) {
+        const card = document.createElement('a');
+        card.href = '../ticket-detail/TicketDetail.html';
+        card.dataset.search = `${key} ${title}`.toLowerCase();
+        card.className = 'ticket-card block p-gutter-md rounded-md bg-light-surface-container/85 dark:bg-dark-surface-container/80 frost-panel border border-light-secondary dark:border-dark-secondary transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">${key}</span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>
+              <span>Draft</span>
+            </span>
+          </div>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${title}</h3>
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Stage 1 · SRS queued</span>
+            <span class="w-5 h-5 rounded-sm bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-mono text-mono-sm flex items-center justify-center">C</span>
+          </div>
+        `;
+        colDraft.appendChild(card);
+        if (countDraft) countDraft.textContent = String(colDraft.querySelectorAll('.ticket-card').length);
+      }
+
+      document.getElementById('submit-local-ticket').addEventListener('click', () => {
+        const title = document.getElementById('local-title').value.trim() || 'Enforce rate-limit headers on /v1/runs';
+        localSeq += 1;
+        appendDraftCard(`LOC-${localSeq}`, title);
+        localModal.hidden = true;
+      });
+
+      document.getElementById('submit-jira-import').addEventListener('click', () => {
+        const key = document.getElementById('jira-key-input').value.trim() || 'CON-148';
+        appendDraftCard(key, 'Add OpenTelemetry span export for AgentRun');
+        jiraModal.hidden = true;
+      });
+
+      openBtn.addEventListener('click', () => { modal.hidden = false; });
+      closeBtn.addEventListener('click', () => { modal.hidden = true; });
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          modal.hidden = !modal.hidden;
+        } else if (e.key === 'Escape') {
+          modal.hidden = true;
+          localModal.hidden = true;
+          jiraModal.hidden = true;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — PR Reviews</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+  tbody tr:hover{background:rgba(255,255,255,0.03)}
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <dc-import name="Sidebar" active="prreviews" hint-size="220px,900px"></dc-import>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:22px">
+
+    <div>
+      <h1 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.01em">PR Reviews</h1>
+      <div style="color:#787774;font-size:12.5px;margin-top:2px">Incoming pull requests under the cross-agent review council — Claude reviews Codex's work, Codex reviews Claude's</div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button aria-pressed="{{f.active}}" style="background:{{f.bg}};color:{{f.color}};border:{{f.border}};border-radius:999px;padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px" onClick="{{f.select}}">{{f.label}} <span style="color:#A8A7A2;font-size:11px">{{f.count}}</span></button>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{displayPrs}}" as="pr" hint-placeholder-count="6">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+          <div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">{{pr.repo}} #{{pr.number}}</span>
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:{{pr.stateColor}};background:{{pr.stateBg}};border-radius:999px;padding:3px 8px">{{pr.state}}</span>
+            </div>
+            <sc-if value="{{pr.hasDetail}}" hint-placeholder-val="{{false}}">
+              <a href="PRDetail.dc.html" style="font-size:13px;font-weight:500;text-decoration:none;color:#F5F4F0">{{pr.title}}</a>
+            </sc-if>
+            <sc-if value="{{pr.noDetail}}" hint-placeholder-val="{{true}}">
+              <span style="font-size:13px;font-weight:500">{{pr.title}}</span>
+            </sc-if>
+            <div style="color:#54534E;font-size:11.5px">opened by {{pr.author}} · {{pr.opened}}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto">
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+              <div style="display:flex;align-items:center;gap:6px">
+                <span style="width:17px;height:17px;border-radius:5px;background:{{pr.agentBg}};color:{{pr.agentColor}};font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center">{{pr.agentLetter}}</span>
+                <span style="font-size:11.5px;color:#A8A7A2">{{pr.agentName}} {{pr.reviewerLabel}}</span>
+              </div>
+              <div style="color:#54534E;font-size:10.5px">claimed {{pr.claimed}}</div>
+            </div>
+            <a href="https://github.com/example/{{pr.repo}}/pull/{{pr.number}}" style="font-size:12px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:6px 12px;text-decoration:none;color:#A8A7A2;white-space:nowrap">Open ↗</a>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{displayPrsEmpty}}" hint-placeholder-val="{{false}}">
+        <div style="color:#A8A7A2;font-size:12.5px;text-align:center;padding:24px 0">No PRs match this filter.</div>
+      </sc-if>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { prFilter: 'all' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const prFilter = this.state.prFilter ?? 'all';
+    const reviewing = { stateColor: accent, stateBg: 'rgba(217,119,87,0.14)' };
+    const changes = { stateColor: '#D9A33E', stateBg: 'rgba(217,163,62,0.14)' };
+    const approved = { stateColor: '#5FB88A', stateBg: 'rgba(95,184,138,0.14)' };
+    const conflict = { stateColor: '#E5484D', stateBg: 'rgba(229,72,77,0.14)' };
+    const claude = { agentLetter: 'C', agentBg: 'rgba(217,119,87,0.16)', agentColor: accent, agentName: 'Claude' };
+    const codex = { agentLetter: 'X', agentBg: 'rgba(255,255,255,0.08)', agentColor: '#A8A7A2', agentName: 'Codex' };
+    const defs = [
+      { repo: 'quorum', number: 142, title: 'feat: worktree spawner for per-task forks (CNV-104)', author: 'claude-agent', opened: '12m ago', state: 'reviewing', claimed: '9m ago', ...reviewing, ...codex, hasDetail: true },
+      { repo: 'quorum', number: 141, title: 'feat: local RAG retrieval for incoming PR review (CNV-108)', author: 'claude-agent', opened: '41m ago', state: 'changes requested', claimed: '28m ago', ...changes, ...codex },
+      { repo: 'quorum', number: 139, title: 'fix: dedup-safe ReviewCycle claiming (CNV-111)', author: 'codex-agent', opened: '2h ago', state: 'approved', claimed: '1h ago', ...approved, ...claude },
+      { repo: 'quorum-platform', number: 58, title: 'chore: MCP context server tool contracts (CNV-096)', author: 'claude-agent', opened: '3h ago', state: 'conflict', claimed: '2h ago', ...conflict, ...codex },
+      { repo: 'quorum', number: 136, title: 'test: ticket e2e gate before PR open (CNV-091)', author: 'codex-agent', opened: '1d ago', state: 'approved', claimed: '23h ago', ...approved, ...claude },
+      { repo: 'quorum', number: 129, title: 'chore: monorepo layout + docker-compose pgvector (CNV-081)', author: 'claude-agent', opened: '3d ago', state: 'approved', claimed: '3d ago', ...approved, ...codex }
+    ];
+    const reviewerLabelMap = {
+      reviewing: 'reviewing',
+      'changes requested': 'requested changes',
+      approved: 'approved',
+      conflict: 'flagged a conflict'
+    };
+    const prs = defs.map((d) => ({ hasDetail: !!d.hasDetail, noDetail: !d.hasDetail, reviewerLabel: reviewerLabelMap[d.state] ?? d.state, ...d }));
+    const filterDefs = [
+      { label: 'All', key: 'all' },
+      { label: 'Reviewing', key: 'reviewing' },
+      { label: 'Changes requested', key: 'changes requested' },
+      { label: 'Conflicts', key: 'conflict' }
+    ];
+    const filters = filterDefs.map((d) => ({
+      label: d.label,
+      count: d.key === 'all' ? prs.length : prs.filter((pr) => pr.state === d.key).length,
+      bg: d.key === prFilter ? 'rgba(217,119,87,0.14)' : 'rgba(255,255,255,0.06)',
+      color: d.key === prFilter ? accent : '#A8A7A2',
+      border: d.key === prFilter ? `1px solid ${accent}` : '1px solid transparent',
+      active: d.key === prFilter,
+      select: () => this.setState({ prFilter: d.key })
+    }));
+    const displayPrs = prFilter === 'all' ? prs : prs.filter((pr) => pr.state === prFilter);
+    return { accent, prs, filters, displayPrs, displayPrsEmpty: displayPrs.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

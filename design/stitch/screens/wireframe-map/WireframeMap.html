@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe Map — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .wf-box {
+      border: 1px dashed rgba(197, 198, 204, 0.38);
+      background: rgba(255, 255, 255, 0.025);
+    }
+    html:not(.dark) .wf-box {
+      border: 1px dashed rgba(69, 71, 76, 0.35);
+      background: rgba(21, 28, 38, 0.025);
+    }
+    .wf-solid {
+      border: 1px solid rgba(197, 198, 204, 0.25);
+      background: rgba(255, 255, 255, 0.045);
+    }
+    html:not(.dark) .wf-solid {
+      border: 1px solid rgba(69, 71, 76, 0.22);
+      background: rgba(21, 28, 38, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex">
+    <!-- Persistent 220px Frosty Sidebar -->
+    <aside class="w-[220px] shrink-0 min-h-screen border-r border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-6 h-6 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-sm font-semibold">C</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+          <a href="WireframeMap.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">architecture</span>
+            <span data-design-text-token="label-lg">Wireframe Map</span>
+          </a>
+          <a href="../project-setup/ProjectSetup.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="../tickets-board/TicketsBoard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Tickets</span>
+          </a>
+          <a href="../create-ticket/CreateTicket.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+            <span data-design-text-token="label-lg">New Ticket</span>
+          </a>
+          <a href="../ticket-graph/TicketGraph.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span class="truncate" data-design-text-token="label-lg">Ticket Graph</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="mono-sm">CON-142</span>
+          </a>
+          <a href="../agent-chat/AgentChat.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg">Agent Chat</span>
+          </a>
+          <a href="../workflow-editor/WorkflowEditor.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schema</span>
+            <span data-design-text-token="label-lg">Workflows</span>
+          </a>
+          <a href="../playbook/Playbook.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Playbook</span>
+          </a>
+          <a href="../orchestration/Orchestration.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Orchestration</span>
+          </a>
+          <a href="../pr-reviews/PRReviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-lg">PR Reviews</span>
+          </a>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <a href="../roles/Roles.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Roles</span>
+          </a>
+          <a href="../secrets/Secrets.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Secrets</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="../style-guide/StyleGuide.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg">Style Guide</span>
+          </a>
+          <a href="../component-catalog/ComponentCatalog.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high/80 dark:hover:bg-dark-surface-container-high/80 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+            <span data-design-text-token="label-lg">Components</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded bg-light-surface-container/75 dark:bg-dark-surface-container/75 frost-panel border border-light-outline-variant/70 dark:border-dark-outline-variant/70 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">~/src/quorum-core</span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" title="Connected"></span>
+          </div>
+          <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">
+            <span>13 Screens</span>
+            <span>·</span>
+            <span>7 Stages</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-7 h-7 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">AK</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Alex Kim</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">localhost:4210</p>
+          </div>
+          <button id="theme-toggle" type="button" class="p-1.5 rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" aria-label="Toggle theme">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">contrast</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wireframe Architecture Blueprint -->
+    <main class="flex-1 min-w-0 p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-gutter-md flex-wrap">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">ARCHITECTURE BLUEPRINT</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">13 SCREENS · END-TO-END WIREFRAMES</span>
+          </div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Complete App Wireframe &amp; Flow Map</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Structural schematic of every screen, modal, and state transition in Quorum. Click any wireframe card to jump to its interactive high-fidelity screen.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs flex-wrap" role="tablist" aria-label="Filter wireframes by stage">
+          <button type="button" data-filter="all" class="wf-filter-btn px-3 py-1.5 rounded font-label text-label-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">All (13)</button>
+          <button type="button" data-filter="intake" class="wf-filter-btn px-3 py-1.5 rounded font-label text-label-lg border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Setup &amp; Intake</button>
+          <button type="button" data-filter="workspace" class="wf-filter-btn px-3 py-1.5 rounded font-label text-label-lg border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Tickets &amp; Specs</button>
+          <button type="button" data-filter="agents" class="wf-filter-btn px-3 py-1.5 rounded font-label text-label-lg border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Agents &amp; Graphs</button>
+          <button type="button" data-filter="review" class="wf-filter-btn px-3 py-1.5 rounded font-label text-label-lg border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Workflows &amp; PR</button>
+          <button type="button" data-filter="system" class="wf-filter-btn px-3 py-1.5 rounded font-label text-label-lg border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Foundations</button>
+        </div>
+      </header>
+
+      <!-- 7-Stage Pipeline Ribbon -->
+      <section class="p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel">
+        <div class="flex items-center justify-between mb-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">7-STAGE TICKET EXECUTION PIPELINE</span>
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">Test-First Lock Enforced</span>
+        </div>
+        <div class="grid grid-cols-7 gap-gutter-xs">
+          <div class="p-2 rounded wf-solid flex flex-col gap-0.5">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">01 · Project</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Path + Agent + Rules</span>
+          </div>
+          <div class="p-2 rounded wf-solid flex flex-col gap-0.5">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">02 · Intake</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Jira / Local + Subtasks</span>
+          </div>
+          <div class="p-2 rounded wf-solid flex flex-col gap-0.5">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">03 · SRS Spec</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">FR / NFR Breakdown</span>
+          </div>
+          <div class="p-2 rounded wf-solid flex flex-col gap-0.5">
+            <span class="font-mono text-mono-sm text-light-accent dark:text-dark-accent">04 · Test Lock</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">E2E + Unit Committed</span>
+          </div>
+          <div class="p-2 rounded wf-solid flex flex-col gap-0.5">
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">05 · Sub-Agents</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Parallel / Serial DAG</span>
+          </div>
+          <div class="p-2 rounded wf-solid flex flex-col gap-0.5">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">06 · Gate Review</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">DB · Sec · Clean Code</span>
+          </div>
+          <div class="p-2 rounded wf-solid flex flex-col gap-0.5">
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">07 · PR &amp; Ship</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Manual QA + Notify</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wireframe Grid (All 13 Screens) -->
+      <section class="grid grid-cols-3 gap-gutter-md" id="wf-grid">
+        <!-- 07 Project Setup -->
+        <article data-stage="intake" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">07 · PROJECT SETUP</span>
+            <a href="../project-setup/ProjectSetup.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm flex flex-col gap-1 p-1"><div class="h-2 wf-box"></div><div class="h-2 wf-box"></div></div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <div class="flex gap-1"><div class="h-4 flex-1 wf-solid rounded-sm"></div><div class="h-4 flex-1 wf-box rounded-sm"></div></div>
+              <div class="h-5 wf-box rounded-sm flex items-center px-1.5"><span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Path / Repo Picker</span></div>
+              <div class="grid grid-cols-2 gap-1"><div class="h-5 wf-solid rounded-sm"></div><div class="h-5 wf-solid rounded-sm"></div></div>
+              <div class="flex-1 wf-box rounded-sm flex items-center px-1.5"><span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Injected Instructions</span></div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Open existing machine repo or create from scratch; cascading Provider (Claude/Codex) → Model dropdown.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ TicketsBoard · AgentChat</span>
+        </article>
+
+        <!-- 10 Create Local Ticket -->
+        <article data-stage="intake" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">10 · CREATE LOCAL TICKET</span>
+            <a href="../create-ticket/CreateTicket.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <div class="h-4 wf-solid rounded-sm"></div>
+              <div class="flex-1 grid grid-cols-3 gap-1.5">
+                <div class="col-span-2 wf-box rounded-sm p-1 flex flex-col gap-1"><div class="h-3 wf-solid"></div><div class="flex-1 wf-box"></div></div>
+                <div class="wf-solid rounded-sm p-1 flex flex-col gap-1"><div class="h-3 wf-box"></div><div class="h-3 wf-box"></div></div>
+              </div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Full-page local work item creator with FR/NFR seed, default agent override, and SRS generation trigger.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ TicketsBoard · TicketDetail</span>
+        </article>
+
+        <!-- 03 Tickets Board -->
+        <article data-stage="workspace" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">03 · TICKETS BOARD</span>
+            <a href="../tickets-board/TicketsBoard.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <div class="h-4 flex gap-1"><div class="flex-1 wf-solid rounded-sm"></div><div class="w-12 wf-box rounded-sm"></div><div class="w-12 wf-box rounded-sm"></div></div>
+              <div class="flex-1 grid grid-cols-4 gap-1">
+                <div class="wf-box rounded-sm p-1"><div class="h-4 wf-solid mb-1"></div><div class="h-4 wf-solid"></div></div>
+                <div class="wf-box rounded-sm p-1"><div class="h-4 wf-solid mb-1"></div></div>
+                <div class="wf-box rounded-sm p-1"><div class="h-4 wf-solid"></div></div>
+                <div class="wf-box rounded-sm p-1"><div class="h-4 wf-solid"></div></div>
+              </div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">4-column Kanban + expandable live search + working Local Ticket &amp; Fetch Jira modals + Cmd+K palette.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ TicketDetail · DocumentGraph</span>
+        </article>
+
+        <!-- 12 Ticket Details -->
+        <article data-stage="workspace" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">12 · TICKET DETAILS</span>
+            <a href="../ticket-detail/TicketDetail.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <div class="h-4 wf-solid rounded-sm"></div>
+              <div class="flex-1 grid grid-cols-3 gap-1.5">
+                <div class="col-span-2 flex flex-col gap-1"><div class="h-8 wf-box rounded-sm"></div><div class="flex-1 wf-solid rounded-sm"></div></div>
+                <div class="wf-box rounded-sm p-1 flex flex-col gap-1"><div class="h-4 wf-solid"></div><div class="h-4 wf-solid"></div></div>
+              </div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Original Jira/Local item, SRS FR/NFR matrix, locked test commit badge, and linked agent sub-tasks.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ DocumentGraph · AgentChat · PRDetail</span>
+        </article>
+
+        <!-- 04 Document Graph -->
+        <article data-stage="workspace" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">04 · DOCUMENT GRAPH</span>
+            <a href="../document-graph/DocumentGraph.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <div class="h-4 flex gap-1"><div class="w-10 wf-solid"></div><div class="w-10 wf-box"></div><div class="w-10 wf-box"></div><div class="w-10 wf-box"></div><div class="w-10 wf-box"></div></div>
+              <div class="flex-1 grid grid-cols-3 gap-1.5">
+                <div class="col-span-2 wf-box rounded-sm p-1"><div class="h-full wf-solid rounded-sm"></div></div>
+                <div class="wf-solid rounded-sm"></div>
+              </div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">5 complete interactive tabs: Plan, Agents (2 live), Chat, Documents (4), and Activity Timeline.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ TicketGraph · AgentChat</span>
+        </article>
+
+        <!-- 13 Agent Chat -->
+        <article data-stage="agents" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">13 · AGENT CHAT</span>
+            <a href="../agent-chat/AgentChat.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="w-14 wf-box rounded-sm p-1 flex flex-col gap-1"><div class="h-3 wf-solid"></div><div class="h-3 wf-box"></div></div>
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="h-4 wf-solid rounded-sm"></div>
+              <div class="flex-1 wf-box rounded-sm p-1 flex flex-col gap-1"><div class="h-3 w-3/4 wf-solid"></div><div class="h-3 w-2/3 wf-solid self-end"></div></div>
+              <div class="h-4 wf-solid rounded-sm"></div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Multi-session Claude Code &amp; Codex workspace with project instruction injection and tool-call traces.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ Orchestration · PRDetail</span>
+        </article>
+
+        <!-- 08 Ticket Obsidian Graph -->
+        <article data-stage="agents" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">08 · OBSIDIAN GRAPH</span>
+            <a href="../ticket-graph/TicketGraph.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 wf-box rounded-sm relative p-2 flex items-center justify-between">
+              <div class="w-8 h-6 wf-solid rounded-sm"></div>
+              <div class="flex flex-col gap-2"><div class="w-8 h-5 wf-solid rounded-sm"></div><div class="w-8 h-5 wf-solid rounded-sm"></div></div>
+              <div class="w-8 h-6 wf-solid rounded-sm"></div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Node-edge dependency canvas linking main ticket, SRS, test lock, and parallel/serial sub-tasks.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ WorkflowEditor · Orchestration</span>
+        </article>
+
+        <!-- 05 Orchestration -->
+        <article data-stage="agents" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">05 · ORCHESTRATION</span>
+            <a href="../orchestration/Orchestration.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <div class="grid grid-cols-3 gap-1"><div class="h-5 wf-solid"></div><div class="h-5 wf-solid"></div><div class="h-5 wf-solid"></div></div>
+              <div class="flex-1 wf-box rounded-sm p-1 flex flex-col gap-1"><div class="h-3 wf-solid"></div><div class="h-3 wf-solid"></div><div class="h-3 wf-box"></div></div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Live agent spawn console, worktree isolation status, token/latency telemetry, and run controls.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ PRDetail · AgentChat</span>
+        </article>
+
+        <!-- 09 Workflow Editor -->
+        <article data-stage="review" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">09 · WORKFLOW EDITOR</span>
+            <a href="../workflow-editor/WorkflowEditor.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 wf-box rounded-sm grid grid-cols-3 gap-1.5 p-2">
+              <div class="col-span-2 wf-solid rounded-sm"></div>
+              <div class="wf-box rounded-sm p-1 flex flex-col gap-1"><div class="h-3 wf-solid"></div><div class="h-3 wf-solid"></div></div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visual DAG builder for custom agent stages, parallel fan-out, test-lock gates, and review hooks.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ Playbook · Orchestration</span>
+        </article>
+
+        <!-- 11 Playbook -->
+        <article data-stage="review" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">11 · PLAYBOOK</span>
+            <a href="../playbook/Playbook.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 grid grid-cols-2 gap-1.5">
+              <div class="wf-solid rounded-sm p-1 flex flex-col gap-1"><div class="h-3 wf-box"></div><div class="h-3 wf-box"></div></div>
+              <div class="wf-box rounded-sm p-1"><div class="h-full wf-solid"></div></div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Reusable agent skills, shell verification scripts, and prompt templates bound to project workflows.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ WorkflowEditor · ProjectSetup</span>
+        </article>
+
+        <!-- 06 PR Detail -->
+        <article data-stage="review" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">06 · PR DETAIL &amp; DIFF</span>
+            <a href="../pr-detail/PRDetail.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex gap-2">
+            <div class="w-10 wf-solid rounded-sm"></div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <div class="h-4 wf-solid rounded-sm"></div>
+              <div class="flex-1 grid grid-cols-2 gap-1"><div class="wf-box rounded-sm"></div><div class="wf-solid rounded-sm"></div></div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Split diff viewer, DB/Security/Clean Code gate checks, and manual sign-off merge trigger.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ TicketsBoard (Done)</span>
+        </article>
+
+        <!-- 01 Style Guide & 02 Component Catalog -->
+        <article data-stage="system" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">01 · STYLE GUIDE</span>
+            <a href="../style-guide/StyleGuide.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 grid grid-cols-3 gap-1.5">
+            <div class="wf-solid rounded-sm"></div>
+            <div class="wf-solid rounded-sm"></div>
+            <div class="wf-box rounded-sm"></div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Brushed Titanium + Worktree Teal + Council Amber palette, typography scale, and frost tokens.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ ComponentCatalog</span>
+        </article>
+
+        <article data-stage="system" class="wf-card p-gutter-md rounded border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/75 dark:bg-dark-surface-container-low/70 frost-panel flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">02 · COMPONENT LIBRARY</span>
+            <a href="../component-catalog/ComponentCatalog.html" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">Open →</a>
+          </div>
+          <div class="h-32 rounded wf-box p-2 flex flex-col gap-1.5">
+            <div class="h-5 wf-solid rounded-sm"></div>
+            <div class="flex-1 grid grid-cols-2 gap-1.5"><div class="wf-box rounded-sm"></div><div class="wf-solid rounded-sm"></div></div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">All component states (buttons, badges, cards, tables, tabs) in light and dark modes.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">→ All 13 Screens</span>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      try {
+        const saved = localStorage.getItem('quorum-theme');
+        if (saved === 'light') root.classList.remove('dark');
+        else if (saved === 'dark') root.classList.add('dark');
+      } catch (_) {}
+
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const isDark = root.classList.toggle('dark');
+          try { localStorage.setItem('quorum-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+        });
+      }
+
+      const buttons = document.querySelectorAll('.wf-filter-btn');
+      const cards = document.querySelectorAll('.wf-card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-filter');
+          buttons.forEach((b) => {
+            b.className = 'wf-filter-btn px-3 py-1.5 rounded font-label text-label-lg border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface';
+          });
+          btn.className = 'wf-filter-btn px-3 py-1.5 rounded font-label text-label-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container';
+          cards.forEach((card) => {
+            const stage = card.getAttribute('data-stage');
+            card.hidden = target !== 'all' && stage !== target;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

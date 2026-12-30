@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — Components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cnv-spinner { animation: spin 0.9s linear infinite; }
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif;padding:40px 48px;display:flex;flex-direction:column;gap:36px;max-width:1520px">
+
+  <div>
+    <a href="Main.dc.html" style="color:#787774;font-size:12px;text-decoration:none">← Back to dashboard</a>
+    <h1 style="margin:10px 0 2px;font-size:22px;font-weight:600;letter-spacing:-0.01em">Components</h1>
+    <div style="color:#787774;font-size:12.5px">Every component Quorum's dashboard uses, with every state it can be in</div>
+  </div>
+
+  <!-- BUTTONS -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Buttons</div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <sc-for list="{{buttons}}" as="b" hint-placeholder-count="11">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <button style="background:{{b.bg}};color:{{b.color}};border:{{b.border}};border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:{{b.cursor}};opacity:{{b.opacity}};display:flex;align-items:center;gap:7px" disabled="{{b.disabled}}">
+            <sc-if value="{{b.loading}}" hint-placeholder-val="{{false}}">
+              <svg class="cnv-spinner" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="9" opacity="0.25"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>
+            </sc-if>
+            {{b.label}}
+          </button>
+          <div style="color:#54534E;font-size:10.5px">{{b.caption}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- STATUS BADGES -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Status badges</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <sc-for list="{{badges}}" as="bd" hint-placeholder-count="11">
+        <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:{{bd.color}};background:{{bd.bg}};border-radius:999px;padding:4px 10px">{{bd.label}}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- AGENT CHIPS -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Agent chips</div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px">
+      <sc-for list="{{agentChips}}" as="ac" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:5px 12px 5px 5px">
+            <span style="width:19px;height:19px;border-radius:5px;background:{{ac.bg}};color:{{ac.color}};font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ac.letter}}</span>
+            <span style="font-size:12px;font-weight:500">{{ac.name}}</span>
+          </div>
+          <div style="color:#54534E;font-size:10.5px">{{ac.caption}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FORM FIELDS -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Form fields</div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px">
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label style="font-size:11px;color:#A8A7A2;font-weight:500">Text input — default</label>
+        <input placeholder="Jira key, e.g. CNV-118" style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 12px">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label style="font-size:11px;color:#A8A7A2;font-weight:500">Text input — focus</label>
+        <input value="CNV-104" style="background:#141413;border:1px solid #D97757;box-shadow:0 0 0 2px rgba(217,119,87,0.2);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 12px">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label style="font-size:11px;color:#A8A7A2;font-weight:500">Text input — error</label>
+        <input value="CNV-abc" style="background:#141413;border:1px solid #E5484D;border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 12px">
+        <div style="color:#E5484D;font-size:10.5px">Not a valid Jira key</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label style="font-size:11px;color:#54534E;font-weight:500">Text input — disabled</label>
+        <input value="Locked" disabled style="background:#141413;border:1px solid rgba(255,255,255,0.06);border-radius:6px;color:#54534E;font-size:12.5px;padding:8px 12px;opacity:0.6">
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label style="font-size:11px;color:#A8A7A2;font-weight:500">Search</label>
+        <div style="position:relative">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#787774" stroke-width="2" style="position:absolute;left:10px;top:50%;transform:translateY(-50%)"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input placeholder="Search tickets…" style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 12px 8px 30px;width:100%">
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;grid-column:span 2">
+        <label style="font-size:11px;color:#A8A7A2;font-weight:500">Textarea</label>
+        <textarea rows="2" style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 12px;font-family:inherit;resize:none">Notes on this run…</textarea>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label style="font-size:11px;color:#A8A7A2;font-weight:500">Select</label>
+        <select style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 10px">
+          <option>Claude Code</option>
+        </select>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TOGGLE / CHECKBOX / RADIO -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Toggle, checkbox, radio</div>
+    <div style="display:flex;flex-wrap:wrap;gap:36px;align-items:center">
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <button style="width:36px;height:20px;border-radius:999px;background:#D97757;border:none;position:relative"><span style="width:16px;height:16px;border-radius:50%;background:#F5F4F0;position:absolute;top:2px;left:18px"></span></button>
+        <div style="color:#54534E;font-size:10.5px">Toggle — on</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <button style="width:36px;height:20px;border-radius:999px;background:rgba(255,255,255,0.14);border:none;position:relative"><span style="width:16px;height:16px;border-radius:50%;background:#F5F4F0;position:absolute;top:2px;left:2px"></span></button>
+        <div style="color:#54534E;font-size:10.5px">Toggle — off</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <button style="width:36px;height:20px;border-radius:999px;background:rgba(255,255,255,0.08);border:none;position:relative;opacity:0.5;cursor:not-allowed"><span style="width:16px;height:16px;border-radius:50%;background:#787774;position:absolute;top:2px;left:2px"></span></button>
+        <div style="color:#54534E;font-size:10.5px">Toggle — disabled</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="width:16px;height:16px;border-radius:4px;background:#D97757;display:flex;align-items:center;justify-content:center;color:#0B0B0A;font-size:11px;font-weight:700">✓</div>
+        <div style="color:#54534E;font-size:10.5px">Checkbox — checked</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,0.2)"></div>
+        <div style="color:#54534E;font-size:10.5px">Checkbox — unchecked</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04)"></div>
+        <div style="color:#54534E;font-size:10.5px">Checkbox — disabled</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="width:16px;height:16px;border-radius:50%;border:1px solid #D97757;display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:#D97757"></div></div>
+        <div style="color:#54534E;font-size:10.5px">Radio — selected</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,0.2)"></div>
+        <div style="color:#54534E;font-size:10.5px">Radio — unselected</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04)"></div>
+        <div style="color:#54534E;font-size:10.5px">Radio — disabled</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Tabs</div>
+    <div style="display:flex;align-items:center;gap:4px;border-bottom:1px solid rgba(255,255,255,0.08);width:fit-content">
+      <sc-for list="{{tabDemo}}" as="tab" hint-placeholder-count="3">
+        <div style="color:{{tab.color}};font-size:13px;font-weight:{{tab.weight}};padding:10px 14px;border-bottom:2px solid {{tab.border}};margin-bottom:-1px">{{tab.label}}</div>
+      </sc-for>
+    </div>
+
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;padding-top:10px">Filter pills</div>
+    <div style="display:flex;gap:8px">
+      <sc-for list="{{filterDemo}}" as="f" hint-placeholder-count="3">
+        <span style="background:{{f.bg}};color:{{f.color}};border:{{f.border}};border-radius:999px;padding:6px 12px;font-size:12px;font-weight:500">{{f.label}}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- TABLE ROW STATES -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Table rows</div>
+    <div style="border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;width:560px">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06)"><td style="padding:10px 14px">Default row</td><td style="padding:10px 14px;color:#787774;text-align:right">12m ago</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03)"><td style="padding:10px 14px">Hovered row</td><td style="padding:10px 14px;color:#787774;text-align:right">41m ago</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(217,119,87,0.08)"><td style="padding:10px 14px;color:#D97757;font-weight:500">Selected row</td><td style="padding:10px 14px;color:#787774;text-align:right">2h ago</td></tr>
+          <tr style="opacity:0.55"><td style="padding:10px 14px">Disabled / merged row</td><td style="padding:10px 14px;color:#787774;text-align:right">3d ago</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Cards</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <div style="width:240px;background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">run-5001</span>
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#D97757;background:rgba(217,119,87,0.14);border-radius:999px;padding:3px 8px">running</span>
+        </div>
+        <div style="font-size:13px;font-weight:500;line-height:1.4">Card — default</div>
+      </div>
+      <div style="width:240px;background:#1A1A18;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">CNV-108</span>
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">in progress</span>
+        </div>
+        <div style="font-size:13px;font-weight:500;line-height:1.4">Card — hover</div>
+      </div>
+      <div style="width:240px;background:#141413;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0.6">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">CNV-081</span>
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">merged</span>
+        </div>
+        <div style="font-size:13px;font-weight:500;line-height:1.4">Card — disabled / archived</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTS -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Alert banners (inline, persistent)</div>
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:460px">
+      <sc-for list="{{alerts}}" as="al" hint-placeholder-count="4">
+        <div style="display:flex;align-items:flex-start;gap:10px;background:{{al.bg}};border:1px solid {{al.border}};border-radius:8px;padding:10px 14px">
+          <span style="color:{{al.color}};font-size:13px;font-weight:700;flex:0 0 auto">{{al.mark}}</span>
+          <div style="font-size:12.5px;line-height:1.4">{{al.text}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Toast (floating, self-dismissing)</div>
+    <div style="color:#54534E;font-size:11px">What Settings' "Desktop notification" toggles produce — bottom-right, auto-dismisses, never blocks the page</div>
+    <div style="background:#1A1A18;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:12px 14px;width:340px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.4)">
+      <span style="width:19px;height:19px;border-radius:5px;background:rgba(229,72,77,0.16);color:#E5484D;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto">✕</span>
+      <div style="font-size:12.5px;flex:1">run-4465 failed — council assignment raised a conflict.</div>
+      <span style="color:#54534E;font-size:14px;line-height:1">×</span>
+    </div>
+  </section>
+
+  <!-- MODAL PREVIEW -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Modal / dialog</div>
+    <div style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:24px;width:380px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:15px;font-weight:600">Confirm action</div>
+        <span style="color:#787774;font-size:16px;line-height:1">×</span>
+      </div>
+      <div style="font-size:12.5px;color:#A8A7A2;line-height:1.5">This revokes the secret everywhere it's used. Agent runs that depend on it will fail until it's replaced.</div>
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:8px 16px">Cancel</button>
+        <button style="background:#E5484D;color:#0B0B0A;border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600">Revoke</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLTIP -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Tooltip</div>
+    <div style="position:relative;width:fit-content;padding-top:34px">
+      <div style="position:absolute;top:0;left:0;background:#F5F4F0;color:#0B0B0A;font-size:11px;font-weight:500;padding:5px 9px;border-radius:5px;white-space:nowrap">Claude Code — implementer + reviewer</div>
+      <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:8px 16px">Hover agent chip</button>
+    </div>
+  </section>
+
+  <!-- AVATAR / USER -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Avatar / user chip</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#A8A7A2">RR</div>
+      <div style="font-size:12px;color:#A8A7A2">rashid.riaz</div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Progress &amp; loading</div>
+    <div style="display:flex;align-items:center;gap:32px">
+      <div style="display:flex;flex-direction:column;gap:8px;width:220px">
+        <div style="color:#A8A7A2;font-size:11px">Reindex — 60%</div>
+        <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden"><div style="width:60%;height:100%;background:#D97757"></div></div>
+      </div>
+      <svg class="cnv-spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="3"><circle cx="12" cy="12" r="9" opacity="0.25"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>
+      <div style="color:#54534E;font-size:11px">Spinner</div>
+    </div>
+  </section>
+
+  <!-- PAGINATION / BREADCRUMB / DIVIDER -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Pagination, breadcrumb, divider</div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <sc-for list="{{pages}}" as="pg" hint-placeholder-count="5">
+        <button style="width:26px;height:26px;border-radius:6px;background:{{pg.bg}};color:{{pg.color}};border:none;font-size:12px;font-weight:600">{{pg.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#787774">
+      <span>Tickets</span><span>/</span><span style="color:#F5F4F0">CNV-104</span>
+    </div>
+    <div style="height:1px;background:rgba(255,255,255,0.08);width:300px"></div>
+  </section>
+
+  <!-- EMPTY STATE -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Empty state</div>
+    <div style="border:1px dashed rgba(255,255,255,0.12);border-radius:10px;padding:40px;display:flex;flex-direction:column;align-items:center;gap:10px;width:360px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#54534E" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <div style="font-size:13px;font-weight:500">No tickets yet</div>
+      <div style="color:#787774;font-size:12px;text-align:center">Fetch a Jira key to pull its requirements into Quorum</div>
+      <button style="background:#D97757;color:#0B0B0A;border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;margin-top:4px">Fetch ticket</button>
+    </div>
+  </section>
+
+  <!-- SIDEBAR NAV STATES -->
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A8A7A2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px">Sidebar nav item states</div>
+    <div style="display:flex;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:6px;background:rgba(217,119,87,0.12);color:#D97757;font-size:13px;font-weight:500">Active</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:6px;background:rgba(255,255,255,0.04);color:#A8A7A2;font-size:13px;font-weight:400">Hover</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:6px;background:transparent;color:#A8A7A2;font-size:13px;font-weight:400">Default</div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1600,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const buttons = [
+      { label: 'Primary', caption: 'default', bg: accent, color: '#0B0B0A', border: 'none', cursor: 'pointer', opacity: '1' },
+      { label: 'Primary', caption: 'hover', bg: '#c2644a', color: '#0B0B0A', border: 'none', cursor: 'pointer', opacity: '1' },
+      { label: 'Primary', caption: 'disabled', bg: accent, color: '#0B0B0A', border: 'none', cursor: 'not-allowed', opacity: '0.4', disabled: 'true' },
+      { label: 'Spawning…', caption: 'loading', bg: accent, color: '#0B0B0A', border: 'none', cursor: 'wait', opacity: '0.85', loading: true },
+      { label: 'Secondary', caption: 'default', bg: 'transparent', color: '#A8A7A2', border: '1px solid rgba(255,255,255,0.12)', cursor: 'pointer', opacity: '1' },
+      { label: 'Secondary', caption: 'hover', bg: 'rgba(255,255,255,0.04)', color: '#F5F4F0', border: '1px solid rgba(255,255,255,0.2)', cursor: 'pointer', opacity: '1' },
+      { label: 'Secondary', caption: 'disabled', bg: 'transparent', color: '#54534E', border: '1px solid rgba(255,255,255,0.06)', cursor: 'not-allowed', opacity: '0.5', disabled: 'true' },
+      { label: 'Ghost', caption: 'default', bg: 'transparent', color: '#A8A7A2', border: 'none', cursor: 'pointer', opacity: '1' },
+      { label: 'Ghost', caption: 'hover', bg: 'rgba(255,255,255,0.04)', color: '#F5F4F0', border: 'none', cursor: 'pointer', opacity: '1' },
+      { label: 'Revoke', caption: 'danger — default', bg: '#E5484D', color: '#0B0B0A', border: 'none', cursor: 'pointer', opacity: '1' },
+      { label: 'Revoke', caption: 'danger — hover', bg: '#c93c40', color: '#0B0B0A', border: 'none', cursor: 'pointer', opacity: '1' }
+    ];
+    const neutral = { color: '#A8A7A2', bg: 'rgba(255,255,255,0.06)' };
+    const badges = [
+      { label: 'draft', ...neutral },
+      { label: 'in progress', ...neutral },
+      { label: 'needs review', ...neutral },
+      { label: 'running', color: accent, bg: 'rgba(217,119,87,0.14)' },
+      { label: 'queued', ...neutral },
+      { label: 'reviewing', color: accent, bg: 'rgba(217,119,87,0.14)' },
+      { label: 'changes requested', color: '#D9A33E', bg: 'rgba(217,163,62,0.14)' },
+      { label: 'approved', color: '#5FB88A', bg: 'rgba(95,184,138,0.14)' },
+      { label: 'done', color: '#5FB88A', bg: 'rgba(95,184,138,0.14)' },
+      { label: 'failed', color: '#E5484D', bg: 'rgba(229,72,77,0.14)' },
+      { label: 'conflict', color: '#E5484D', bg: 'rgba(229,72,77,0.14)' },
+      { label: 'merged', ...neutral },
+      { label: 'cancelled', color: '#54534E', bg: 'rgba(255,255,255,0.04)' }
+    ];
+    const agentChips = [
+      { name: 'Claude Code', letter: 'C', bg: 'rgba(217,119,87,0.16)', color: accent, caption: 'assigned' },
+      { name: 'Codex CLI', letter: 'X', bg: 'rgba(255,255,255,0.08)', color: '#A8A7A2', caption: 'assigned' },
+      { name: 'Claude Code', letter: 'C', bg: 'rgba(217,119,87,0.16)', color: accent, caption: 'reviewing' },
+      { name: 'Unassigned', letter: '—', bg: 'rgba(255,255,255,0.04)', color: '#54534E', caption: 'idle' }
+    ];
+    const tabDemo = [
+      { label: 'Sub-tasks', color: '#F5F4F0', weight: '600', border: accent },
+      { label: 'Linked documents', color: '#787774', weight: '500', border: 'transparent' },
+      { label: 'Activity', color: '#787774', weight: '500', border: 'transparent' }
+    ];
+    const filterDemo = [
+      { label: 'Selected', bg: 'rgba(217,119,87,0.14)', color: accent, border: `1px solid ${accent}` },
+      { label: 'Unselected', bg: 'rgba(255,255,255,0.06)', color: '#A8A7A2', border: '1px solid transparent' },
+      { label: 'Disabled', bg: 'rgba(255,255,255,0.03)', color: '#54534E', border: '1px solid transparent' }
+    ];
+    const alerts = [
+      { mark: 'ⓘ', color: '#A8A7A2', bg: 'rgba(255,255,255,0.05)', border: 'rgba(255,255,255,0.1)', text: 'Reindex scheduled after this ticket merges.' },
+      { mark: '✓', color: '#5FB88A', bg: 'rgba(95,184,138,0.1)', border: 'rgba(95,184,138,0.25)', text: 'Council approved PR #139 — ready to merge.' },
+      { mark: '!', color: '#D9A33E', bg: 'rgba(217,163,62,0.1)', border: 'rgba(217,163,62,0.25)', text: "Secret PGVECTOR_DB_PASSWORD hasn't rotated in 90 days." },
+      { mark: '✕', color: '#E5484D', bg: 'rgba(229,72,77,0.1)', border: 'rgba(229,72,77,0.25)', text: 'run-4465 failed — council assignment raised a conflict.' }
+    ];
+    const pages = [
+      { label: '1', bg: 'rgba(217,119,87,0.14)', color: accent },
+      { label: '2', bg: 'transparent', color: '#A8A7A2' },
+      { label: '3', bg: 'transparent', color: '#A8A7A2' },
+      { label: '…', bg: 'transparent', color: '#54534E' },
+      { label: '9', bg: 'transparent', color: '#A8A7A2' }
+    ];
+    return { accent, buttons, badges, agentChips, tabDemo, filterDemo, alerts, pages };
+  }
+}
+</script>
+</body>
+</html>

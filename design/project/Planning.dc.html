@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — Planning</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <dc-import name="Sidebar" active="tickets" hint-size="220px,900px"></dc-import>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:18px">
+
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <a href="Main.dc.html" style="color:#787774;font-size:12px;text-decoration:none">← All tickets</a>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+        <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:12px;color:#787774">CNV-122</span>
+        <h1 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-0.01em">Secrets screen: OS keychain paste-to-store</h1>
+        <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">draft — not yet broken into sub-tasks</span>
+      </div>
+      <div style="color:#787774;font-size:12px;margin-top:2px">Pulled from Jira just now · nothing local exists for this ticket yet</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:360px 1fr;gap:20px;flex:1;min-height:0">
+
+      <!-- LEFT: Jira summary + sub-task proposal -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#A8A7A2">From Jira</div>
+          <div style="font-size:12.5px;line-height:1.5;color:#D4D3CF">As an operator, I want to paste a secret value once and have it stored directly in the OS keychain, so Quorum never writes credentials to disk.</div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#A8A7A2;margin-top:4px">Acceptance criteria</div>
+          <ul style="margin:0;padding-left:16px;font-size:12px;color:#A8A7A2;line-height:1.6">
+            <li>Add-secret form never round-trips the value through the Quorum process to disk</li>
+            <li>Rotate preserves scope and consumers</li>
+            <li>Revoke fails agent runs that still reference it, with a clear error</li>
+          </ul>
+          <a href="https://jira.example.com/CNV-122" style="font-size:11.5px;margin-top:2px">Open in Jira ↗</a>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;font-weight:600">Sub-tasks (local only — not written back to Jira)</div>
+
+          <sc-if value="{{showDraft}}" hint-placeholder-val="{{false}}">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{draftTasks}}" as="dt" hint-placeholder-count="3">
+                <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px">
+                  <div style="width:14px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);flex:0 0 auto"></div>
+                  {{dt.text}}
+                </div>
+              </sc-for>
+              <a href="Main.dc.html" style="background:{{accent}};color:#0B0B0A;border:none;border-radius:6px;padding:9px 16px;font-size:12.5px;font-weight:600;text-decoration:none;text-align:center;margin-top:4px">Approve &amp; create 3 sub-tasks → back to Tickets</a>
+            </div>
+          </sc-if>
+          <sc-if value="{{showPropose}}" hint-placeholder-val="{{true}}">
+            <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:9px 16px;cursor:pointer" onClick="{{propose}}">Ask the agent to propose sub-tasks</button>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- RIGHT: agent chat -->
+      <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;display:flex;flex-direction:column;overflow:hidden">
+        <div style="padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="width:19px;height:19px;border-radius:5px;background:{{mainAgentChipBg}};color:{{mainAgentChipColor}};font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">{{mainAgentLetter}}</span>
+            <div style="font-size:12.5px;font-weight:500">{{mainAgentName}} — planning this ticket</div>
+          </div>
+          <div style="display:flex;background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:7px;padding:2px">
+            <button style="background:{{claudePickBg}};color:{{claudePickColor}};border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer" onClick="{{pickClaude}}">Claude</button>
+            <button style="background:{{codexPickBg}};color:{{codexPickColor}};border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer" onClick="{{pickCodex}}">Codex</button>
+          </div>
+        </div>
+
+        <div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto">
+          <sc-for list="{{messages}}" as="m" hint-placeholder-count="5">
+            <div style="display:flex;justify-content:{{m.align}}">
+              <div style="max-width:420px;background:{{m.bg}};color:{{m.color}};border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.5">{{m.text}}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:6px">
+          <div style="color:#A8A7A2;font-size:10.5px">{{composerCaption}}</div>
+          <div style="display:flex;gap:10px">
+            <input placeholder="{{composerPlaceholder}}" disabled="{{sendDisabled}}" style="flex:1;background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:9px 12px;opacity:{{composerOpacity}}">
+            <button style="background:{{sendBg}};color:{{sendColor}};border:none;border-radius:6px;padding:9px 16px;font-size:12.5px;font-weight:600;cursor:{{sendCursor}}" onClick="{{sendMessage}}" disabled="{{sendDisabled}}">{{sendLabel}}</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { proposed: false, mainAgent: 'claude' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const mainAgent = this.state.mainAgent ?? 'claude';
+    const isClaude = mainAgent === 'claude';
+    const agent = { align: 'flex-start', bg: 'rgba(255,255,255,0.06)', color: '#F5F4F0' };
+    const user = { align: 'flex-end', bg: 'rgba(217,119,87,0.14)', color: '#F5F4F0' };
+    const claudeMessages = [
+      { text: "I've read CNV-122. Before I propose sub-tasks — should Rotate reuse the same keychain entry, or create a new one and repoint consumers?", ...agent },
+      { text: "Reuse the same entry. Repointing consumers on every rotation isn't realistic for a single-user tool.", ...user },
+      { text: 'Got it. That simplifies this to three pieces: the add-secret form, rotate-in-place, and the revoke confirm + failure messaging for dependent runs. Proposing sub-tasks now.', ...agent }
+    ];
+    const codexMessages = [
+      { text: 'Reading CNV-122 now. One thing before sub-tasks: should the revoke confirm block synchronously, or queue the keychain delete and fail dependent runs asynchronously?', ...agent },
+      { text: "Block synchronously — it's a single-user tool, no need for async here.", ...user },
+      { text: 'Understood. Proposing three sub-tasks: add-secret form, rotate-in-place, and a synchronous revoke confirm with dependent-run failure messaging.', ...agent }
+    ];
+    const extraUser = { text: 'What if the revoke itself fails halfway through deleting the keychain entry?', ...user };
+    const extraAgent = { text: "Good point — I've folded that into the revoke-confirm sub-task so it's covered before I propose the list.", ...agent };
+    const base = isClaude ? claudeMessages : codexMessages;
+    const messages = (this.state.extraSent ?? false) ? [...base, extraUser, extraAgent] : base;
+    const revokeTaskText = (this.state.extraSent ?? false)
+      ? 'Revoke confirm + dependent-run failure messaging + partial-deletion recovery'
+      : 'Revoke confirm + dependent-run failure messaging';
+    const draftTasks = [
+      { text: 'Add-secret form — paste-to-keychain, never touches disk' },
+      { text: 'Rotate-in-place — same keychain entry, new value' },
+      { text: revokeTaskText }
+    ];
+    return {
+      accent, messages, draftTasks,
+      showDraft: this.state.proposed ?? false,
+      showPropose: !(this.state.proposed ?? false),
+      propose: () => this.setState({ proposed: true }),
+      mainAgentName: isClaude ? 'Claude Code' : 'Codex CLI',
+      mainAgentLetter: isClaude ? 'C' : 'X',
+      mainAgentChipBg: isClaude ? 'rgba(217,119,87,0.16)' : 'rgba(255,255,255,0.08)',
+      mainAgentChipColor: isClaude ? accent : '#A8A7A2',
+      claudePickBg: isClaude ? accent : 'transparent',
+      claudePickColor: isClaude ? '#0B0B0A' : '#A8A7A2',
+      codexPickBg: !isClaude ? accent : 'transparent',
+      codexPickColor: !isClaude ? '#0B0B0A' : '#A8A7A2',
+      pickClaude: () => { if (!isClaude) this.setState({ mainAgent: 'claude', proposed: false, extraSent: false }); },
+      pickCodex: () => { if (isClaude) this.setState({ mainAgent: 'codex', proposed: false, extraSent: false }); },
+      sendMessage: () => this.setState({ extraSent: true }),
+      sendLabel: (this.state.extraSent ?? false) ? 'Sent' : 'Send',
+      sendBg: (this.state.extraSent ?? false) ? 'rgba(255,255,255,0.08)' : accent,
+      sendColor: (this.state.extraSent ?? false) ? '#54534E' : '#0B0B0A',
+      sendCursor: (this.state.extraSent ?? false) ? 'not-allowed' : 'pointer',
+      sendDisabled: (this.state.extraSent ?? false) ? 'true' : 'false',
+      composerOpacity: (this.state.extraSent ?? false) ? '0.5' : '1',
+      composerPlaceholder: (this.state.extraSent ?? false) ? 'Scripted exchange already sent' : 'Type anything…',
+      composerCaption: (this.state.extraSent ?? false) ? 'Demo exchange sent — this composer is now inert.' : 'Demo — Send advances one scripted exchange, not a live reply to what you type'
+    };
+  }
+}
+</script>
+</body>
+</html>

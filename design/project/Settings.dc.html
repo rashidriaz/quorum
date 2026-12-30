@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <dc-import name="Sidebar" active="settings" hint-size="220px,900px"></dc-import>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:26px;max-width:720px">
+
+    <div>
+      <h1 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.01em">Settings</h1>
+      <div style="color:#787774;font-size:12.5px;margin-top:2px">Local, single-user — these settings live in this machine's config, not a shared server</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <div>
+        <div style="font-size:13px;font-weight:600">Claude accounts (parallel pool)</div>
+        <div style="color:#54534E;font-size:11.5px;margin-top:2px">Each row is a separate credential set — a distinct <span style="font-family:'SF Mono','JetBrains Mono',monospace;color:#A8A7A2">CLAUDE_CONFIG_DIR</span> for an OAuth login, or a Console API key. Only API keys are eligible for pooled, automatic dispatch — see below.</div>
+      </div>
+
+      <div style="background:rgba(217,163,62,0.08);border:1px solid rgba(217,163,62,0.3);border-radius:8px;padding:12px 14px;display:flex;gap:10px">
+        <span style="color:#D9A33E;font-weight:700;flex:0 0 auto">!</span>
+        <div style="font-size:12px;line-height:1.5;color:#D4D3CF">Anthropic's Pro/Max/Ultra usage limits and OAuth login are documented for <strong>ordinary individual use</strong>; automated multi-account orchestration isn't the sanctioned path. For production throughput, add Console <strong>API keys</strong> below instead of pooling personal subscriptions — OAuth accounts here are for solo/manual use.</div>
+      </div>
+
+      <sc-for list="{{claudeAccounts}}" as="ca" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <span style="width:19px;height:19px;border-radius:5px;background:rgba(217,119,87,0.16);color:{{accent}};font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto">C</span>
+            <div style="display:flex;flex-direction:column;gap:1px;min-width:0">
+              <div style="font-size:12.5px;font-weight:500">{{ca.label}}</div>
+              <div style="color:#54534E;font-size:11px;font-family:'SF Mono','JetBrains Mono',monospace">{{ca.auth}}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto">
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:{{ca.statusColor}};background:{{ca.statusBg}};border-radius:999px;padding:3px 8px">{{ca.status}}</span>
+            <sc-if value="{{ca.isDisconnected}}" hint-placeholder-val="{{false}}">
+              <button aria-label="{{ca.reconnectLabel}}" style="background:transparent;border:none;padding:0;font:inherit;font-size:11.5px;color:#A8A7A2;cursor:pointer" onClick="{{ca.requestReconnect}}">Reconnect</button>
+            </sc-if>
+            <sc-if value="{{ca.showDisconnect}}" hint-placeholder-val="{{true}}">
+              <button aria-label="{{ca.disconnectLabel}}" style="background:transparent;border:none;padding:0;font:inherit;font-size:11.5px;color:#787774;cursor:pointer" onClick="{{ca.requestDisconnect}}">Disconnect</button>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
+
+      <div style="display:flex;gap:10px">
+        <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:8px 16px;cursor:pointer">+ Connect Claude account (OAuth)</button>
+        <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:8px 16px;cursor:pointer">+ Add Console API key</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:4px">
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <div style="font-size:12.5px;font-weight:500">Distribute runs across the pool</div>
+          <div style="color:{{poolHintColor}};font-size:11.5px">{{poolHint}}</div>
+        </div>
+        <button aria-label="Distribute runs across the pool" aria-disabled="{{poolToggleDisabled}}" style="width:36px;height:20px;border-radius:999px;background:{{poolToggleBg}};border:none;cursor:{{poolToggleCursor}};opacity:{{poolToggleOpacity}};position:relative;flex:0 0 36px" aria-pressed="{{poolToggleOn}}" onClick="{{poolToggleClick}}">
+          <span style="width:16px;height:16px;border-radius:50%;background:#F5F4F0;position:absolute;top:2px;left:{{poolTogglePos}};transition:left 0.15s"></span>
+        </button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <div>
+        <div style="font-size:13px;font-weight:600">Autonomy</div>
+        <div style="color:#A8A7A2;font-size:11.5px;margin-top:2px">Default for new runs — each run's mode can still be overridden when it's spawned, in Orchestration</div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <div style="font-size:12.5px;font-weight:500">Human-in-the-loop by default</div>
+          <div style="color:#A8A7A2;font-size:11.5px">pause for your discretionary approval before each step — on by default; mandatory gates (playbook approval steps, the merge council) pause either way</div>
+        </div>
+        <button aria-label="Human-in-the-loop by default" style="width:36px;height:20px;border-radius:999px;background:{{hitlToggleBg}};border:none;cursor:pointer;position:relative;flex:0 0 36px" aria-pressed="{{hitlToggleOn}}" onClick="{{hitlToggleClick}}">
+          <span style="width:16px;height:16px;border-radius:50%;background:#F5F4F0;position:absolute;top:2px;left:{{hitlTogglePos}};transition:left 0.15s"></span>
+        </button>
+      </div>
+
+      <sc-if value="{{hitlOffWarningVisible}}" hint-placeholder-val="{{false}}">
+      <div style="background:rgba(229,72,77,0.08);border:1px solid rgba(229,72,77,0.3);border-radius:8px;padding:12px 14px;display:flex;gap:10px">
+        <span style="color:#E5484D;font-weight:700;flex:0 0 auto">!</span>
+        <div style="font-size:12px;line-height:1.5;color:#D4D3CF">Agents can make mistakes. With human-in-the-loop off by default, a run won't pause for discretionary approval — it picks the best available option on its own and keeps going. It still stops at any mandatory gate: a playbook step marked as requiring approval, and the cross-agent review council before merge. Every decision it makes outside those gates is written to that run's <strong>Decision Log</strong> (Run Detail → Decisions) so you can review it after the fact.</div>
+      </div>
+      </sc-if>
+    </div>
+
+    <sc-for list="{{sections}}" as="section" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08)">
+        <div style="font-size:13px;font-weight:600">{{section.title}}</div>
+        <sc-for list="{{section.fields}}" as="f" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+              <div style="font-size:12.5px;font-weight:500">{{f.label}}</div>
+              <div style="color:#54534E;font-size:11.5px">{{f.hint}}</div>
+            </div>
+            <sc-if value="{{f.isFixed}}" hint-placeholder-val="{{false}}">
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#5FB88A;background:rgba(95,184,138,0.14);border-radius:999px;padding:3px 8px;flex:0 0 auto">always on · not configurable</span>
+            </sc-if>
+            <sc-if value="{{f.isToggle}}" hint-placeholder-val="{{false}}">
+              <button aria-label="{{f.label}}" style="width:36px;height:20px;border-radius:999px;background:{{f.toggleBg}};border:none;cursor:pointer;position:relative;flex:0 0 36px" aria-pressed="{{f.toggleOn}}" onClick="{{f.toggleClick}}">
+                <span style="width:16px;height:16px;border-radius:50%;background:#F5F4F0;position:absolute;top:2px;left:{{f.togglePos}};transition:left 0.15s"></span>
+              </button>
+            </sc-if>
+            <sc-if value="{{f.isInput}}" hint-placeholder-val="{{false}}">
+              <input value="{{f.value}}" style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12px;padding:6px 10px;width:220px;font-family:'SF Mono','JetBrains Mono',monospace;flex:0 0 220px">
+            </sc-if>
+            <sc-if value="{{f.isSelect}}" hint-placeholder-val="{{false}}">
+              <select style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12px;padding:6px 10px;width:160px;flex:0 0 160px">
+                <option>{{f.value}}</option>
+              </select>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:8px 16px;cursor:pointer">Reset to defaults</button>
+      <button style="background:{{accent}};color:#0B0B0A;border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer">Save changes</button>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { toggles: {}, poolOn: false, hitlOn: true };
+  }
+  toggleField(id, label, hint, defaultOn, accent) {
+    const on = this.state.toggles[id] ?? defaultOn;
+    return {
+      label, hint, isToggle: true,
+      toggleBg: on ? accent : 'rgba(255,255,255,0.14)',
+      toggleOn: on ? 'true' : 'false',
+      togglePos: on ? '18px' : '2px',
+      toggleClick: () => this.setState({ toggles: { ...this.state.toggles, [id]: !on } })
+    };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const t = (id, label, hint, def) => this.toggleField(id, label, hint, def, accent);
+    const input = { isInput: true };
+    const select = { isSelect: true };
+    const disconnected = this.state.disconnected ?? {};
+    const claudeAccountDefs = [
+      { label: 'console-key-1 (primary)', auth: 'Console API key · sk-ant-…a91f', status: 'idle — last ran CNV-104, 11m ago', statusColor: '#A8A7A2', statusBg: 'rgba(255,255,255,0.06)' },
+      { label: 'claude-1', auth: 'OAuth · CLAUDE_CONFIG_DIR=~/.claude-profiles/claude-1', status: 'idle — manual session only', statusColor: '#54534E', statusBg: 'rgba(255,255,255,0.04)' },
+      { label: 'claude-2', auth: 'OAuth · CLAUDE_CONFIG_DIR=~/.claude-profiles/claude-2', status: 'idle — manual session only', statusColor: '#54534E', statusBg: 'rgba(255,255,255,0.04)' }
+    ];
+    const claudeAccounts = claudeAccountDefs.map((d) => {
+      const isDisconnected = !!disconnected[d.label];
+      return isDisconnected
+        ? { ...d, status: 'disconnected', statusColor: '#FF8086', statusBg: 'rgba(229,72,77,0.22)', isDisconnected, showDisconnect: false, requestDisconnect: () => {}, requestReconnect: () => this.setState({ disconnected: { ...this.state.disconnected, [d.label]: false } }), reconnectLabel: `Reconnect ${d.label}`, disconnectLabel: `Disconnect ${d.label}` }
+        : { ...d, isDisconnected, showDisconnect: true, requestDisconnect: () => this.setState({ disconnected: { ...this.state.disconnected, [d.label]: true } }), requestReconnect: () => {}, reconnectLabel: `Reconnect ${d.label}`, disconnectLabel: `Disconnect ${d.label}` };
+    });
+    const noConsoleKeys = !!disconnected['console-key-1 (primary)'];
+    const poolOn = noConsoleKeys ? false : (this.state.poolOn ?? false);
+    const sections = [
+      {
+        title: 'Agents',
+        fields: [
+          { label: 'Claude Code CLI path', hint: 'binary used to spawn Claude agent runs', value: '/usr/local/bin/claude', ...input },
+          { label: 'Codex CLI path', hint: 'binary used to spawn Codex agent runs', value: '/usr/local/bin/codex', ...input },
+          { label: 'Opposite-provider review', hint: "the merge gate's assignment rule, enforced in Orchestration and PR Reviews — Claude reviews Codex, Codex reviews Claude", isFixed: true }
+        ]
+      },
+      {
+        title: 'Local RAG',
+        fields: [
+          t('ragEnabled', 'Enable pgvector retrieval', 'lifecycle-wide context search across requirements, decisions, tests', true),
+          { label: 'Embedding model', hint: 'used to index documents into pgvector', value: 'text-embedding-3-large', ...select },
+          t('reindexOnMerge', 'Reindex on ticket merge', 'rebuild embeddings once a ticket branch merges', true)
+        ]
+      },
+      {
+        title: 'Rollout',
+        fields: [
+          t('serializedMerge', 'Serialized merge only', 'block parallel merges into a ticket branch', true),
+          t('e2eGate', 'Ticket e2e gate before PR', "require a passing e2e run before the ticket's PR to develop can open — sub-task PRs merging into the ticket branch aren't gated by this", true),
+          t('gatedWriteback', 'Gated Jira write-back', 'require manual confirm before writing status back to Jira', true)
+        ]
+      },
+      {
+        title: 'Notifications',
+        fields: [
+          t('notifyFailure', 'Desktop notification on run failure', 'surface a failed AgentRun immediately', true),
+          t('notifyPrReady', 'Desktop notification on PR ready', 'surface a council-approved PR', false)
+        ]
+      }
+    ];
+    const hitlOn = this.state.hitlOn ?? true;
+    return {
+      accent, sections, claudeAccounts,
+      hitlToggleBg: hitlOn ? accent : 'rgba(255,255,255,0.14)',
+      hitlToggleOn: hitlOn ? 'true' : 'false',
+      hitlTogglePos: hitlOn ? '18px' : '2px',
+      hitlToggleClick: () => this.setState({ hitlOn: !hitlOn }),
+      hitlOffWarningVisible: !hitlOn,
+      poolToggleBg: poolOn ? accent : 'rgba(255,255,255,0.14)',
+      poolToggleOn: poolOn ? 'true' : 'false',
+      poolTogglePos: poolOn ? '18px' : '2px',
+      poolToggleDisabled: noConsoleKeys,
+      poolToggleOpacity: noConsoleKeys ? '0.4' : '1',
+      poolToggleCursor: noConsoleKeys ? 'not-allowed' : 'pointer',
+      poolHintColor: '#A8A7A2',
+      poolHint: noConsoleKeys
+        ? 'no Console API key connected — reconnect console-key-1 above to re-enable automatic dispatch'
+        : (poolOn ? 'on — spawns go to whichever connected Console API key is free (OAuth accounts stay solo-only, never auto-dispatched)' : 'off — every spawn uses the primary API key alone, one at a time; OAuth accounts are never auto-dispatched either way'),
+      poolToggleClick: noConsoleKeys ? () => {} : () => this.setState({ poolOn: !poolOn })
+    };
+  }
+}
+</script>
+</body>
+</html>

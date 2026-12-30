@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Guide &amp; Theme Options — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="stylesheet" href="../../glass-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface frost-backdrop text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 border-b border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/75 frost-panel px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-7 h-7 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-mono text-mono-md font-semibold">C</div>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quorum Design System &amp; Style Guide</h1>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Local AI code factory · Claude Code + Codex CLI control plane</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-gutter-sm" aria-label="Prototype navigation">
+        <a href="../component-catalog/ComponentCatalog.html" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Component Library</span>
+        </a>
+        <a href="../tickets-board/TicketsBoard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Open Prototype</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+          <span id="theme-label" data-design-text-token="label-sm">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="max-w-[1360px] w-full mx-auto px-gutter-xl py-section flex flex-col gap-section">
+      <!-- 1. Design Direction -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+        <div class="lg:col-span-2 p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">01 · Design Direction</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Recommended</span>
+          </div>
+          <h2 class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">Surgical, Calm, Mechanical</h2>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            Quorum is a local-first control plane for developers who live in git worktrees, terminal logs, and code diffs. The interface avoids decorative gradients, glassmorphism, and rainbow charts. Hierarchy comes from tonal surface steps, 1px hairline borders, tabular monospace metadata, and crisp 90ms–180ms mechanical transitions.
+          </p>
+        </div>
+
+        <div class="p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="mono-sm">Screen Coverage Budget</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between text-body-md">
+              <span data-design-text-token="body-md">Neutrals (Surfaces &amp; Borders)</span>
+              <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">~75%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden flex">
+              <div class="w-3/4 bg-light-outline dark:bg-dark-outline"></div>
+              <div class="w-[10%] bg-light-primary-container dark:bg-dark-primary-container"></div>
+              <div class="w-[8%] bg-light-secondary dark:bg-dark-secondary"></div>
+              <div class="w-[7%] bg-light-accent dark:bg-dark-accent"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+              <div>
+                <div class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Primary 10%</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Actions, Active</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Secondary 8%</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Merged, Codex</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-light-accent dark:text-dark-accent" data-design-text-token="label-sm">Accent 7%</div>
+                <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Gates, Claude</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Palette Options -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">02 · Color Palette Proposals (Max 3 Brand Colors)</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-gutter-xs" data-design-text-token="headline-lg">Three candidate palettes — Brushed Titanium &amp; Amber selected</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Option A (Recommended) -->
+          <article class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Option A · Brushed Titanium</h3>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Recommended</span>
+              </div>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Brushed Titanium (`primary`) for actions &amp; running runs, Worktree Teal (`secondary`) for merged/Codex, Council Amber (`accent`) for review gates &amp; Claude. Neutrals inherit cool gunmetal tint from Primary.
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <div class="font-label text-label-sm" data-design-text-token="label-sm">Primary</div>
+                <div class="font-mono text-mono-sm" data-design-text-token="mono-sm">#3A414E</div>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                <div class="font-label text-label-sm" data-design-text-token="label-sm">Secondary</div>
+                <div class="font-mono text-mono-sm" data-design-text-token="mono-sm">#006A63</div>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container">
+                <div class="font-label text-label-sm" data-design-text-token="label-sm">Accent</div>
+                <div class="font-mono text-mono-sm" data-design-text-token="mono-sm">#733100</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Option B -->
+          <article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Option B · Terminal Graphite</h3>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Alternative</span>
+              </div>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Emerald primary (`#047857`), cool graphite secondary (`#334155`), and amber accent (`#D97706`). Rejected because green primary blurs the line between "click me" and "test passed".
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant">Pri #047857</div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant">Sec #334155</div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant">Acc #D97706</div>
+            </div>
+          </article>
+
+          <!-- Option C -->
+          <article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Option C · Monolith Ink</h3>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Alternative</span>
+              </div>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Near-monochrome slate primary (`#1E293B`), steel cyan secondary (`#0369A1`), vermilion accent (`#C2410C`). High-contrast editorial feel, but less immediate separation for multi-agent streams.
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant">Pri #1E293B</div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant">Sec #0369A1</div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant">Acc #C2410C</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Light & Dark Theme Token Matrix + Status Encoding -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+        <!-- Token Swatches -->
+        <div class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">03 · Active Theme Tokens (WCAG AA &ge; 4.5:1)</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Tonal Surfaces &amp; Semantic Roles</h3>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">surface-container-lowest</div>
+              <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Code &amp; log wells (#070F18 / #FFFFFF)</div>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">surface-container-low</div>
+              <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Sidebar &amp; top bar (#151C26 / #EFF3FF)</div>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">surface-container</div>
+              <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Cards &amp; panels (#19202A / #E7EEFD)</div>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">surface-container-high</div>
+              <div class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Hover &amp; inputs (#232A35 / #E2E8F7)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Encoding -->
+        <div class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">04 · Status State Differentiation</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Color + Icon + Text within 3 Brand Hues</h3>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px] animate-spin" aria-hidden="true">progress_activity</span>
+                <span data-design-text-token="label-sm">Running</span>
+              </span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Primary + animated spinner</span>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">rate_review</span>
+                <span data-design-text-token="label-sm">Needs review</span>
+              </span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Accent + review icon</span>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Approved / Merged</span>
+              </span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Secondary + check icon</span>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                <span data-design-text-token="label-sm">Failed / Conflict</span>
+              </span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Error + alert icon</span>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">Queued / Draft</span>
+              </span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Neutral + clock icon</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Typography, Spacing & Motion -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+        <div class="lg:col-span-2 p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">05 · Type Pairing &amp; Scale</span>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            <strong>Afacad Flux</strong> (Display/Headline) + <strong>Instrument Sans</strong> (UI/Body) + <strong>Source Code Pro</strong> (Keys, Paths, Diffs, Logs, Metrics).
+          </p>
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <span class="font-headline text-display-lg" data-design-text-token="display-lg">Display Large</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Afacad Flux · 36px / 42px · 700</span>
+            </div>
+            <div class="py-gutter-sm flex items-baseline justify-between gap-gutter-md">
+              <span class="font-headline text-headline-lg" data-design-text-token="headline-lg">Headline Large</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Afacad Flux · 24px / 30px · 600</span>
+            </div>
+            <div class="py-gutter-sm flex items-baseline justify-between gap-gutter-md">
+              <span class="font-title text-title-md" data-design-text-token="title-md">Title Medium — Card &amp; Panel Headers</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Instrument Sans · 15px / 20px · 600</span>
+            </div>
+            <div class="py-gutter-sm flex items-baseline justify-between gap-gutter-md">
+              <span class="font-body text-body-md" data-design-text-token="body-md">Body Medium — Dense table cells, specs &amp; comments</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Instrument Sans · 13px / 20px · 400</span>
+            </div>
+            <div class="py-gutter-sm flex items-baseline justify-between gap-gutter-md">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">CON-142 · feat/CON-142-merge-rollback · 94.2% cache</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Source Code Pro · 12px / 18px · 500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-gutter-xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="mono-sm">06 · Grid, Radius &amp; Motion</span>
+          <div class="flex flex-col gap-gutter-sm text-body-sm">
+            <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-between">
+              <span data-design-text-token="body-sm">Base Spacing Grid</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">4px / 8px</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-between">
+              <span data-design-text-token="body-sm">Persistent Sidebar</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">220px fixed</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-between">
+              <span data-design-text-token="body-sm">Controls / Cards / Badges</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">6px / 8px / pill</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-between">
+              <span data-design-text-token="body-sm">State Change</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">90ms ease-out</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-between">
+              <span data-design-text-token="body-sm">Modal / Cmd+K Enter</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">180ms decel</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-between">
+              <span data-design-text-token="body-sm">Reduced Motion</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Respected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+
+      function syncUI() {
+        const isDark = root.classList.contains('dark');
+        icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        label.textContent = isDark ? 'Light' : 'Dark';
+      }
+
+      try {
+        const saved = localStorage.getItem('quorum-theme');
+        if (saved === 'light') root.classList.remove('dark');
+        else if (saved === 'dark') root.classList.add('dark');
+      } catch (e) {}
+      syncUI();
+
+      btn.addEventListener('click', () => {
+        root.classList.toggle('dark');
+        try {
+          localStorage.setItem('quorum-theme', root.classList.contains('dark') ? 'dark' : 'light');
+        } catch (e) {}
+        syncUI();
+      });
+    })();
+  </script>
+</body>
+</html>

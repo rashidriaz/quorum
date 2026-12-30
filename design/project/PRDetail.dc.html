@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — PR Detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <dc-import name="Sidebar" active="prreviews" hint-size="220px,900px"></dc-import>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:18px">
+
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <a href="PRReviews.dc.html" style="color:#787774;font-size:12px;text-decoration:none">← PR Reviews</a>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:4px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:12px;color:#787774">quorum #142</span>
+          <h1 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-0.01em">feat: worktree spawner for per-task forks (CNV-104)</h1>
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:{{headerColor}};background:{{headerBg}};border-radius:999px;padding:3px 8px">{{headerStatus}}</span>
+        </div>
+        <a href="https://github.com/example/quorum/pull/142" style="font-size:12px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:6px 12px;text-decoration:none;color:#A8A7A2">Open in GitHub ↗</a>
+      </div>
+      <div style="color:#787774;font-size:12px;margin-top:2px;display:flex;align-items:center;gap:6px">
+        opened by claude-agent · 12m ago ·
+        <a href="DocGraph.dc.html" style="font-size:12px">CNV-104</a> ·
+        <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11.5px;color:#54534E">task/cnv-104-spawner → cnv-104</span>
+      </div>
+    </div>
+
+    <div style="background:{{verdictBg}};border:{{verdictBorder}};border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+      <span style="width:19px;height:19px;border-radius:5px;background:rgba(255,255,255,0.08);color:#A8A7A2;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto">X</span>
+      <div style="font-size:12.5px;line-height:1.5">{{verdictText}}</div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:4px;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3">
+        <button style="background:transparent;border:none;cursor:pointer;color:{{tab.color}};font-size:13px;font-weight:{{tab.weight}};padding:10px 14px;border-bottom:2px solid {{tab.border}};margin-bottom:-1px" onClick="{{tab.select}}">{{tab.label}}</button>
+      </sc-for>
+    </div>
+
+    <!-- DIFF -->
+    <sc-if value="{{showDiff}}" hint-placeholder-val="{{true}}">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="color:#787774;font-size:11.5px">4 files changed · <span style="color:#5FB88A">+186</span> <span style="color:#E5484D">−23</span></div>
+      <sc-for list="{{files}}" as="f" hint-placeholder-count="4">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;overflow:hidden">
+          <button style="width:100%;background:transparent;border:none;cursor:pointer;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F5F4F0;text-align:left" onClick="{{f.toggle}}">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:12px">{{f.path}}</span>
+            <div style="display:flex;align-items:center;gap:8px;flex:0 0 auto">
+              <span style="color:#5FB88A;font-size:11px;font-family:'SF Mono','JetBrains Mono',monospace">+{{f.add}}</span>
+              <span style="color:#E5484D;font-size:11px;font-family:'SF Mono','JetBrains Mono',monospace">−{{f.del}}</span>
+              <div style="width:60px;height:4px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;display:flex">
+                <div style="height:100%;background:#5FB88A;width:{{f.addPct}}"></div>
+                <div style="height:100%;background:#E5484D;width:{{f.delPct}}"></div>
+              </div>
+              <span style="color:#54534E;font-size:11px">{{f.chevron}}</span>
+            </div>
+          </button>
+          <sc-if value="{{f.expanded}}" hint-placeholder-val="{{false}}">
+            <div style="border-top:1px solid rgba(255,255,255,0.08);padding:10px 14px;font-family:'SF Mono','JetBrains Mono',monospace;font-size:11.5px;line-height:1.7">
+              <sc-for list="{{f.lines}}" as="ln" hint-placeholder-count="4">
+                <div style="color:{{ln.color}}">{{ln.text}}</div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <!-- REVIEW THREAD -->
+    <sc-if value="{{showThread}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{comments}}" as="c" hint-placeholder-count="3">
+        <div style="display:flex;gap:10px">
+          <span style="width:19px;height:19px;border-radius:5px;background:{{c.agentBg}};color:{{c.agentColor}};font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto">{{c.agentLetter}}</span>
+          <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+            <div style="color:#54534E;font-size:10.5px">{{c.who}} · {{c.file}}</div>
+            <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.5">{{c.text}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <!-- CHECKS -->
+    <sc-if value="{{showChecks}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{checks}}" as="ck" hint-placeholder-count="4">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <span style="color:{{ck.color}};font-weight:700">{{ck.mark}}</span>
+          <div style="font-size:12.5px;flex:1">{{ck.text}}</div>
+          <div style="color:#54534E;font-size:11px">{{ck.time}}</div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{verdictPending}}" hint-placeholder-val="{{true}}">
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px">
+      <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#D9A33E;font-size:12.5px;font-weight:500;padding:8px 16px;cursor:pointer" onClick="{{requestChanges}}">Request changes</button>
+      <button style="background:{{accent}};color:#0B0B0A;border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer" onClick="{{approve}}">Approve</button>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'diff', verdict: null, expandedFile: null };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const tab = this.state.tab ?? 'diff';
+    const verdict = this.state.verdict ?? null;
+    const expandedFile = this.state.expandedFile ?? null;
+    const tabDefs = [
+      { key: 'diff', label: 'Diff' },
+      { key: 'thread', label: 'Review thread' },
+      { key: 'checks', label: 'Checks' }
+    ];
+    const tabs = tabDefs.map((d) => {
+      const isActive = d.key === tab;
+      return {
+        label: d.label,
+        color: isActive ? '#F5F4F0' : '#787774',
+        weight: isActive ? '600' : '500',
+        border: isActive ? accent : 'transparent',
+        select: () => this.setState({ tab: d.key })
+      };
+    });
+    const fileDefs = [
+      { path: 'application/orchestration/worktree_spawner.go', add: 142, del: 4, addPct: '92%', delPct: '8%', lines: [
+        { text: '+ log.Info("fork path", path)', color: '#5FB88A' },
+        { text: '+ worktree, err := fork(ticketBranch, taskName)', color: '#5FB88A' },
+        { text: '- worktree, err := fork(taskName)', color: '#E5484D' },
+        { text: '  if err != nil { return err }', color: '#A8A7A2' }
+      ] },
+      { path: 'application/orchestration/worktree_spawner_test.go', add: 38, del: 0, addPct: '100%', delPct: '0%', lines: [
+        { text: '+ func TestFork_LogsPathBeforeFork(t *testing.T) {', color: '#5FB88A' },
+        { text: '+   ...asserts log line precedes fork call...', color: '#5FB88A' },
+        { text: '+ }', color: '#5FB88A' }
+      ] },
+      { path: 'application/orchestration/sweeper.go', add: 4, del: 2, addPct: '70%', delPct: '30%', lines: [
+        { text: '+ // orphans are now findable via the pre-fork log line', color: '#5FB88A' },
+        { text: '- // sweeper has no record of in-flight forks', color: '#E5484D' }
+      ] },
+      { path: 'docs/decisions/ADR-07-worktree-forking.md', add: 2, del: 17, addPct: '15%', delPct: '85%', lines: [
+        { text: '- (removed: outdated note about shared worktrees)', color: '#E5484D' },
+        { text: '+ Worktrees are forked, never shared, across tasks.', color: '#5FB88A' }
+      ] }
+    ];
+    const files = fileDefs.map((f) => ({
+      ...f,
+      expanded: expandedFile === f.path,
+      chevron: expandedFile === f.path ? '▴' : '▾',
+      toggle: () => this.setState({ expandedFile: expandedFile === f.path ? null : f.path })
+    }));
+    const baseComments = [
+      { who: 'Codex', file: 'worktree_spawner.go:48', agentLetter: 'X', agentBg: 'rgba(255,255,255,0.08)', agentColor: '#A8A7A2', text: 'Fork happens before the context payload is wired, matches the plan from chat. One thing: what happens if the process dies between the fork and the log write? The orphan would be invisible to the sweeper in that window.' },
+      { who: 'Claude', file: 'worktree_spawner.go:61', agentLetter: 'C', agentBg: 'rgba(217,119,87,0.16)', agentColor: accent, text: 'Good catch — moving the log write before the fork call so the sweeper always has a record, even of a fork that never completed.' },
+      { who: 'Codex', file: 'worktree_spawner.go:61', agentLetter: 'X', agentBg: 'rgba(255,255,255,0.08)', agentColor: '#A8A7A2', text: 'That ordering also closes the ADR-07 gap. Looks correct now.' }
+    ];
+    const changesComment = { who: 'Codex', file: 'sweeper.go:12', agentLetter: 'X', agentBg: 'rgba(255,255,255,0.08)', agentColor: '#A8A7A2', text: "On a second look: the sweeper comment says orphans are now findable, but there's no test asserting the sweeper actually picks them up — only that the log line exists. Add a sweeper-side test before this merges." };
+    const comments = verdict === 'changes' ? [...baseComments, changesComment] : baseComments;
+    const checks = [
+      { text: 'worktree_spawner_test.go — log write precedes fork call', mark: '✓', color: '#5FB88A', time: '6m ago' },
+      { text: 'worktree_spawner_test.go — fork creates isolated worktree', mark: '✓', color: '#5FB88A', time: '6m ago' },
+      { text: 'lint — gofmt / govet', mark: '✓', color: '#5FB88A', time: '7m ago' },
+      { text: 'dedup-safe ReviewCycle claim', mark: '✓', color: '#5FB88A', time: '9m ago' }
+    ];
+    const verdictMap = {
+      null: { bg: 'rgba(217,119,87,0.08)', border: '1px dashed rgba(217,119,87,0.35)', text: 'Codex is reviewing this PR — opposite-provider rule: Claude opened it, Codex reviews it. No verdict yet.' },
+      approved: { bg: 'rgba(95,184,138,0.1)', border: '1px solid rgba(95,184,138,0.3)', text: 'Codex approved — the pre-fork log ordering closes the orphan-tracking gap it raised, and ADR-07 checks out. Ready to merge task/cnv-104-spawner into cnv-104.' },
+      changes: { bg: 'rgba(217,163,62,0.1)', border: '1px solid rgba(217,163,62,0.3)', text: 'Codex requested changes — sweeper.go needs a test asserting it actually picks up orphaned forks, not just that the log line exists.' }
+    };
+    const v = verdictMap[verdict ?? 'null'] ?? verdictMap.null;
+    const headerMap = {
+      null: { status: 'reviewing', color: accent, bg: 'rgba(217,119,87,0.14)' },
+      approved: { status: 'approved', color: '#5FB88A', bg: 'rgba(95,184,138,0.14)' },
+      changes: { status: 'changes requested', color: '#D9A33E', bg: 'rgba(217,163,62,0.14)' }
+    };
+    const h = headerMap[verdict ?? 'null'] ?? headerMap.null;
+    return {
+      accent, tabs,
+      headerStatus: h.status, headerColor: h.color, headerBg: h.bg,
+      showDiff: tab === 'diff',
+      showThread: tab === 'thread',
+      showChecks: tab === 'checks',
+      files, comments, checks,
+      verdictBg: v.bg, verdictBorder: v.border, verdictText: v.text,
+      verdictPending: verdict === null,
+      approve: () => this.setState({ verdict: 'approved' }),
+      requestChanges: () => this.setState({ verdict: 'changes' })
+    };
+  }
+}
+</script>
+</body>
+</html>

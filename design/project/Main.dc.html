@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — Ticket Board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <div style="flex:0 0 220px;min-width:220px;border-right:1px solid rgba(255,255,255,0.08);padding:24px 14px;display:flex;flex-direction:column;gap:2px">
+    <div style="font-size:15px;font-weight:600;letter-spacing:-0.01em;padding:4px 10px 22px">Quorum</div>
+
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;background:rgba(217,119,87,0.12);color:{{accent}};font-size:13px;font-weight:500">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Tickets
+    </div>
+    <a href="DocGraph.dc.html" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#A8A7A2;font-size:13px;text-decoration:none">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l7 9M16 7l-7 9"/></svg>
+      Document Graph
+    </a>
+    <a href="Orchestration.dc.html" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#A8A7A2;font-size:13px;text-decoration:none">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Orchestration
+    </a>
+    <a href="PRReviews.dc.html" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#A8A7A2;font-size:13px;text-decoration:none">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M6 10c0 4 10 2 10 6"/><circle cx="16" cy="16" r="2.5"/></svg>
+      PR Reviews
+    </a>
+    <a href="Roles.dc.html" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#A8A7A2;font-size:13px;text-decoration:none">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h11l3 3v13"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+      Roles
+    </a>
+    <a href="Secrets.dc.html" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#A8A7A2;font-size:13px;text-decoration:none">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Secrets
+    </a>
+    <a href="Settings.dc.html" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#A8A7A2;font-size:13px;text-decoration:none">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      Settings
+    </a>
+  </div>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:22px">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.01em">Tickets</h1>
+        <div style="color:#787774;font-size:12.5px;margin-top:2px">12 open · 3 in review</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <input placeholder="Jira key, e.g. CNV-118" style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:7px 12px;width:200px">
+        <button style="background:{{accent}};color:#0B0B0A;border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer">Fetch ticket</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:4px">
+
+      <div style="flex:1 1 250px;min-width:230px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;padding:0 2px;color:#A8A7A2;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Draft<span style="color:#54534E">4</span></div>
+
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">CNV-118</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">draft</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;line-height:1.4">Document graph screen: cross-link requirements to tasks</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#54534E">0/3 tasks</span>
+          </div>
+        </div>
+
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">CNV-122</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">draft</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;line-height:1.4">Secrets screen: OS keychain paste-to-store</div>
+          <div style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#54534E">0/2 tasks</div>
+        </div>
+      </div>
+
+      <div style="flex:1 1 250px;min-width:230px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;padding:0 2px;color:#A8A7A2;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">In progress<span style="color:#54534E">5</span></div>
+
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">CNV-104</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:{{accent}};background:rgba(217,119,87,0.14);border-radius:999px;padding:3px 8px">running</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;line-height:1.4">CLI spawner: worktree create + billion-context wiring</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#54534E">2/4 tasks</span>
+            <div style="display:flex;gap:4px">
+              <span style="width:17px;height:17px;border-radius:5px;background:rgba(217,119,87,0.16);color:{{accent}};font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center">C</span>
+              <span style="width:17px;height:17px;border-radius:5px;background:rgba(255,255,255,0.08);color:#A8A7A2;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">CNV-108</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">in progress</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;line-height:1.4">Local RAG retrieval for incoming PR review</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#54534E">1/3 tasks</span>
+            <span style="width:17px;height:17px;border-radius:5px;background:rgba(255,255,255,0.08);color:#A8A7A2;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center">X</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1 1 250px;min-width:230px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;padding:0 2px;color:#A8A7A2;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Review<span style="color:#54534E">3</span></div>
+
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">CNV-096</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">needs review</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;line-height:1.4">MCP context server: get/log/update tool contracts</div>
+          <div style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#54534E">4/4 tasks</div>
+        </div>
+      </div>
+
+      <div style="flex:1 1 250px;min-width:230px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;padding:0 2px;color:#A8A7A2;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Merged<span style="color:#54534E">1</span></div>
+
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0.75">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#787774">CNV-081</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2;background:rgba(255,255,255,0.06);border-radius:999px;padding:3px 8px">merged</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;line-height:1.4">Repo scaffold: monorepo layout + docker-compose pgvector</div>
+          <div style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:#54534E">3/3 tasks</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#D97757'
+    };
+  }
+}
+</script>
+</body>
+</html>

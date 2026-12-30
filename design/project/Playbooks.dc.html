@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum — Playbooks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0}
+  a{color:#D97757}a:hover{color:#c2644a}
+  ::selection{background:#D97757;color:#0B0B0A}
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;flex-wrap:wrap;background:#0B0B0A;color:#F5F4F0;font-family:'Helvetica Neue',system-ui,sans-serif">
+
+  <dc-import name="Sidebar" active="playbooks" hint-size="220px,900px"></dc-import>
+
+  <div style="flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:22px;position:relative">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.01em">Playbooks</h1>
+        <div style="color:#787774;font-size:12.5px;margin-top:2px">Quorum's name for a Claude Agent Skill — a scripted alternative to the agent-pair implementation step. The merge-gate review council still applies to anything a playbook opens.</div>
+      </div>
+      <button style="background:{{accent}};color:#0B0B0A;border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer" onClick="{{openCreate}}">+ New playbook</button>
+    </div>
+
+    <div style="background:rgba(217,119,87,0.06);border:1px solid rgba(217,119,87,0.25);border-radius:8px;padding:11px 14px;font-size:11.5px;line-height:1.5;color:#D4D3CF">
+      <strong style="color:{{accent}}">How a playbook gets picked — two paths, not one:</strong> <em>automatically</em>, the acting agent always has every playbook's name + description loaded, judges relevance from the description alone (no keyword matcher), and only loads the full instructions — then its <code style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:10.5px">scripts/</code> files, later still — once it decides to use one. <em>Manually</em>, picking Playbook mode in Orchestration and choosing one by name, as below, is an explicit override of that automatic step, not a second matcher. Write the description to state both what it does and when to use it either way.
+    </div>
+
+    <div style="display:flex;align-items:center;gap:4px;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="2">
+        <button aria-pressed="{{tab.selected}}" style="background:transparent;border:none;cursor:pointer;color:{{tab.color}};font-size:13px;font-weight:{{tab.weight}};padding:10px 14px;border-bottom:2px solid {{tab.border}};margin-bottom:-1px" onClick="{{tab.select}}">{{tab.label}}</button>
+      </sc-for>
+    </div>
+
+    <!-- PLAYBOOKS -->
+    <sc-if value="{{showPlaybooks}}" hint-placeholder-val="{{true}}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{playbooks}}" as="pb" hint-placeholder-count="3">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div style="font-size:14px;font-weight:600">{{pb.name}}</div>
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:{{pb.scopeColor}};background:{{pb.scopeBg}};border-radius:999px;padding:3px 8px">{{pb.scope}}</span>
+              <span style="font-family:'SF Mono','JetBrains Mono',monospace;font-size:10.5px;color:#A8A7A2">{{pb.path}}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="color:#A8A7A2;font-size:11px">{{pb.lastUsed}}</span>
+              <button aria-expanded="{{pb.expanded}}" aria-label="{{pb.expandAriaLabel}}" style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:11.5px;font-weight:500;padding:6px 12px;cursor:pointer" onClick="{{pb.toggleExpand}}">{{pb.expandLabel}}</button>
+            </div>
+          </div>
+          <div style="color:#A8A7A2;font-size:12px;line-height:1.5">{{pb.description}}</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:10px;color:#A8A7A2;text-transform:uppercase;letter-spacing:0.05em;font-weight:600">Runs as</span>
+            <span style="font-size:10.5px;color:#A8A7A2;background:rgba(255,255,255,0.04);border-radius:999px;padding:3px 9px">{{pb.specialist}}</span>
+          </div>
+
+          <sc-if value="{{pb.expanded}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(255,255,255,0.06);padding-top:12px;margin-top:2px">
+
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:10.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2">Allowed tools</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <sc-for list="{{pb.allowedTools}}" as="t" hint-placeholder-count="3">
+                  <span style="font-size:10.5px;color:#A8A7A2;background:rgba(255,255,255,0.04);border-radius:999px;padding:3px 9px;font-family:'SF Mono','JetBrains Mono',monospace">{{t}}</span>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:10.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#A8A7A2">scripts/ — run via bash, only when the instructions call for them</div>
+              <sc-for list="{{pb.scripts}}" as="sc" hint-placeholder-count="4">
+                <div style="display:flex;gap:10px;align-items:flex-start;font-size:12px">
+                  <span style="color:#A8A7A2;font-family:'SF Mono','JetBrains Mono',monospace;flex:0 0 auto">$</span>
+                  <div style="display:flex;flex-direction:column;gap:1px">
+                    <div style="color:#D4D3CF;font-family:'SF Mono','JetBrains Mono',monospace">{{sc.text}}</div>
+                    <sc-if value="{{sc.needsApproval}}" hint-placeholder-val="{{false}}">
+                      <div style="color:#D9A33E;font-size:10.5px;font-family:'Helvetica Neue',system-ui,sans-serif">Quorum approval gate after this script — pauses here even with human-in-the-loop off. Not part of the skill itself.</div>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="color:#A8A7A2;font-size:11px;line-height:1.5">Any PR this playbook opens still goes through the same cross-agent review council as an agent-pair PR — only the implementation step is scripted, not the merge gate. Playbook runs have no implementer to assign the reviewer against, so this one case uses a different rule from Agent-pair mode: the reviewer is Codex CLI if the ticket's main agent is Claude Code, and vice versa.</div>
+            <div style="display:flex;gap:10px;margin-top:4px">
+              <button aria-disabled="{{pb.testRunDisabled}}" style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:{{pb.testRunColor}};font-size:11.5px;font-weight:500;padding:6px 12px;cursor:{{pb.testRunCursor}}" onClick="{{pb.testRun}}">{{pb.testRunLabel}}</button>
+              <a href="Orchestration.dc.html" style="font-size:11.5px;color:#A8A7A2;text-decoration:none;align-self:center">{{pb.spawnLinkLabel}}</a>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <!-- SPECIALISTS -->
+    <sc-if value="{{showSpecialists}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="color:#787774;font-size:12px;line-height:1.5">Quorum's name for a Claude Code subagent — a named role with its own system prompt and a restricted tool list, distinct from Claude Code / Codex CLI's fixed capabilities on the <a href="Roles.dc.html">Roles</a> page. A subagent is picked the same way a playbook is: by its description, not a role lookup table.</div>
+      <sc-for list="{{specialists}}" as="sp" hint-placeholder-count="4">
+        <div style="background:#141413;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:22px;height:22px;border-radius:6px;background:rgba(217,163,62,0.16);color:#D9A33E;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">{{sp.initial}}</span>
+              <div style="font-size:13px;font-weight:600">{{sp.name}}</div>
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:{{sp.scopeColor}};background:{{sp.scopeBg}};border-radius:999px;padding:3px 8px">{{sp.scope}}</span>
+            </div>
+            <span style="color:#A8A7A2;font-size:11px">{{sp.usedByLabel}}</span>
+          </div>
+          <div style="color:#A8A7A2;font-size:11.5px;font-style:italic">{{sp.description}}</div>
+          <div style="color:#A8A7A2;font-size:12px;line-height:1.5">{{sp.instructions}}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
+            <sc-for list="{{sp.tools}}" as="tl" hint-placeholder-count="3">
+              <span style="font-size:10.5px;color:#A8A7A2;background:rgba(255,255,255,0.04);border-radius:999px;padding:3px 9px">{{tl}}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{createOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:10">
+      <div style="background:#141413;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:24px;width:480px;max-height:85vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:15px;font-weight:600">New playbook</div>
+          <button aria-label="Close new playbook dialog" style="background:transparent;border:none;color:#787774;cursor:pointer;font-size:16px;line-height:1;padding:0" onClick="{{closeCreate}}">×</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="pb-name" style="font-size:11.5px;color:#A8A7A2;font-weight:500">Name <span style="color:#A8A7A2;font-weight:400">(becomes the skill folder name — lowercase letters, numbers, hyphens only, ≤64 chars, can't contain "claude" or "anthropic")</span></label>
+          <input id="pb-name" value="{{draftName}}" onInput="{{setDraftName}}" placeholder="e.g. rotate-expiring-secrets" style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 10px;font-family:'SF Mono','JetBrains Mono',monospace">
+          <sc-if value="{{nameError}}" hint-placeholder-val="{{false}}">
+            <div style="color:#FF8086;font-size:11px">{{nameError}}</div>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="pb-desc" style="font-size:11.5px;color:#A8A7A2;font-weight:500">Description <span style="color:#A8A7A2;font-weight:400">(third person — state what it does AND when to use it; this is what the agent matches against a task, there's no separate keyword list)</span></label>
+          <textarea id="pb-desc" rows="3" value="{{draftDescription}}" onInput="{{setDraftDescription}}" placeholder="Rotates a secret that's within 7 days of expiring and updates every service that reads it. Use when a ticket mentions an expiring credential or key rotation." style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 10px;resize:vertical"></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+            <label for="pb-scope" style="font-size:11.5px;color:#A8A7A2;font-weight:500">Scope</label>
+            <select id="pb-scope" value="{{draftScope}}" onChange="{{setDraftScope}}" style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 10px">
+              <option value="Project">Project — .claude/skills/, checked in</option>
+              <option value="Personal">Personal — ~/.claude/skills/, this machine only</option>
+            </select>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+            <label for="pb-specialist" style="font-size:11.5px;color:#A8A7A2;font-weight:500">Specialist (subagent)</label>
+            <select id="pb-specialist" value="{{draftSpecialist}}" onChange="{{setDraftSpecialist}}" style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 10px">
+              <sc-for list="{{specialistOptions}}" as="so" hint-placeholder-count="4">
+                <option value="{{so.name}}">{{so.name}}</option>
+              </sc-for>
+              <option value="__new__">+ New specialist…</option>
+            </select>
+          </div>
+        </div>
+        <sc-if value="{{isNewSpecialist}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label for="pb-new-specialist" style="font-size:11.5px;color:#A8A7A2;font-weight:500">New specialist name <span style="color:#A8A7A2;font-weight:400">(same naming rules as a playbook name)</span></label>
+            <input id="pb-new-specialist" value="{{draftNewSpecialistName}}" onInput="{{setDraftNewSpecialistName}}" placeholder="e.g. api-contract-reviewer" style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12.5px;padding:8px 10px;font-family:'SF Mono','JetBrains Mono',monospace">
+            <sc-if value="{{newSpecialistError}}" hint-placeholder-val="{{false}}">
+              <div style="color:#FF8086;font-size:11px">{{newSpecialistError}}</div>
+            </sc-if>
+          </div>
+        </sc-if>
+        <div style="color:#A8A7A2;font-size:11px;line-height:1.4">A project-scoped specialist overrides a personal one of the same name — the opposite of playbooks, where personal overrides project. Both lose to an enterprise-managed one.</div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="pb-tools" style="font-size:11.5px;color:#A8A7A2;font-weight:500">Allowed tools <span style="color:#A8A7A2;font-weight:400">(comma-separated, e.g. Bash, Read, Edit)</span></label>
+          <input id="pb-tools" value="{{draftTools}}" onInput="{{setDraftTools}}" placeholder="Bash(npm:*), Read" style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12px;padding:8px 10px;font-family:'SF Mono','JetBrains Mono',monospace">
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="pb-scripts" style="font-size:11.5px;color:#A8A7A2;font-weight:500">scripts/ <span style="color:#A8A7A2;font-weight:400">(one command per line — becomes real files under this skill's scripts/ folder, run in order)</span></label>
+          <textarea id="pb-scripts" rows="4" value="{{draftScripts}}" onInput="{{setDraftScripts}}" placeholder="npm outdated --json&#10;scripts/bump-semver.py&#10;npm test" style="background:#0B0B0A;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#F5F4F0;font-size:12px;padding:8px 10px;font-family:'SF Mono','JetBrains Mono',monospace;resize:vertical"></textarea>
+        </div>
+
+        <sc-if value="{{blockedReason}}" hint-placeholder-val="{{false}}">
+          <div style="color:#D9A33E;font-size:11px">{{blockedReason}}</div>
+        </sc-if>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px">
+          <button style="background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#A8A7A2;font-size:12.5px;font-weight:500;padding:8px 16px;cursor:pointer" onClick="{{closeCreate}}">Cancel</button>
+          <button aria-disabled="{{createDisabled}}" style="background:{{createBtnBg}};color:{{createBtnColor}};border:none;border-radius:6px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:{{createBtnCursor}}" onClick="{{confirmCreate}}">Create playbook</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","section":"Theme"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      topTab: 'playbooks', expanded: {}, created: [], nextKeyIndex: 1,
+      createOpen: false, draftName: '', draftDescription: '', draftScope: 'Project', draftSpecialist: 'dependency-updater', draftTools: '', draftScripts: '',
+      testRuns: {}
+    };
+  }
+  validateSkillName(raw) {
+    const name = raw.trim();
+    if (!name) return 'Required.';
+    if (name.length > 64) return 'Must be 64 characters or fewer.';
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) return 'Lowercase letters, numbers and single hyphens only — no leading, trailing or doubled hyphens.';
+    if (name.includes('claude') || name.includes('anthropic')) return 'Can\u2019t contain "claude" or "anthropic".';
+    return null;
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D97757';
+    const topTab = this.state.topTab ?? 'playbooks';
+    const tabDefs = [
+      { key: 'playbooks', label: 'Playbooks' },
+      { key: 'specialists', label: 'Specialists' }
+    ];
+    const tabs = tabDefs.map((d) => {
+      const isActive = d.key === topTab;
+      return { label: d.label, selected: isActive ? 'true' : 'false', color: isActive ? '#F5F4F0' : '#787774', weight: isActive ? '600' : '500', border: isActive ? accent : 'transparent', select: () => this.setState({ topTab: d.key }) };
+    });
+
+    const scopeStyle = (scope) => scope === 'Personal'
+      ? { scopeColor: '#D9A33E', scopeBg: 'rgba(217,163,62,0.14)' }
+      : { scopeColor: '#A8A7A2', scopeBg: 'rgba(255,255,255,0.06)' };
+
+    const PLAYBOOK_DEFS = [
+      {
+        key: 'dep-bump', name: 'dependency-bump-changelog', path: '.claude/skills/dependency-bump-changelog/', scope: 'Project', specialist: 'dependency-updater', lastUsed: 'used 2d ago',
+        description: 'Checks outdated npm packages, bumps each within its current semver range, runs the test suite, and writes a changelog entry. Use when a ticket is a routine dependency bump with no behavior change.',
+        allowedTools: ['Bash(npm:*)', 'Edit', 'Read'],
+        scripts: [
+          { text: 'scripts/check-outdated.sh', needsApproval: false },
+          { text: 'scripts/bump-semver.py --max-bump minor', needsApproval: false },
+          { text: 'npm test', needsApproval: false },
+          { text: 'scripts/open-changelog-pr.sh', needsApproval: true }
+        ]
+      },
+      {
+        key: 'db-migration', name: 'db-migration-rollback-check', path: '.claude/skills/db-migration-rollback-check/', scope: 'Project', specialist: 'db-migration-specialist', lastUsed: 'used 6d ago',
+        description: 'Generates an EF Core migration from the model diff, applies it to a scratch database, and verifies the down-script actually reverses it before anything touches a real target. Use when a ticket changes the data model.',
+        allowedTools: ['Bash(dotnet ef:*)', 'Read'],
+        scripts: [
+          { text: 'dotnet ef migrations add ${TICKET_KEY}', needsApproval: false },
+          { text: 'scripts/apply-to-scratch-db.sh', needsApproval: false },
+          { text: 'scripts/verify-down-script.sh', needsApproval: false },
+          { text: 'scripts/apply-to-target-db.sh', needsApproval: true }
+        ]
+      },
+      {
+        key: 'sec-scan', name: 'security-scan-touched-files', path: '~/.claude/skills/security-scan-touched-files/', scope: 'Personal', specialist: 'security-reviewer', lastUsed: 'never used',
+        description: 'Runs a secret-pattern and known-CVE dependency scan over only the files a ticket branch touched, instead of a full-repo review pass. Use when a ticket mentions security, secrets, or a vulnerability scan.',
+        allowedTools: ['Bash(git diff:*)', 'Read', 'Grep'],
+        scripts: [
+          { text: 'git diff $(git merge-base HEAD origin/develop)', needsApproval: false },
+          { text: 'scripts/secret-and-cve-scan.sh', needsApproval: false },
+          { text: 'scripts/file-pr-comments.sh', needsApproval: false }
+        ]
+      }
+    ];
+    const playbookDefs = [...PLAYBOOK_DEFS, ...(this.state.created ?? [])];
+    const createdKeys = new Set((this.state.created ?? []).map((p) => p.key));
+    const expanded = this.state.expanded ?? {};
+    const testRuns = this.state.testRuns ?? {};
+    const playbooks = playbookDefs.map((d) => {
+      const isExpanded = !!expanded[d.key];
+      const testState = testRuns[d.key];
+      const isCustom = createdKeys.has(d.key);
+      const hasRealSteps = d.scripts.length > 0 && !(d.scripts.length === 1 && d.scripts[0].text === '(no scripts defined yet)');
+      const testRunBlocked = !hasRealSteps || !!testState;
+      return {
+        ...d, ...scopeStyle(d.scope),
+        expanded: isExpanded,
+        expandLabel: isExpanded ? 'Collapse' : 'View details',
+        expandAriaLabel: `${isExpanded ? 'Collapse' : 'View'} details for ${d.name}`,
+        toggleExpand: () => this.setState({ expanded: { ...expanded, [d.key]: !isExpanded } }),
+        testRunLabel: testState === 'done' ? '✓ Passed against sample ticket' : (testState === 'running' ? 'Running against sample ticket…' : (hasRealSteps ? 'Test run' : 'No scripts to test yet')),
+        testRunDisabled: testRunBlocked ? 'true' : 'false',
+        testRunColor: testRunBlocked ? '#54534E' : '#A8A7A2',
+        testRunCursor: testRunBlocked ? 'not-allowed' : 'pointer',
+        testRun: () => {
+          if (testRunBlocked) return;
+          this.setState({ testRuns: { ...testRuns, [d.key]: 'running' } });
+          setTimeout(() => this.setState({ testRuns: { ...(this.state.testRuns ?? {}), [d.key]: 'done' } }), 600);
+        },
+        spawnLinkLabel: isCustom
+          ? "Not yet in Orchestration's spawn picker — that list only has the 3 seeded playbooks →"
+          : 'Go to Orchestration to spawn it — open its spawn form there and pick this playbook under Playbook mode →'
+      };
+    });
+
+    const BASE_SPECIALIST_DEFS = [
+      { initial: 'DU', name: 'dependency-updater', scope: 'Project', description: 'Bumps npm dependencies within semver and verifies the suite still passes.', instructions: 'Stay within the package\u2019s existing semver range; never jump a major version without flagging it for approval instead of bumping it.', tools: ['Bash(npm:*)', 'Edit', 'Read'] },
+      { initial: 'DM', name: 'db-migration-specialist', scope: 'Project', description: 'Writes and verifies EF Core migrations, including their rollback path.', instructions: 'Every migration must have a down-script that is verified, not just present — apply then revert against a scratch database before touching anything real.', tools: ['Bash(dotnet ef:*)', 'Read'] },
+      { initial: 'SR', name: 'security-reviewer', scope: 'Personal', description: 'Scans a ticket branch'+String.fromCharCode(39)+'s diff for secrets and known-CVE dependencies.', instructions: 'Scope every scan to the diff, not the whole repo — flag secrets and known-CVE dependencies, never attempt to fix them directly.', tools: ['Bash(git diff:*)', 'Read', 'Grep'] },
+      { initial: 'FE', name: 'frontend-implementer', scope: 'Project', description: 'Implements UI changes that match this repo'+String.fromCharCode(39)+'s existing design system.', instructions: 'Match the existing design system and component patterns in Components before adding new markup.', tools: ['Bash(npx vitest:*)', 'Edit', 'Read'] }
+    ];
+    const customSpecialistDefs = (this.state.customSpecialists ?? []).map((name) => ({
+      initial: name.slice(0, 2).toUpperCase(), name, scope: 'Personal', description: 'Custom specialist — created locally, no description written yet.', instructions: 'Custom specialist — created locally, no instructions written yet.', tools: []
+    }));
+    const SPECIALIST_DEFS = [...BASE_SPECIALIST_DEFS, ...customSpecialistDefs];
+    const specialistOptions = SPECIALIST_DEFS.map((s) => ({ name: s.name }));
+    const specialists = SPECIALIST_DEFS.map((s) => {
+      const usedByPlaybooks = playbooks.filter((p) => p.specialist === s.name).map((p) => p.name);
+      return { ...s, ...scopeStyle(s.scope), usedByLabel: usedByPlaybooks.length ? `used by ${usedByPlaybooks.join(', ')}` : 'not yet used by a playbook' };
+    });
+
+    const draftSpecialist = this.state.draftSpecialist ?? 'dependency-updater';
+    const isNewSpecialist = draftSpecialist === '__new__';
+    const newSpecialistNameRaw = (this.state.draftNewSpecialistName ?? '').trim();
+    const newSpecialistNameTrimmed = newSpecialistNameRaw.toLowerCase() === '__new__' ? '' : newSpecialistNameRaw;
+    const draftScope = this.state.draftScope ?? 'Project';
+    const trimmedDraftName = (this.state.draftName ?? '').trim();
+    const nameDuplicate = trimmedDraftName !== '' && playbookDefs.some((p) => p.name === trimmedDraftName && p.scope === draftScope);
+    const nameError = this.validateSkillName(this.state.draftName ?? '') ?? (nameDuplicate ? `A ${draftScope.toLowerCase()}-scoped playbook named "${trimmedDraftName}" already exists.` : null);
+    const descriptionBlank = (this.state.draftDescription ?? '').trim() === '';
+    const newSpecialistError = isNewSpecialist ? this.validateSkillName(newSpecialistNameRaw) : null;
+    const blocked = !!nameError || descriptionBlank || (isNewSpecialist && !!newSpecialistError);
+
+    return {
+      accent, tabs, playbooks, specialists, specialistOptions,
+      showPlaybooks: topTab === 'playbooks',
+      showSpecialists: topTab === 'specialists',
+      createOpen: this.state.createOpen ?? false,
+      openCreate: () => this.setState({ createOpen: true }),
+      closeCreate: () => this.setState({ createOpen: false }),
+      draftName: this.state.draftName ?? '',
+      setDraftName: (e) => this.setState({ draftName: e.target.value }),
+      nameError: (this.state.draftName ?? '') === '' ? null : nameError,
+      draftDescription: this.state.draftDescription ?? '',
+      setDraftDescription: (e) => this.setState({ draftDescription: e.target.value }),
+      draftScope: this.state.draftScope ?? 'Project',
+      setDraftScope: (e) => this.setState({ draftScope: e.target.value }),
+      draftSpecialist,
+      setDraftSpecialist: (e) => this.setState({ draftSpecialist: e.target.value }),
+      isNewSpecialist,
+      draftNewSpecialistName: this.state.draftNewSpecialistName ?? '',
+      setDraftNewSpecialistName: (e) => this.setState({ draftNewSpecialistName: e.target.value }),
+      newSpecialistError: (this.state.draftNewSpecialistName ?? '') === '' ? null : newSpecialistError,
+      draftTools: this.state.draftTools ?? '',
+      setDraftTools: (e) => this.setState({ draftTools: e.target.value }),
+      draftScripts: this.state.draftScripts ?? '',
+      setDraftScripts: (e) => this.setState({ draftScripts: e.target.value }),
+      blockedReason: !blocked ? null
+        : descriptionBlank ? 'Add a description before creating this playbook.'
+        : (isNewSpecialist && newSpecialistError) ? 'Fix the new specialist name above.'
+        : nameError,
+      createDisabled: blocked ? 'true' : 'false',
+      createBtnBg: blocked ? 'rgba(255,255,255,0.08)' : accent,
+      createBtnColor: blocked ? '#54534E' : '#0B0B0A',
+      createBtnCursor: blocked ? 'not-allowed' : 'pointer',
+      confirmCreate: () => {
+        if (blocked) return;
+        const name = (this.state.draftName ?? '').trim();
+        const resolvedSpecialist = isNewSpecialist ? newSpecialistNameTrimmed : draftSpecialist;
+        const key = `custom-${this.state.nextKeyIndex}`;
+        const scriptLines = (this.state.draftScripts ?? '').split('\n').map((s) => s.trim()).filter(Boolean);
+        const toolList = (this.state.draftTools ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+        const scope = this.state.draftScope ?? 'Project';
+        const newPlaybook = {
+          key, name, path: `${scope === 'Personal' ? '~/.claude' : '.claude'}/skills/${name}/`, scope, specialist: resolvedSpecialist, lastUsed: 'never used',
+          description: (this.state.draftDescription ?? '').trim(),
+          allowedTools: toolList.length ? toolList : ['Read'],
+          scripts: scriptLines.length ? scriptLines.map((text) => ({ text, needsApproval: false })) : [{ text: '(no scripts defined yet)', needsApproval: false }]
+        };
+        const addedSpecialist = isNewSpecialist && !SPECIALIST_DEFS.some((s) => s.name === resolvedSpecialist) ? [resolvedSpecialist] : [];
+        this.setState({
+          created: [newPlaybook, ...(this.state.created ?? [])],
+          customSpecialists: [...(this.state.customSpecialists ?? []), ...addedSpecialist],
+          nextKeyIndex: this.state.nextKeyIndex + 1, createOpen: false, draftName: '', draftDescription: '', draftTools: '', draftScripts: '', draftSpecialist: resolvedSpecialist, draftNewSpecialistName: ''
+        });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

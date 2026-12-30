@@ -1,0 +1,238 @@
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 550" role="img" aria-label="System architecture showing clients, core services, data, agent execution, and external integrations">
+  <defs>
+    <marker id="architecture-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-opacity=".32">
+    <rect x="12" y="12" width="1226" height="76" rx="6"/>
+    <rect x="12" y="98" width="1226" height="118" rx="6"/>
+    <rect x="12" y="226" width="1226" height="76" rx="6"/>
+    <rect x="12" y="312" width="1226" height="128" rx="6"/>
+    <rect x="12" y="450" width="1226" height="88" rx="6"/>
+  </g>
+  <g fill="none" stroke="currentColor">
+    <rect x="174" y="30" width="144" height="41" rx="5"/>
+    <rect x="346" y="30" width="144" height="41" rx="5"/>
+    <rect x="238" y="139" width="176" height="50" rx="5"/>
+    <rect x="506" y="139" width="160" height="50" rx="5"/>
+    <rect x="694" y="128" width="258" height="72" rx="5"/>
+    <rect x="982" y="139" width="212" height="50" rx="5" stroke-dasharray="5 3"/>
+    <rect x="238" y="247" width="176" height="42" rx="5"/>
+    <rect x="506" y="247" width="214" height="42" rx="5"/>
+    <rect x="238" y="361" width="132" height="52" rx="5"/>
+    <rect x="446" y="361" width="156" height="52" rx="5"/>
+    <rect x="674" y="361" width="152" height="52" rx="5" stroke="#3987c9" stroke-width="2"/>
+    <rect x="902" y="361" width="116" height="52" rx="5"/>
+    <rect x="1086" y="361" width="116" height="52" rx="5"/>
+    <rect x="238" y="466" width="132" height="40" rx="5"/>
+    <rect x="446" y="466" width="156" height="40" rx="5"/>
+    <rect x="902" y="466" width="116" height="40" rx="5"/>
+    <rect x="1086" y="466" width="116" height="40" rx="5"/>
+  </g>
+  <g fill="none" stroke="currentColor" marker-end="url(#architecture-arrow)">
+    <path d="M246 71 V117 H280 V139"/>
+    <path d="M364 71 V139"/>
+    <path d="M414 164 H506"/>
+    <path d="M396 139 V112 H823 V128"/>
+    <path d="M326 189 V247"/>
+    <path d="M238 164 H181 V387 H238"/>
+    <path d="M370 387 H446"/>
+    <path d="M602 387 H674"/>
+    <path d="M826 387 H902"/>
+    <path d="M750 361 V344 H1144 V361"/>
+    <path d="M960 413 V466"/>
+    <path d="M1144 413 V466"/>
+    <path d="M1048 189 V325 H304 V361" stroke-dasharray="5 3"/>
+    <path d="M1194 164 H1220 V520 H524 V506" stroke-dasharray="5 3"/>
+  </g>
+  <g fill="currentColor" font-family="system-ui, sans-serif" font-size="12">
+    <g font-weight="700">
+      <text x="26" y="54">Client</text>
+      <text x="26" y="164">Core services</text>
+      <text x="26" y="269">Data</text>
+      <text x="26" y="387">Agent execution</text>
+      <text x="26" y="486">External integrations</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="246" y="48" font-weight="700">Dashboard</text>
+      <text x="246" y="63">React</text>
+      <text x="418" y="55" font-weight="700">conclave CLI</text>
+      <text x="326" y="159" font-weight="700">API Server</text>
+      <text x="326" y="177">Fastify · REST</text>
+      <text x="586" y="159" font-weight="700">MCP Context Server</text>
+      <text x="586" y="177">get / log / update tools</text>
+      <text x="823" y="144" font-weight="700">Script Runner</text>
+      <text x="823" y="160">md → html · md/html → pdf/docx</text>
+      <text x="823" y="176">open-pr · account-switch</text>
+      <text x="823" y="192">rate-limit-watch</text>
+      <text x="1088" y="159" font-weight="700">Scheduler/Poller</text>
+      <text x="1088" y="177">Required-reviewer PRs</text>
+      <text x="326" y="264" font-weight="700">Postgres</text>
+      <text x="326" y="280">Tickets, tasks, runs</text>
+      <text x="613" y="264" font-weight="700">pgvector / Local RAG</text>
+      <text x="613" y="280">Code, decision &amp; finding embeddings</text>
+      <text x="304" y="383" font-weight="700">CLI Spawner</text>
+      <text x="304" y="400">Account rotation</text>
+      <text x="524" y="383" font-weight="700">Git Worktree Manager</text>
+      <text x="524" y="400">Ticket + task worktrees</text>
+      <text x="750" y="377" font-weight="700">bili</text>
+      <text x="750" y="392">Billion-context proxy</text>
+      <text x="750" y="407">Model-driven compression</text>
+      <text x="960" y="391" font-weight="700">Claude Code CLI</text>
+      <text x="1144" y="391" font-weight="700">Codex CLI</text>
+      <text x="304" y="482" font-weight="700">Jira</text>
+      <text x="304" y="498">Read + gated write</text>
+      <text x="524" y="482" font-weight="700">Azure DevOps</text>
+      <text x="524" y="498">Repos / PRs</text>
+      <text x="960" y="490" font-weight="700">Anthropic API</text>
+      <text x="1144" y="490" font-weight="700">OpenAI API</text>
+      <text x="460" y="157">Reads / writes</text>
+      <text x="607" y="107">Runs scripts</text>
+      <text x="408" y="380">Uses</text>
+      <text x="638" y="380">Launches</text>
+      <text x="864" y="380">Starts CLI</text>
+      <text x="964" y="339">Starts CLI</text>
+      <text x="742" y="320">Triggers review runs</text>
+      <text x="865" y="515">Polls required-reviewer PRs</text>
+    </g>
+    <text x="196" y="110">Calls REST</text>
+    <text x="296" y="110">Calls REST</text>
+    <text x="334" y="239">Reads / writes</text>
+    <text x="188" y="306">Starts runs</text>
+    <text x="968" y="444">Calls API</text>
+    <text x="1152" y="444">Calls API</text>
+  </g>
+</svg>
+<figcaption>System architecture and service interactions.</figcaption>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 246" role="img" aria-label="Ticket lifecycle from read-only Jira fetch through parallel Claude and Codex task worktrees, opposite-provider review, serialized merge, exact-commit testing, pull request, and gated Jira write-back">
+  <defs>
+    <marker id="ticket-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor">
+    <rect x="12" y="96" width="98" height="54" rx="5"/>
+    <rect x="168" y="96" width="154" height="54" rx="5"/>
+    <rect x="382" y="96" width="108" height="54" rx="5"/>
+    <rect x="566" y="22" width="140" height="64" rx="5"/>
+    <rect x="566" y="160" width="140" height="64" rx="5"/>
+    <rect x="830" y="22" width="106" height="64" rx="5"/>
+    <rect x="830" y="160" width="106" height="64" rx="5"/>
+    <rect x="1000" y="96" width="120" height="54" rx="5" stroke="#3987c9" stroke-width="2"/>
+    <rect x="1174" y="96" width="104" height="54" rx="5"/>
+    <rect x="1334" y="96" width="88" height="54" rx="5"/>
+    <rect x="1334" y="182" width="154" height="48" rx="5"/>
+  </g>
+  <g fill="none" stroke="currentColor" marker-end="url(#ticket-arrow)">
+    <path d="M110 123 H168"/>
+    <path d="M322 123 H382"/>
+    <path d="M490 123 H522 V54 H566"/>
+    <path d="M490 123 H522 V192 H566"/>
+    <path d="M706 54 H830"/>
+    <path d="M706 192 H830"/>
+    <path d="M936 54 H978 V123 H1000"/>
+    <path d="M936 192 H978 V123 H1000"/>
+    <path d="M1120 123 H1174"/>
+    <path d="M1278 123 H1334"/>
+    <path d="M1422 123 H1472 V182"/>
+  </g>
+  <g fill="currentColor" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <g font-weight="700">
+      <text x="61" y="119">Jira fetch</text>
+      <text x="245" y="119">Plan mode</text>
+      <text x="436" y="127">FR/NFR + tests</text>
+      <text x="636" y="42">Task worktree</text>
+      <text x="636" y="180">Task worktree</text>
+      <text x="883" y="50">Cross-review</text>
+      <text x="883" y="188">Cross-review</text>
+      <text x="1060" y="112">Merge into</text>
+      <text x="1060" y="127">ticket worktree</text>
+      <text x="1226" y="119">Ticket e2e</text>
+      <text x="1378" y="119">Open PR</text>
+      <text x="1411" y="202">Merge</text>
+    </g>
+    <text x="61" y="136">Read-only</text>
+    <text x="245" y="136">Brainstorming + grilling</text>
+    <text x="636" y="59">Claude authors</text>
+    <text x="636" y="76">ponytail + coding</text>
+    <text x="636" y="197">Codex authors</text>
+    <text x="636" y="214">ponytail + coding</text>
+    <text x="883" y="67">Codex</text>
+    <text x="883" y="205">Claude</text>
+    <text x="1060" y="142">Serialized</text>
+    <text x="1226" y="136">Exact commit</text>
+    <text x="1378" y="136">Azure DevOps</text>
+    <text x="1411" y="219">Gated Jira write-back</text>
+    <text x="139" y="116">Loads</text>
+    <text x="352" y="116">Defines</text>
+    <text x="543" y="47">Forks</text>
+    <text x="543" y="185">Forks</text>
+    <text x="768" y="34">Codex reviews</text>
+    <text x="768" y="48">Claude’s work</text>
+    <text x="768" y="172">Claude reviews</text>
+    <text x="768" y="186">Codex’s work</text>
+    <text x="967" y="47">Queues</text>
+    <text x="967" y="207">Queues</text>
+    <text x="1147" y="116">Tests</text>
+    <text x="1306" y="116">Submits</text>
+    <text x="1444" y="116">Routes</text>
+  </g>
+</svg>
+<figcaption>Ticket lifecycle with parallel implementation, opposite-provider review, and serialized integration.</figcaption>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 238" role="img" aria-label="Incoming pull request review loop with revision claiming, a dashed no-change return, and a solid return after recording the review cycle">
+  <defs>
+    <marker id="polling-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor">
+    <rect x="18" y="90" width="148" height="64" rx="5"/>
+    <path d="M310 72 L402 122 L310 172 L218 122 Z" stroke="#3987c9" stroke-width="2"/>
+    <rect x="486" y="90" width="156" height="64" rx="5"/>
+    <rect x="712" y="90" width="112" height="64" rx="5"/>
+    <rect x="892" y="90" width="120" height="64" rx="5"/>
+    <rect x="1068" y="90" width="114" height="64" rx="5"/>
+  </g>
+  <g fill="none" stroke="currentColor" marker-end="url(#polling-arrow)">
+    <path d="M166 122 H218"/>
+    <path d="M402 122 H486"/>
+    <path d="M642 122 H712"/>
+    <path d="M824 122 H892"/>
+    <path d="M1012 122 H1068"/>
+    <path d="M310 72 V40 H92 V90" stroke-dasharray="5 4"/>
+    <path d="M1125 154 V208 H92 V154"/>
+  </g>
+  <g fill="currentColor" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <g font-weight="700">
+      <text x="92" y="118">Poll Azure DevOps</text>
+      <text x="310" y="118">New revision?</text>
+      <text x="564" y="111">Local RAG retrieval</text>
+      <text x="768" y="118">Review agent</text>
+      <text x="952" y="111">Post findings</text>
+      <text x="1125" y="118">Record</text>
+      <text x="1125" y="135">ReviewCycle</text>
+    </g>
+    <text x="92" y="135">Every N min</text>
+    <text x="310" y="135">Claim cycle first</text>
+    <text x="564" y="128">Changed files +</text>
+    <text x="564" y="144">prior findings</text>
+    <text x="768" y="135">Claude or Codex</text>
+    <text x="952" y="128">Inline threads</text>
+    <text x="952" y="144">Idempotent</text>
+    <text x="192" y="114">Checks</text>
+    <text x="444" y="114">Yes, retrieves</text>
+    <text x="677" y="114">Supplies</text>
+    <text x="858" y="114">Submits</text>
+    <text x="1040" y="114">Logs</text>
+    <text x="201" y="32">no change</text>
+    <text x="608" y="226">wait for next revision</text>
+  </g>
+</svg>
+<figcaption>Incoming PR review polling and revision tracking.</figcaption>
+</figure>
